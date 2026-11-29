@@ -31,9 +31,7 @@ function parseRoute(pathname: string): Route {
   const path = pathname.substring(1);
   if (path === "rules") return { type: "rules" };
   if (path === "play") return { type: "play" };
-  // Named boards and the friends page made way for game links.
-  if (path === "online" || path === "friends" || path.startsWith("room/"))
-    return { type: "online" };
+  if (path === "online") return { type: "online" };
   const game = path.match(/^games\/([0-9a-f]+)$/);
   if (game) return { type: "game", id: game[1] };
   return { type: "menu" };
@@ -120,12 +118,6 @@ export const App: FunctionComponent = () => {
     setPanel(false);
     window.scrollTo(0, 0);
   };
-
-  // Old links to named boards and the friends page land in the lobby.
-  useEffect(() => {
-    if (route.type === "online" && location.pathname !== "/online")
-      history.replaceState({}, "", "/online");
-  }, [route]);
 
   useEvent("popstate", () => setRoute(parseRoute(window.location.pathname)));
 

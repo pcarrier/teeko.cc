@@ -95,10 +95,7 @@ async fn main() -> std::io::Result<()> {
         .route_service("/rules", index.clone())
         .route_service("/play", index.clone())
         .route_service("/online", index.clone())
-        .route_service("/games/{id}", index.clone())
-        // Old links: named boards and the friends page open the lobby.
-        .route_service("/friends", index.clone())
-        .route_service("/room/{*id}", index)
+        .route_service("/games/{id}", index)
         .fallback_service(ServeDir::new(&dist))
         .layer(middleware::from_fn(caching));
     let api = Router::new()
