@@ -1,0 +1,75 @@
+{
+  "voice": {
+    "connecting": "Verbinden…"
+  },
+  "help": {
+    "open": "Jede Seite hat 4 Steine. Blau beginnt.",
+    "placeTitle": "Setzen",
+    "place": "Zuerst werden alle Steine gesetzt, einer pro Zug.",
+    "moveTitle": "Ziehen",
+    "move": "Dann wird in jedem Zug ein Stein auf ein freies Nachbarfeld gezogen, in beliebiger Richtung.",
+    "winTitle": "Gewinnen",
+    "win": "Bilde eine Viererreihe, gerade oder diagonal, oder ein kleines Quadrat, um zu gewinnen.",
+    "credits": "Teeko von John Scarne. Lösung von Guy L. Steele.",
+    "close": "Spielen"
+  },
+  "buttons": {
+    "discord": "Discord",
+    "wikipedia": "Wikipedia",
+    "undo": "Zurück",
+    "restart": "Neu starten",
+    "analysis": "Analysieren"
+  },
+  "titleBar": {
+    "local": "Lokal",
+    "online": "Online",
+    "nicknamePlaceholder": "Spitznamen wählen",
+    "matched": "Gegner finden",
+    "matching": "Suche Gegner…",
+    "friends": "Mit Freunden spielen",
+    "cancel": "Abbrechen",
+    "boardNameInput": "Name des Bretts (optional)",
+    "join": "Beitreten",
+    "leave": "Verlassen",
+    "invite": "Einladen",
+    "copied": "Kopiert!",
+    "alone": "allein",
+    "pop": "{{pop}}S"
+  },
+  "status": {
+    "aWin": "Teeko! Blau gewinnt in {{turns}} Zügen.",
+    "bWin": "Teeko! Rot gewinnt in {{turns}} Zügen.",
+    "aDrop": "Blau setzt Stein {{piece}} von 4…",
+    "bDrop": "Rot setzt Stein {{piece}} von 4…",
+    "aMoveFrom": "Blau zieht von…",
+    "bMoveFrom": "Rot zieht von…",
+    "aMoveTo": "Blau zieht nach…",
+    "bMoveTo": "Rot zieht nach…",
+    "aMove": "Blau zieht…",
+    "bMove": "Rot zieht…"
+  },
+  "menu": {
+    "rules": "Regeln",
+    "playLocally": "Offline spielen",
+    "findPlayer": "Gegner finden",
+    "playWithFriends": "Mit Freunden spielen",
+    "install": "Installieren",
+    "offline": "Derzeit offline",
+    "tagline": "In Reihe oder ins Quadrat.",
+    "pitch": "Ein Strategiespiel für zwei auf einem 5×5-Brett. Setze deine vier Steine und ziehe sie dann zu einer Reihe oder einem kleinen Quadrat.",
+    "localDesc": "Teilt euch einen Bildschirm oder fordere einen Bot heraus, vom Anfänger bis perfekt.",
+    "onlineDesc": "Wähle einen Spitznamen, dann finde einen Gegner oder lade Freunde an ein privates Brett ein."
+  },
+  "bot": {
+    "title": "Bot",
+    "difficulty": "Schwierigkeit:",
+    "beginner": "Anfänger",
+    "easy": "Leicht",
+    "medium": "Mittel",
+    "hard": "Schwer",
+    "perfect": "Perfekt",
+    "loading": "Datenbank wird geladen… {{progress}} %",
+    "delay": "Bot-Verzögerung (ms):",
+    "autoRestart": "Automatisch neu starten"
+  }
+}

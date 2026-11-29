@@ -1,0 +1,75 @@
+{
+  "voice": {
+    "connecting": "연결 중…"
+  },
+  "help": {
+    "open": "각 플레이어는 말 4개를 가집니다. 파랑이 먼저 둡니다.",
+    "placeTitle": "놓기",
+    "place": "먼저 한 턴에 하나씩 모든 말을 놓습니다.",
+    "moveTitle": "옮기기",
+    "move": "그다음 매 턴 말 하나를 비어 있는 이웃 칸으로 옮깁니다. 방향은 자유입니다.",
+    "winTitle": "승리",
+    "win": "가로, 세로, 대각선으로 4개를 잇거나 작은 정사각형을 만들면 이깁니다.",
+    "credits": "Teeko 고안: John Scarne. 해법: Guy L. Steele.",
+    "close": "플레이"
+  },
+  "buttons": {
+    "discord": "Discord",
+    "wikipedia": "위키백과",
+    "undo": "무르기",
+    "restart": "다시 시작",
+    "analysis": "분석"
+  },
+  "titleBar": {
+    "local": "로컬",
+    "online": "온라인",
+    "nicknamePlaceholder": "닉네임 입력",
+    "matched": "상대 찾기",
+    "matching": "상대를 찾는 중…",
+    "friends": "친구와 플레이",
+    "cancel": "취소",
+    "boardNameInput": "판 이름 (선택)",
+    "join": "참가",
+    "leave": "나가기",
+    "invite": "초대",
+    "copied": "복사했습니다!",
+    "alone": "혼자",
+    "pop": "{{pop}}명"
+  },
+  "status": {
+    "aWin": "Teeko! 파랑이 {{turns}}수 만에 이겼습니다.",
+    "bWin": "Teeko! 빨강이 {{turns}}수 만에 이겼습니다.",
+    "aDrop": "파랑이 말을 놓습니다 ({{piece}}/4)…",
+    "bDrop": "빨강이 말을 놓습니다 ({{piece}}/4)…",
+    "aMoveFrom": "파랑이 옮길 말을 고릅니다…",
+    "bMoveFrom": "빨강이 옮길 말을 고릅니다…",
+    "aMoveTo": "파랑이 옮길 칸을 고릅니다…",
+    "bMoveTo": "빨강이 옮길 칸을 고릅니다…",
+    "aMove": "파랑 차례…",
+    "bMove": "빨강 차례…"
+  },
+  "menu": {
+    "rules": "규칙",
+    "playLocally": "오프라인 플레이",
+    "findPlayer": "상대 찾기",
+    "playWithFriends": "친구와 플레이",
+    "install": "설치",
+    "offline": "현재 오프라인",
+    "tagline": "한 줄로, 또는 네모로.",
+    "pitch": "5×5 판에서 둘이 즐기는 전략 게임. 말 4개를 놓은 뒤, 옮겨서 한 줄이나 작은 정사각형을 만드세요.",
+    "localDesc": "한 화면에서 함께 하거나, 입문부터 완벽까지 봇에 도전하세요.",
+    "onlineDesc": "닉네임을 정한 뒤 상대를 찾거나 친구를 비공개 판에 초대하세요."
+  },
+  "bot": {
+    "title": "봇",
+    "difficulty": "난이도:",
+    "beginner": "입문",
+    "easy": "쉬움",
+    "medium": "보통",
+    "hard": "어려움",
+    "perfect": "완벽",
+    "loading": "데이터베이스 불러오는 중… {{progress}}%",
+    "delay": "봇 대기 시간 (ms):",
+    "autoRestart": "자동 재시작"
+  }
+}

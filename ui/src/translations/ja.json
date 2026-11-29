@@ -1,0 +1,75 @@
+{
+  "voice": {
+    "connecting": "接続中…"
+  },
+  "help": {
+    "open": "各プレイヤーは駒を4つ持ちます。青が先手です。",
+    "placeTitle": "置く",
+    "place": "まず、1手に1つずつ、すべての駒を置きます。",
+    "moveTitle": "動かす",
+    "move": "その後は毎手、駒を1つ、隣の空いているマスへ動かします。方向は自由です。",
+    "winTitle": "勝つ",
+    "win": "縦・横・斜めに4つ並べるか、小さな正方形を作れば勝ちです。",
+    "credits": "Teeko 考案：John Scarne。解析：Guy L. Steele。",
+    "close": "遊ぶ"
+  },
+  "buttons": {
+    "discord": "Discord",
+    "wikipedia": "Wikipedia",
+    "undo": "一手戻す",
+    "restart": "最初から",
+    "analysis": "解析"
+  },
+  "titleBar": {
+    "local": "ローカル",
+    "online": "オンライン",
+    "nicknamePlaceholder": "ニックネームを入力",
+    "matched": "対戦相手を探す",
+    "matching": "対戦相手を探しています…",
+    "friends": "友だちと遊ぶ",
+    "cancel": "キャンセル",
+    "boardNameInput": "盤の名前（任意）",
+    "join": "参加",
+    "leave": "退出",
+    "invite": "招待",
+    "copied": "コピーしました！",
+    "alone": "ひとり",
+    "pop": "{{pop}}人"
+  },
+  "status": {
+    "aWin": "Teeko！ 青が {{turns}} 手で勝ちました。",
+    "bWin": "Teeko！ 赤が {{turns}} 手で勝ちました。",
+    "aDrop": "青が駒を置きます（{{piece}}/4）…",
+    "bDrop": "赤が駒を置きます（{{piece}}/4）…",
+    "aMoveFrom": "青が動かす駒を選びます…",
+    "bMoveFrom": "赤が動かす駒を選びます…",
+    "aMoveTo": "青が移動先を選びます…",
+    "bMoveTo": "赤が移動先を選びます…",
+    "aMove": "青の番です…",
+    "bMove": "赤の番です…"
+  },
+  "menu": {
+    "rules": "ルール",
+    "playLocally": "オフラインで遊ぶ",
+    "findPlayer": "対戦相手を探す",
+    "playWithFriends": "友だちと遊ぶ",
+    "install": "インストール",
+    "offline": "現在オフラインです",
+    "tagline": "一列に、または四角に。",
+    "pitch": "5×5の盤で遊ぶ2人用の戦略ゲーム。4つの駒を置いたら、動かして一列か小さな正方形を作りましょう。",
+    "localDesc": "1つの画面で対戦するか、入門から完璧までのボットに挑戦しましょう。",
+    "onlineDesc": "ニックネームを決めて、対戦相手を探すか、友だちを専用の盤に招待しましょう。"
+  },
+  "bot": {
+    "title": "ボット",
+    "difficulty": "難易度：",
+    "beginner": "入門",
+    "easy": "やさしい",
+    "medium": "ふつう",
+    "hard": "むずかしい",
+    "perfect": "完璧",
+    "loading": "データベースを読み込み中… {{progress}}%",
+    "delay": "ボットの待ち時間（ミリ秒）：",
+    "autoRestart": "自動で再開"
+  }
+}

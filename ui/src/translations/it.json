@@ -1,0 +1,75 @@
+{
+  "voice": {
+    "connecting": "Connessione…"
+  },
+  "help": {
+    "open": "Ogni giocatore ha 4 pedine. Inizia il blu.",
+    "placeTitle": "Posiziona",
+    "place": "Prima, posiziona tutte le pedine, una per turno.",
+    "moveTitle": "Muovi",
+    "move": "Poi, a ogni turno, sposta una pedina su una casella vicina libera, in qualsiasi direzione.",
+    "winTitle": "Vinci",
+    "win": "Forma una fila di 4, dritta o in diagonale, o un piccolo quadrato per vincere.",
+    "credits": "Teeko di John Scarne. Soluzione di Guy L. Steele.",
+    "close": "Gioca"
+  },
+  "buttons": {
+    "discord": "Discord",
+    "wikipedia": "Wikipedia",
+    "undo": "Annulla",
+    "restart": "Ricomincia",
+    "analysis": "Analizza"
+  },
+  "titleBar": {
+    "local": "Locale",
+    "online": "Online",
+    "nicknamePlaceholder": "Scegli un soprannome",
+    "matched": "Trova un avversario",
+    "matching": "Ricerca di un avversario…",
+    "friends": "Gioca con gli amici",
+    "cancel": "Annulla",
+    "boardNameInput": "Nome del tavoliere (facoltativo)",
+    "join": "Entra",
+    "leave": "Esci",
+    "invite": "Invita",
+    "copied": "Copiato!",
+    "alone": "da solo",
+    "pop": "{{pop}}G"
+  },
+  "status": {
+    "aWin": "Teeko! Il blu vince in {{turns}} mosse.",
+    "bWin": "Teeko! Il rosso vince in {{turns}} mosse.",
+    "aDrop": "Il blu posiziona la pedina {{piece}} di 4…",
+    "bDrop": "Il rosso posiziona la pedina {{piece}} di 4…",
+    "aMoveFrom": "Il blu muove da…",
+    "bMoveFrom": "Il rosso muove da…",
+    "aMoveTo": "Il blu muove verso…",
+    "bMoveTo": "Il rosso muove verso…",
+    "aMove": "Muove il blu…",
+    "bMove": "Muove il rosso…"
+  },
+  "menu": {
+    "rules": "Regole",
+    "playLocally": "Gioca offline",
+    "findPlayer": "Trova un avversario",
+    "playWithFriends": "Gioca con gli amici",
+    "install": "Installa",
+    "offline": "Al momento offline",
+    "tagline": "In fila, o in quadrato.",
+    "pitch": "Un gioco di strategia per due su un tavoliere 5×5. Posiziona le tue quattro pedine, poi spostale per formare una fila o un piccolo quadrato.",
+    "localDesc": "Condividi uno schermo, o sfida un bot, da principiante a perfetto.",
+    "onlineDesc": "Scegli un soprannome, poi trova un avversario o invita gli amici a un tavoliere privato."
+  },
+  "bot": {
+    "title": "Bot",
+    "difficulty": "Difficoltà:",
+    "beginner": "Principiante",
+    "easy": "Facile",
+    "medium": "Medio",
+    "hard": "Difficile",
+    "perfect": "Perfetto",
+    "loading": "Caricamento del database… {{progress}}%",
+    "delay": "Ritardo del bot (ms):",
+    "autoRestart": "Riavvio automatico"
+  }
+}
