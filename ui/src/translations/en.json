@@ -54,7 +54,11 @@
     "findPlayer": "Find a player",
     "playWithFriends": "Play with friends",
     "install": "Install",
-    "offline": "Currently offline"
+    "offline": "Currently offline",
+    "tagline": "Line up, or square up.",
+    "pitch": "A strategy game for two on a 5×5 board. Place your four pieces, then slide them into a line or a small square.",
+    "localDesc": "Share one screen, or take on a bot from beginner to perfect.",
+    "onlineDesc": "Choose a nickname, then find an opponent or invite friends to a private board."
   },
   "bot": {
     "title": "Bot",

@@ -54,7 +54,11 @@
     "findPlayer": "Buscar jugador",
     "playWithFriends": "Jugar con amigos",
     "install": "Instalar",
-    "offline": "Sin conexión"
+    "offline": "Sin conexión",
+    "tagline": "Alinea, o forma un cuadrado.",
+    "pitch": "Un juego de estrategia para dos en un tablero de 5×5. Coloca tus cuatro fichas y deslízalas hasta formar una línea o un cuadrado pequeño.",
+    "localDesc": "Comparte una pantalla, o enfréntate a un bot, de principiante a perfecto.",
+    "onlineDesc": "Elige un apodo y busca un rival o invita a tus amigos a un tablero privado."
   },
   "bot": {
     "title": "Bot",

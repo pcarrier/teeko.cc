@@ -1,0 +1,38 @@
+version: "0.5"
+
+processes:
+  flower-tools:
+    command: ./bin/flower-local install
+
+  flower:
+    command: ./bin/flower-local serve
+    depends_on:
+      flower-tools:
+        condition: process_completed_successfully
+    readiness_probe:
+      exec:
+        command: ./bin/flower-local ready
+      period_seconds: 2
+      failure_threshold: 30
+
+  app:
+    command: ./bin/flower-local deploy
+    depends_on:
+      flower:
+        condition: process_healthy
+
+  web:
+    command: ./bin/flower-local web
+
+  gateway:
+    command: ./bin/flower-local gateway
+    depends_on:
+      app:
+        condition: process_completed_successfully
+      web:
+        condition: process_completed_successfully
+    readiness_probe:
+      exec:
+        command: 'curl --fail --silent --show-error --max-time 2 "http://127.0.0.1:${PORT:-4280}/" > /dev/null'
+      period_seconds: 2
+      failure_threshold: 60

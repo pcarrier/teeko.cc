@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["app", "gateway"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+flower-sdk = { git = "https://github.com/ipsomachina/flower", rev = "5d36f1dde0d599d875c77dbecb558f7f3f9554a7" }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

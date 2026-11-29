@@ -1,0 +1,136 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flower
+  namespace: teeko
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app: teeko-ha
+  ports:
+    - name: raft
+      port: 9198
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: flower
+  namespace: teeko
+spec:
+  serviceName: flower
+  replicas: 3
+  podManagementPolicy: Parallel
+  minReadySeconds: 5
+  selector:
+    matchLabels:
+      app: teeko-ha
+  template:
+    metadata:
+      labels:
+        app: teeko-ha
+    spec:
+      automountServiceAccountToken: false
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values: [i0, i1, i2]
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: teeko-ha
+              topologyKey: kubernetes.io/hostname
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: stage-web
+          image: TEEKO_IMAGE
+          imagePullPolicy: Never
+          command: [stage-teeko-web, stage, /share/teeko/dist, /data/web]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      containers:
+        - name: flower
+          image: TEEKO_IMAGE
+          imagePullPolicy: Never
+          command:
+            - sh
+            - -ec
+            - |
+              ordinal=${HOSTNAME##*-}
+              exec cargo-flower flower serve --dir /data --id "$((ordinal + 1))" \
+                --http 127.0.0.1:8188 --raft 0.0.0.0:9198
+          envFrom:
+            - secretRef:
+                name: flower-admin
+          ports:
+            - name: raft
+              containerPort: 9198
+          startupProbe:
+            exec:
+              command: [wget, -q, -T, "1", -O, /dev/null, "http://127.0.0.1:8188/health/live"]
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command: [wget, -q, -T, "1", -O, /dev/null, "http://127.0.0.1:8188/health/ready"]
+            periodSeconds: 2
+            failureThreshold: 2
+          volumeMounts:
+            - name: data
+              mountPath: /data
+        - name: gateway
+          image: TEEKO_IMAGE
+          imagePullPolicy: Never
+          env:
+            - name: TEEKO_DIST
+              value: /web
+            - name: DISCORD_WEBHOOK
+              valueFrom:
+                secretKeyRef:
+                  name: discord
+                  key: DISCORD_WEBHOOK
+                  optional: true
+          volumeMounts:
+            - name: data
+              mountPath: /web
+              subPath: web
+              readOnly: true
+          ports:
+            - name: http
+              containerPort: 4280
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        storageClassName: local-path
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 5Gi
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: teeko
+  namespace: teeko
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: teeko-ha

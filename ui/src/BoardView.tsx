@@ -553,7 +553,9 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
                     x={x(m.to)}
                     y={y(m.to)}
                     class="analysisScore"
-                    fill={canWin && m.score === bestScore ? "#0f0" : "white"}
+                    fill={
+                      canWin && m.score === bestScore ? "#b5e7c5" : "#f6f3eb"
+                    }
                   >
                     {scoreDisplay(m.score)}
                   </text>
@@ -577,7 +579,9 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
                       x={x(pos)}
                       y={y(pos)}
                       class="analysisScore"
-                      fill={canWin && score === bestScore ? "#0f0" : "white"}
+                      fill={
+                        canWin && score === bestScore ? "#b5e7c5" : "#f6f3eb"
+                      }
                     >
                       {scoreDisplay(score)}
                     </text>
@@ -594,7 +598,9 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
                       x={x(m.to)}
                       y={y(m.to)}
                       class="analysisScore"
-                      fill={canWin && m.score === pieceBest ? "#0f0" : "white"}
+                      fill={
+                        canWin && m.score === pieceBest ? "#b5e7c5" : "#f6f3eb"
+                      }
                     >
                       {scoreDisplay(m.score)}
                     </text>

@@ -11,8 +11,6 @@ import { useEvent } from "./useEvent.js";
 import {
   Board,
   emptyBoard,
-  Message,
-  RoomMessage,
   RTCSignal,
   computePlace,
   computeMove,
@@ -20,20 +18,17 @@ import {
 } from "teeko-cc-common/src/model.js";
 import { Game } from "./Game";
 import { Help } from "./Help.jsx";
+import { RuleDemo, winDemo } from "./RuleDemo";
 import { TitleBar } from "./TitleBar";
 import { BotControls } from "./BotControls";
-import { wsUrl } from "./env.js";
-import Sockette from "sockette";
+import { mutate, session, watch } from "./api";
 import { randomID } from "./random";
 import translations from "./translations";
 import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
-import { faBars } from "@fortawesome/free-solid-svg-icons/faBars";
-import { faClose } from "@fortawesome/free-solid-svg-icons/faClose";
 import { faUserPlus } from "@fortawesome/free-solid-svg-icons/faUserPlus";
 import { faClipboardCheck } from "@fortawesome/free-solid-svg-icons/faClipboardCheck";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons/faDiscord";
 import { faWikipediaW } from "@fortawesome/free-brands-svg-icons/faWikipediaW";
-import { faBook } from "@fortawesome/free-solid-svg-icons/faBook";
 import { faDownload } from "@fortawesome/free-solid-svg-icons/faDownload";
 import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
 import { faSearch } from "@fortawesome/free-solid-svg-icons/faSearch";
@@ -46,7 +41,7 @@ import {
   onDbProgress,
   startDbLoad,
 } from "./bot";
-import { useVoiceChat } from "./useVoiceChat";
+import { Signaling, useVoiceChat } from "./useVoiceChat";
 import {
   usePersistentState,
   boolDeserialize,
@@ -70,8 +65,48 @@ function parseRoute(pathname: string): Route {
   if (path === "rules") return { type: "rules" };
   if (path === "play") return { type: "play" };
   if (path === "friends") return { type: "friends" };
-  if (path.startsWith("room/")) return { type: "room", id: path.substring(5) };
+  if (path.startsWith("room/")) {
+    const id = path.substring(5);
+    try {
+      return { type: "room", id: decodeURIComponent(id) };
+    } catch {
+      return { type: "room", id };
+    }
+  }
   return { type: "menu" };
+}
+
+type Peer = { id: string; name: string; voice: boolean };
+
+/** A room as the Flower module shows it to this player. */
+type RoomView = {
+  board: { a: number; b: number; m: number[][] };
+  p: boolean;
+  analyzed: boolean;
+  peers: Peer[];
+};
+
+type Received = {
+  id: string;
+  from: string;
+  room: string;
+  kind: RTCSignal["type"];
+  payload: unknown;
+};
+
+const HEARTBEAT_MS = 20_000;
+const SEEK_MS = 10_000;
+
+function fromView(view: RoomView): Board {
+  const { a, b, m } = view.board;
+  return {
+    a,
+    b,
+    m: m.map((action) =>
+      action.length === 1 ? action[0] : [action[0], action[1]]
+    ),
+    p: view.p,
+  };
 }
 
 function loadBoard(key: string): Board {
@@ -153,7 +188,6 @@ export const App: FunctionComponent = () => {
   );
   const [hasCopied, setHasCopied] = useState(false);
   const [nextRoom, setNextRoom] = useState("");
-  const [ws, setWs] = useState<Sockette>();
   const [onlineStatus, setOnlineStatus] = useState(OnlineStatus.OFFLINE);
   const [board, setBoard] = useState<Board>(() => loadBoard("localBoard"));
   const [botAEnabled, setBotAEnabled] = usePersistentState(
@@ -191,9 +225,15 @@ export const App: FunctionComponent = () => {
     boolDeserialize
   );
   const [isMatching, setMatching] = useState(false);
-  const [peers, setPeers] = useState<string[]>([]);
-  const [voicePeers, setVoicePeers] = useState<string[]>([]);
+  const [peers, setPeers] = useState<Peer[]>([]);
+  const [player, setPlayer] = useState<string>();
   const [analysisUsed, setAnalysisUsed] = useState(false);
+
+  const roomPath = route.type === "room" ? route.id : undefined;
+  const roomRef = useRef(roomPath);
+  roomRef.current = roomPath;
+  const voiceRef = useRef(false);
+  const heartbeatRef = useRef<() => void>(() => {});
 
   const rtcSignalHandlerRef = useRef<((signal: RTCSignal) => void) | null>(
     null
@@ -202,16 +242,39 @@ export const App: FunctionComponent = () => {
     rtcSignalHandlerRef.current = handler;
   }, []);
 
+  const signaling = useMemo<Signaling | undefined>(
+    () =>
+      roomPath
+        ? {
+            send: ({ to, type, payload }) => {
+              mutate("signal", {
+                room: roomPath,
+                to,
+                kind: type,
+                payload: payload ?? null,
+              }).catch((e) => console.error("signal", e));
+            },
+            setVoice: (enabled) => {
+              voiceRef.current = enabled;
+              heartbeatRef.current();
+            },
+          }
+        : undefined,
+    [roomPath]
+  );
+
   const isConnected = onlineStatus === OnlineStatus.ONLINE;
   const voiceChat = useVoiceChat(
-    ws,
+    signaling,
     isConnected,
-    nickname,
-    voicePeers,
+    player ?? "",
+    useMemo(
+      () => peers.filter((peer) => peer.voice).map((peer) => peer.id),
+      [peers]
+    ),
     onRTCSignal
   );
 
-  const roomPath = route.type === "room" ? route.id : undefined;
   const isLocalGame = route.type === "play";
   const showGame = isLocalGame || (roomPath && nickname);
   const currentPlayer = board.m.length % 2 === 0 ? "a" : "b";
@@ -232,7 +295,8 @@ export const App: FunctionComponent = () => {
     setRoute(newRoute);
   };
 
-  const joinRoom = (roomId: string) => navigate(`/room/${roomId}`);
+  const joinRoom = (roomId: string) =>
+    navigate(`/room/${encodeURIComponent(roomId)}`);
 
   useEvent("popstate", () => setRoute(parseRoute(window.location.pathname)));
 
@@ -251,26 +315,43 @@ export const App: FunctionComponent = () => {
   const analysisUsedRef = useRef(analysisUsed);
   analysisUsedRef.current = analysisUsed;
 
-  const moveToBoard = (newBoard: Board, propagate = true) => {
+  // The last board the server sent, to fall back on when a move is refused.
+  const serverBoardRef = useRef<Board>(emptyBoard());
+
+  /** Tell the room about a move, undo or restart made on the local board. */
+  const sendAction = (room: string, before: Board, after: Board) => {
+    const last = after.m[after.m.length - 1];
+    const call =
+      after.m.length === 0
+        ? mutate("restart", { room })
+        : after.m.length === before.m.length + 1
+        ? typeof last === "number"
+          ? mutate("place", { room, position: last })
+          : mutate("slide", { room, from: last[0], to: last[1] })
+        : after.m.length === before.m.length - 1
+        ? mutate("undo", { room })
+        : undefined;
+    if (!call) return false;
+    call.catch((e) => {
+      console.error("move refused", e);
+      if (roomRef.current === room) setBoard(serverBoardRef.current);
+    });
+    return true;
+  };
+
+  const moveToBoard = (newBoard: Board) => {
+    if (roomPath && !sendAction(roomPath, boardRef.current, newBoard)) return;
     setBoard(newBoard);
     if (newBoard.a === 0) setAnalysisUsed(false);
     if (route.type === "play")
       localStorage.setItem("localBoard", JSON.stringify(newBoard));
-    if (propagate && ws)
-      ws.send(
-        JSON.stringify({
-          st: { board: newBoard, analyzed: analysisUsedRef.current },
-        } as Message)
-      );
   };
-
-  const wsRef = useRef(ws);
-  wsRef.current = ws;
 
   const handleAnalysisUsed = useCallback(() => {
     if (analysisUsedRef.current) return;
     setAnalysisUsed(true);
-    wsRef.current?.send(JSON.stringify({ st: { analyzed: true } } as Message));
+    const room = roomRef.current;
+    if (room) mutate("analyzed", { room }).catch(console.error);
   }, []);
 
   const boardRef = useRef(board);
@@ -351,64 +432,94 @@ export const App: FunctionComponent = () => {
 
   useEffect(() => {
     if (!isMatching || !nickname) return;
-    const sockette = new Sockette(wsUrl("lobby", nickname), {
-      onmessage: (evt: MessageEvent) => {
-        const msg = JSON.parse(evt.data) as Message;
-        if (msg.join) {
-          setMatching(false);
-          moveToBoard(emptyBoard());
-          audio.play();
-          joinRoom(msg.join);
-        }
-      },
-    });
+    let done = false;
+    const join = (room: string | null) => {
+      if (!room || done) return;
+      done = true;
+      setMatching(false);
+      audio.play();
+      // Acknowledge the pairing so a later search starts afresh.
+      mutate("unseek", {}).catch(console.error);
+      joinRoom(room);
+    };
+    const seek = () =>
+      mutate<{ room: string | null }>("seek", { name: nickname })
+        .then(({ room }) => join(room))
+        .catch(console.error);
+    seek();
+    const interval = setInterval(seek, SEEK_MS);
+    const stop = watch<string | null>("paired", {}, join);
     return () => {
-      sockette.close();
+      clearInterval(interval);
+      stop();
+      if (!done) mutate("unseek", {}).catch(console.error);
       setMatching(false);
     };
   }, [isMatching]);
 
   useEffect(() => {
     if (!roomPath || !nickname) return;
-    const sockette = new Sockette(wsUrl(`room/${roomPath}`, nickname), {
-      onopen: () => {
-        setOnlineStatus(OnlineStatus.ONLINE);
-        if (analysisUsedRef.current) {
-          sockette.send(JSON.stringify({ st: { analyzed: true } } as Message));
-        }
+    const room = roomPath;
+    setBoard({ ...emptyBoard(), p: false });
+    setAnalysisUsed(false);
+    session().then(setPlayer).catch(console.error);
+
+    const heartbeat = () =>
+      mutate("here", { room, name: nickname, voice: voiceRef.current }).catch(
+        console.error
+      );
+    heartbeatRef.current = heartbeat;
+    heartbeat();
+    const interval = setInterval(heartbeat, HEARTBEAT_MS);
+    const leave = () =>
+      mutate("leave", { room }, { keepalive: true }).catch(() => {});
+    window.addEventListener("pagehide", leave);
+
+    const stopRoom = watch<RoomView>(
+      "room",
+      { room },
+      (view) => {
+        const next = fromView(view);
+        serverBoardRef.current = next;
+        setBoard(next);
+        setAnalysisUsed(view.analyzed);
+        setPeers(view.peers);
       },
-      onreconnect: () => {
-        setOnlineStatus(OnlineStatus.OFFLINE);
-        setPeers([]);
-        setVoicePeers([]);
-      },
-      onclose: () => {
-        setOnlineStatus(OnlineStatus.OFFLINE);
-        setPeers([]);
-        setVoicePeers([]);
-      },
-      onmessage: (evt: MessageEvent) => {
-        const msg = JSON.parse(evt.data) as RoomMessage & Message;
-        if (msg.st === null)
-          ws?.send(
-            JSON.stringify({
-              st: { board, analyzed: analysisUsedRef.current },
-            } as Message)
-          );
-        if (msg.st?.board) moveToBoard(msg.st.board, false);
-        if (msg.st?.analyzed) setAnalysisUsed(true);
-        if (msg.peers !== undefined) setPeers(msg.peers);
-        if (msg.voicePeers !== undefined) setVoicePeers(msg.voicePeers);
-        if (msg.rtc && rtcSignalHandlerRef.current)
-          rtcSignalHandlerRef.current(msg.rtc);
-      },
+      (e) => console.error("room", e),
+      (connected) => {
+        setOnlineStatus(connected ? OnlineStatus.ONLINE : OnlineStatus.OFFLINE);
+        if (!connected) setPeers([]);
+      }
+    );
+
+    const handled = new Set<string>();
+    const stopInbox = watch<Received[]>("inbox", {}, (signals) => {
+      const fresh = signals.filter((signal) => !handled.has(signal.id));
+      if (fresh.length === 0) return;
+      for (const signal of fresh) {
+        handled.add(signal.id);
+        if (signal.room === room)
+          rtcSignalHandlerRef.current?.({
+            type: signal.kind,
+            from: signal.from,
+            to: "",
+            payload: signal.payload,
+          });
+      }
+      mutate("ack", { ids: fresh.map((signal) => signal.id) }).catch(
+        console.error
+      );
     });
-    setWs(sockette);
+
     return () => {
-      sockette.close();
-      setWs(undefined);
+      clearInterval(interval);
+      window.removeEventListener("pagehide", leave);
+      heartbeatRef.current = () => {};
+      stopRoom();
+      stopInbox();
+      leave();
+      setOnlineStatus(OnlineStatus.OFFLINE);
       setPeers([]);
-      setVoicePeers([]);
       voiceChat.stopVoiceChat();
     };
   }, [roomPath, nickname]);
@@ -418,7 +529,7 @@ export const App: FunctionComponent = () => {
   }, [hasCopied]);
 
   const share = () => {
-    const url = `https://teeko.cc/room/${roomPath}`;
+    const url = `${location.origin}/room/${encodeURIComponent(roomPath ?? "")}`;
     if (navigator.share) {
       navigator.share({ title: `teeko.cc (${roomPath})`, text: "Teeko?", url });
     } else {
@@ -428,111 +539,154 @@ export const App: FunctionComponent = () => {
     }
   };
 
+  const link = (path: string) => ({
+    href: path,
+    onClick: (e: MouseEvent) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      navigate(path);
+    },
+    "aria-current":
+      route.type === parseRoute(path).type ? ("page" as const) : undefined,
+  });
+
   return (
     <IntlProvider definition={translations[lang]}>
-      <article class="top">
+      <main class={`route-${route.type}`}>
         <header>
-          <button
-            class={`icon ${route.type === "menu" ? "invisible" : ""}`}
-            onClick={() => navigate("/")}
-            aria-label={route.type === "rules" ? "Close" : "Menu"}
-          >
-            <FontAwesomeIcon icon={route.type === "rules" ? faClose : faBars} />
-          </button>
-          <button
-            class={`icon ${route.type !== "room" ? "invisible" : ""}`}
-            onClick={share}
-            aria-label="Invite"
-          >
-            <FontAwesomeIcon icon={hasCopied ? faClipboardCheck : faUserPlus} />
-          </button>
-          <h1>Teeko.cc</h1>
-          <select
-            aria-label="Language"
-            onChange={(e) => {
-              const v = (e.target as HTMLSelectElement).value;
-              localStorage.setItem("lang", v);
-              setLang(v);
-            }}
-          >
-            {Object.keys(translations).map((l) => (
-              <option value={l} selected={l === lang}>
-                {l.toUpperCase()}
-              </option>
-            ))}
-          </select>
+          <a class="brand" {...link("/")}>
+            <span class="brand-mark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            Teeko
+          </a>
+          <nav aria-label="Main navigation">
+            <a {...link("/rules")}>
+              <Text id="menu.rules" />
+            </a>
+            <a {...link("/play")}>
+              <Text id="titleBar.local" />
+            </a>
+            {route.type === "room" && (
+              <button class="quiet" onClick={share}>
+                <FontAwesomeIcon
+                  icon={hasCopied ? faClipboardCheck : faUserPlus}
+                />{" "}
+                <Text id={hasCopied ? "titleBar.copied" : "titleBar.invite"} />
+              </button>
+            )}
+            <select
+              class="quiet"
+              aria-label="Language"
+              onChange={(e) => {
+                const v = (e.target as HTMLSelectElement).value;
+                localStorage.setItem("lang", v);
+                setLang(v);
+              }}
+            >
+              {Object.keys(translations).map((l) => (
+                <option value={l} selected={l === lang}>
+                  {l.toUpperCase()}
+                </option>
+              ))}
+            </select>
+          </nav>
         </header>
 
         {route.type === "menu" && (
-          <menu>
-            <li>
-              <button onClick={() => navigate("/rules")}>
-                <FontAwesomeIcon icon={faBook} /> <Text id="menu.rules" />
-              </button>
-            </li>
-            <li>
-              <button onClick={() => navigate("/play")}>
-                <FontAwesomeIcon icon={faHouse} />{" "}
-                <Text id="menu.playLocally" />
-              </button>
-            </li>
-            {isOffline && (
-              <li class="offlineNotice">
-                <Text id="menu.offline" />
-              </li>
-            )}
-            {!isOffline && (
-              <>
-                <li class="dots">●</li>
-                <li>
-                  <Localizer>
-                    <input
-                      type="text"
-                      value={nickname}
-                      placeholder={<Text id="titleBar.nicknamePlaceholder" />}
-                      maxLength={256}
-                      onInput={(e: Event) =>
-                        setNickname((e.target as HTMLInputElement).value)
-                      }
-                    />
-                  </Localizer>
-                </li>
-                <li class="row">
-                  <button
-                    disabled={!nickname.trim() || isMatching}
-                    onClick={() => setMatching(true)}
-                  >
-                    <FontAwesomeIcon icon={faSearch} />{" "}
-                    <Text id="menu.findPlayer" />
-                  </button>
-                  <button
-                    disabled={!nickname.trim()}
-                    onClick={() => navigate("/friends")}
-                  >
-                    <FontAwesomeIcon icon={faUsers} />{" "}
-                    <Text id="menu.playWithFriends" />
-                  </button>
-                </li>
-                <li class="dots">●</li>
-                <li>
-                  <FooterLinks
-                    onInstall={
-                      installPrompt && !isStandalone ? handleInstall : undefined
-                    }
-                  />
-                </li>
-              </>
-            )}
-          </menu>
+          <>
+            <section class="intro">
+              <div>
+                <h1>
+                  <Text id="menu.tagline" />
+                </h1>
+                <p>
+                  <Text id="menu.pitch" />
+                </p>
+              </div>
+              <div class="intro-demo" aria-hidden="true">
+                <RuleDemo frames={winDemo} />
+              </div>
+            </section>
+            <div class="play-modes">
+              <section class="panel play-mode local-mode">
+                <h2>
+                  <Text id="menu.playLocally" />
+                </h2>
+                <p>
+                  <Text id="menu.localDesc" />
+                </p>
+                <a class="primary" {...link("/play")}>
+                  <FontAwesomeIcon icon={faHouse} />{" "}
+                  <Text id="menu.playLocally" />
+                </a>
+              </section>
+              <section class="panel play-mode online-mode">
+                <h2>
+                  <Text id="titleBar.online" />
+                </h2>
+                {isOffline ? (
+                  <p class="offlineNotice">
+                    <Text id="menu.offline" />
+                  </p>
+                ) : (
+                  <>
+                    <p>
+                      <Text id="menu.onlineDesc" />
+                    </p>
+                    <div class="online-actions">
+                      <Localizer>
+                        <input
+                          type="text"
+                          value={nickname}
+                          aria-label="Nickname"
+                          placeholder={
+                            <Text id="titleBar.nicknamePlaceholder" />
+                          }
+                          maxLength={256}
+                          onInput={(e: Event) =>
+                            setNickname((e.target as HTMLInputElement).value)
+                          }
+                        />
+                      </Localizer>
+                      <div class="online-buttons">
+                        <button
+                          class="primary"
+                          disabled={!nickname.trim() || isMatching}
+                          onClick={() => setMatching(true)}
+                        >
+                          <FontAwesomeIcon icon={faSearch} />{" "}
+                          <Text id="menu.findPlayer" />
+                        </button>
+                        <button
+                          class="quiet"
+                          disabled={!nickname.trim()}
+                          onClick={() => navigate("/friends")}
+                        >
+                          <FontAwesomeIcon icon={faUsers} />{" "}
+                          <Text id="menu.playWithFriends" />
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </section>
+            </div>
+          </>
         )}
 
         {route.type === "friends" && (
           <section class="friends">
-            <h2>
-              <Text id="titleBar.friends" />
-            </h2>
+            <div class="mode-heading">
+              <h1>
+                <Text id="titleBar.friends" />
+              </h1>
+            </div>
             <form
-              class="joinForm"
+              class="panel joinForm"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (nickname.trim()) joinRoom(nextRoom || randomID());
@@ -542,6 +696,7 @@ export const App: FunctionComponent = () => {
                 <input
                   type="text"
                   value={nextRoom}
+                  aria-label="Board name"
                   placeholder={<Text id="titleBar.boardNameInput" />}
                   maxLength={256}
                   onInput={(e: Event) =>
@@ -549,7 +704,7 @@ export const App: FunctionComponent = () => {
                   }
                 />
               </Localizer>
-              <button type="submit" disabled={!nickname.trim()}>
+              <button type="submit" class="primary" disabled={!nickname.trim()}>
                 <Text id="titleBar.join" />
               </button>
             </form>
@@ -561,7 +716,7 @@ export const App: FunctionComponent = () => {
         {roomPath && !nickname && (
           <section class="gameSection">
             <form
-              class="nicknamePrompt"
+              class="panel nicknamePrompt"
               onSubmit={(e) => {
                 e.preventDefault();
                 const input = (e.target as HTMLFormElement).elements.namedItem(
@@ -582,7 +737,7 @@ export const App: FunctionComponent = () => {
                   autoFocus
                 />
               </Localizer>
-              <button type="submit">
+              <button type="submit" class="primary">
                 <Text id="titleBar.join" />
               </button>
             </form>
@@ -590,53 +745,61 @@ export const App: FunctionComponent = () => {
         )}
 
         {showGame && (
-          <section class="gameSection">
-            <TitleBar
-              roomPath={roomPath}
-              peers={peers}
-              onlineStatus={onlineStatus}
-              voiceChat={voiceChat}
-              voicePeers={new Set(voicePeers)}
-            />
-            <Game
-              board={displayBoard}
-              roomPath={roomPath}
-              moveToBoard={moveToBoard}
-              disabled={isBotTurn}
-              singleBotMode={isLocalGame && botAEnabled !== botBEnabled}
-              bothBotsEnabled={isLocalGame && botAEnabled && botBEnabled}
-              botSelection={botSelection}
-              analysisUsed={analysisUsed}
-              onAnalysisUsed={handleAnalysisUsed}
-              onDisableBot={(player) =>
-                player === "a" ? setBotAEnabled(false) : setBotBEnabled(false)
-              }
-              dbProgress={dbProgress}
-            />
-          </section>
-        )}
-
-        {isLocalGame && (
-          <BotControls
-            bot={{
-              botAEnabled,
-              botBEnabled,
-              botADifficulty,
-              botBDifficulty,
-              botDelay,
-              botSelection,
-              dbProgress,
-              isBotTurn,
-              singleBotMode: botAEnabled !== botBEnabled,
-              autoRestart,
-              setBotAEnabled,
-              setBotBEnabled,
-              setBotADifficulty,
-              setBotBDifficulty,
-              setBotDelay,
-              setAutoRestart,
-            }}
-          />
+          <Game
+            board={displayBoard}
+            roomPath={roomPath}
+            moveToBoard={moveToBoard}
+            disabled={isBotTurn}
+            singleBotMode={isLocalGame && botAEnabled !== botBEnabled}
+            bothBotsEnabled={isLocalGame && botAEnabled && botBEnabled}
+            botSelection={botSelection}
+            analysisUsed={analysisUsed}
+            onAnalysisUsed={handleAnalysisUsed}
+            onDisableBot={(player) =>
+              player === "a" ? setBotAEnabled(false) : setBotBEnabled(false)
+            }
+            dbProgress={dbProgress}
+            header={
+              roomPath && (
+                <TitleBar
+                  roomPath={roomPath}
+                  onlineStatus={onlineStatus}
+                  voiceChat={voiceChat}
+                  peers={peers.map((peer) => peer.name)}
+                  voicePeers={
+                    new Set(
+                      peers
+                        .filter((peer) => peer.voice)
+                        .map((peer) => peer.name)
+                    )
+                  }
+                />
+              )
+            }
+          >
+            {isLocalGame && (
+              <BotControls
+                bot={{
+                  botAEnabled,
+                  botBEnabled,
+                  botADifficulty,
+                  botBDifficulty,
+                  botDelay,
+                  botSelection,
+                  dbProgress,
+                  isBotTurn,
+                  singleBotMode: botAEnabled !== botBEnabled,
+                  autoRestart,
+                  setBotAEnabled,
+                  setBotBEnabled,
+                  setBotADifficulty,
+                  setBotBDifficulty,
+                  setBotDelay,
+                  setAutoRestart,
+                }}
+              />
+            )}
+          </Game>
         )}
 
         {isMatching && (
@@ -644,12 +807,20 @@ export const App: FunctionComponent = () => {
             <p>
               {spinner} <Text id="titleBar.matching" />
             </p>
-            <button onClick={() => setMatching(false)}>
+            <button class="quiet" onClick={() => setMatching(false)}>
               <Text id="titleBar.cancel" />
             </button>
           </aside>
         )}
-      </article>
+
+        <footer class="site-footer">
+          <FooterLinks
+            onInstall={
+              installPrompt && !isStandalone ? handleInstall : undefined
+            }
+          />
+        </footer>
+      </main>
     </IntlProvider>
   );
 };

@@ -29,7 +29,7 @@ export const TitleBar: FunctionComponent<{
     <div class="titleBar">
       {roomPath && (
         <>
-          <h1>{decodeURI(roomPath)}</h1>
+          <h1>{roomPath}</h1>
           <div class="peers">
             {peers.length === 0 ? (
               <span class="alone">
@@ -93,13 +93,11 @@ export const TitleBar: FunctionComponent<{
             </div>
           )}
           <div
-            class="onlineStatus"
-            style={
-              onlineStatus === OnlineStatus.ONLINE ? "color:#0f0" : "color:#f00"
-            }
-          >
-            ⬤{" "}
-          </div>
+            class={`onlineStatus ${
+              onlineStatus === OnlineStatus.ONLINE ? "online" : "offline"
+            }`}
+            title={onlineStatus === OnlineStatus.ONLINE ? "Online" : "Offline"}
+          />
         </>
       )}
     </div>

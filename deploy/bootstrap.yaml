@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-flower-0
+  namespace: teeko
+spec:
+  storageClassName: local-path
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: flower-bootstrap
+  namespace: teeko
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: SEED_NODE
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: bootstrap
+          image: TEEKO_IMAGE
+          imagePullPolicy: Never
+          envFrom:
+            - secretRef:
+                name: flower-admin
+          command:
+            - sh
+            - -ec
+            - |
+              wait_ready() {
+                until wget -q -T 1 -O /dev/null http://127.0.0.1:8188/health/ready; do
+                  kill -0 "$flower_pid"
+                  sleep 1
+                done
+              }
+              stop_flower() {
+                kill -TERM "$flower_pid"
+                wait "$flower_pid"
+              }
+              # Purge the initial Raft entries after taking a snapshot so that
+              # new learners receive the database in the snapshot.
+              cargo-flower flower serve --dir /data --id 1 --http 127.0.0.1:8188 \
+                --bootstrap 1=flower-0.flower.teeko.svc.cluster.local:9198 \
+                --raft-snapshot-logs 1 --raft-keep-logs 0 &
+              flower_pid=$!
+              wait_ready
+              until ls /data/snapshots/*.snapshot >/dev/null 2>&1; do
+                kill -0 "$flower_pid"
+                sleep 1
+              done
+              stop_flower
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data-flower-0

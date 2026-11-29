@@ -54,7 +54,11 @@
     "findPlayer": "Chercher un·e adversaire",
     "playWithFriends": "Jouer avec des ami·e·s",
     "install": "Installer",
-    "offline": "Hors ligne"
+    "offline": "Hors ligne",
+    "tagline": "Alignez, ou formez un carré.",
+    "pitch": "Un jeu de stratégie à deux sur un plateau de 5×5. Posez vos quatre pions, puis glissez-les en ligne ou en petit carré.",
+    "localDesc": "Partagez un écran, ou affrontez un bot, de débutant à parfait.",
+    "onlineDesc": "Choisissez un pseudo, puis trouvez un·e adversaire ou invitez vos ami·e·s sur un plateau privé."
   },
   "bot": {
     "title": "Bot",

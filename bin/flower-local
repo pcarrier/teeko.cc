@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+state="$PWD/.local/flower"
+http_port=${FLOWER_HTTP_PORT:-8188}
+raft_port=${FLOWER_RAFT_PORT:-9198}
+export FLOWER_ENDPOINT=${FLOWER_ENDPOINT:-http://127.0.0.1:$http_port}
+umask 077
+mkdir -p "$state"
+if [[ ! -s "$state/token" ]]; then
+    (set -C; openssl rand -hex 32 > "$state/token") || true
+fi
+export FLOWER_ADMIN_TOKEN=${FLOWER_ADMIN_TOKEN:-$(cat "$state/token")}
+flower=${FLOWER_CLI:-$state/tools/bin/cargo-flower}
+
+case "${1:-}" in
+    install)
+        if [[ -n "${FLOWER_CLI:-}" ]]; then
+            test -x "$flower"
+        else
+            CARGO_TARGET_DIR="$state/build" cargo install --locked --debug \
+                --path "${FLOWER_SOURCE:?Enter nix develop first}/crates/cargo-flower" --root "$state/tools"
+        fi
+        ;;
+    serve)
+        exec "$flower" flower serve --dir "${FLOWER_DATA_DIR:-$state/data}" --id 1 --bootstrap 1 \
+            --http "127.0.0.1:$http_port" --raft "127.0.0.1:$raft_port"
+        ;;
+    ready)
+        "$flower" flower status | grep 'state=Leader' >/dev/null
+        ;;
+    deploy)
+        "$flower" flower build --package teeko-app --locked
+        exec "$flower" flower deploy --db "${FLOWER_DATABASE:-teeko}" --module app --wasm .flower/teeko-app.wasm
+        ;;
+    web)
+        cd ui
+        bun install --frozen-lockfile
+        exec bun run build
+        ;;
+    gateway)
+        exec cargo run --release --locked --package teeko-gateway
+        ;;
+    *)
+        echo "Usage: $0 {install|serve|ready|deploy|web|gateway}" >&2
+        exit 2
+        ;;
+esac

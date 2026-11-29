@@ -6,41 +6,48 @@ export const Help: FunctionComponent<{ onPlay?: () => void }> = ({
   onPlay,
 }) => (
   <div class="help">
-    <p class="intro">
-      <Text id="help.open" />
-    </p>
-    <section class="rule">
-      <h2>
-        <span class="ruleNum">1</span>
-        <Text id="help.placeTitle" />
-      </h2>
+    <div class="mode-heading">
+      <h1>
+        <Text id="menu.rules" />
+      </h1>
       <p>
-        <Text id="help.place" />
+        <Text id="help.open" />
       </p>
-      <RuleDemo frames={placeDemo} />
-    </section>
-    <section class="rule">
-      <h2>
-        <span class="ruleNum">2</span>
-        <Text id="help.moveTitle" />
-      </h2>
-      <p>
-        <Text id="help.move" />
-      </p>
-      <RuleDemo frames={moveDemo} />
-    </section>
-    <section class="rule">
-      <h2>
-        <span class="ruleNum">3</span>
-        <Text id="help.winTitle" />
-      </h2>
-      <p>
-        <Text id="help.win" />
-      </p>
-      <RuleDemo frames={winDemo} />
-    </section>
+    </div>
+    <div class="rules-grid">
+      <section class="rule">
+        <h2>
+          <span class="ruleNum">1</span>
+          <Text id="help.placeTitle" />
+        </h2>
+        <p>
+          <Text id="help.place" />
+        </p>
+        <RuleDemo frames={placeDemo} />
+      </section>
+      <section class="rule">
+        <h2>
+          <span class="ruleNum">2</span>
+          <Text id="help.moveTitle" />
+        </h2>
+        <p>
+          <Text id="help.move" />
+        </p>
+        <RuleDemo frames={moveDemo} />
+      </section>
+      <section class="rule">
+        <h2>
+          <span class="ruleNum">3</span>
+          <Text id="help.winTitle" />
+        </h2>
+        <p>
+          <Text id="help.win" />
+        </p>
+        <RuleDemo frames={winDemo} />
+      </section>
+    </div>
     {onPlay && (
-      <button class="playCta" onClick={onPlay}>
+      <button class="primary playCta" onClick={onPlay}>
         <Text id="help.close" />
       </button>
     )}

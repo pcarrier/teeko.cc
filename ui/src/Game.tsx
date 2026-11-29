@@ -1,4 +1,4 @@
-import { FunctionComponent } from "preact";
+import { ComponentChildren, FunctionComponent } from "preact";
 import {
   useEffect,
   useLayoutEffect,
@@ -80,6 +80,8 @@ export const Game: FunctionComponent<{
   onAnalysisUsed?: () => void;
   onDisableBot?: (player: "a" | "b") => void;
   dbProgress?: number;
+  header?: ComponentChildren;
+  children?: ComponentChildren;
 }> = ({
   board,
   roomPath,
@@ -92,6 +94,8 @@ export const Game: FunctionComponent<{
   onAnalysisUsed,
   onDisableBot,
   dbProgress,
+  header,
+  children,
 }) => {
   const [analysisOn, setAnalysisOn] = useState(
     () => localStorage.getItem("analysisOn") === "true"
@@ -244,47 +248,53 @@ export const Game: FunctionComponent<{
   );
 
   return (
-    <div class="game">
-      <BoardView
-        board={viewingBoard}
-        place={place}
-        move={move}
-        klass="full"
-        showStatus
-        analysis={analysisOn ? analysisMoves : undefined}
-        botSelection={botSelection}
-      />
-      <ol class="moveHistory" ref={moveListRef} onScroll={onMoveListScroll}>
-        {board.m.map((m, i) => (
-          <li
-            class={classnames({
-              selected: safeViewingMove === i,
-              forced: analysisOn && isForcedMove(i),
-            })}
-            onClick={() => setViewingMove(i)}
-          >
-            {i + 1}. {formatMove(m)}
-          </li>
-        ))}
-      </ol>
-      <div class="labeledButtons">
-        <button
-          onClick={undo}
-          disabled={board.m.length === 0 || bothBotsEnabled}
-        >
-          <FontAwesomeIcon icon={faBackwardStep} /> <Text id="buttons.undo" />
-        </button>
-        {restartButton}
-        {analysisButton(analysisOn)}
+    <div class="game table">
+      <div class="boardColumn">
+        <BoardView
+          board={viewingBoard}
+          place={place}
+          move={move}
+          klass="full"
+          showStatus
+          analysis={analysisOn ? analysisMoves : undefined}
+          botSelection={botSelection}
+        />
       </div>
-      {analysisLoading && (
-        <p class="dbProgress">
-          <Text
-            id="bot.loading"
-            fields={{ progress: Math.round((dbProgress ?? 0) * 100) }}
-          />
-        </p>
-      )}
+      <div class="controls">
+        {header}
+        <ol class="moveHistory" ref={moveListRef} onScroll={onMoveListScroll}>
+          {board.m.map((m, i) => (
+            <li
+              class={classnames({
+                selected: safeViewingMove === i,
+                forced: analysisOn && isForcedMove(i),
+              })}
+              onClick={() => setViewingMove(i)}
+            >
+              {i + 1}. {formatMove(m)}
+            </li>
+          ))}
+        </ol>
+        <div class="labeledButtons">
+          <button
+            onClick={undo}
+            disabled={board.m.length === 0 || bothBotsEnabled}
+          >
+            <FontAwesomeIcon icon={faBackwardStep} /> <Text id="buttons.undo" />
+          </button>
+          {restartButton}
+          {analysisButton(analysisOn)}
+        </div>
+        {analysisLoading && (
+          <p class="dbProgress">
+            <Text
+              id="bot.loading"
+              fields={{ progress: Math.round((dbProgress ?? 0) * 100) }}
+            />
+          </p>
+        )}
+        {children}
+      </div>
     </div>
   );
 };

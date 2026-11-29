@@ -1,0 +1,256 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+case $# in
+    0) context= ;;
+    2) [[ $1 == --context && -n $2 ]] || { echo "Usage: $0 [--context <xmit-kube-context>]" >&2; exit 2; }
+       context=$2 ;;
+    *) echo "Usage: $0 [--context <xmit-kube-context>]" >&2; exit 2 ;;
+esac
+
+remote() {
+    ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=10 \
+        -o ServerAliveCountMax=3 "$@"
+}
+
+kube() {
+    if [[ -n $context ]]; then
+        kubectl --context "$context" "$@"
+    else
+        local args
+        printf -v args ' %q' "$@"
+        remote deploy@i0.xmit.dev "sudo -n /run/current-system/sw/bin/k3s kubectl$args"
+    fi
+}
+fail() { echo "$*" >&2; exit 1; }
+progress() { printf '%s\n' "$*" >&2; }
+
+progress "Checking the xmit K3s target"
+nodes=$(kube get nodes -o json) || fail "Cannot reach xmit K3s ${context:+with context $context}."
+expected='{"i0":"10.77.0.1","i1":"10.77.0.2","i2":"10.77.0.3"}'
+jq -e --argjson expected "$expected" '
+  ([.items[] | {
+    key: .metadata.name,
+    value: [.status.addresses[] | select(.type == "InternalIP") | .address]
+  }] | from_entries) as $actual
+  | $expected | to_entries | all(. as $node | ($actual[$node.key] // []) | index($node.value) != null)
+' <<<"$nodes" >/dev/null || fail "The Kubernetes target does not match the xmit K3s nodes."
+kube -n kube-system get gateway/public issuer/letsencrypt >/dev/null
+kube get storageclass/local-path >/dev/null
+umask 077
+temp=$(mktemp -d)
+remote_build=
+upload_host=
+upload_dir=
+cleanup() {
+    if [[ -n $upload_dir ]]; then
+        remote "$upload_host" "rm -r -- '$upload_dir'" || true
+    fi
+    if [[ -n $remote_build ]]; then
+        remote deploy@i2.xmit.dev "rm -r -- '$remote_build'" || true
+    fi
+    rm -r -- "$temp"
+}
+trap cleanup EXIT
+
+progress "Building the browser app"
+command -v bun >/dev/null || fail "Run this from nix develop, which provides Bun."
+(cd ui && bun install --frozen-lockfile && bun run build) >&2
+
+# Snapshot the build inputs without copying Git, local state, or credentials.
+COPYFILE_DISABLE=1 tar -cf "$temp/source.tar" flake.nix flake.lock Cargo.toml Cargo.lock nix/image.nix bin/stage-web \
+    app/Cargo.toml app/src gateway/Cargo.toml gateway/src ui/dist
+archive=
+if [[ $(uname -s):$(uname -m) == Linux:x86_64 ]]; then
+    progress "Building the teeko.cc image locally"
+    mkdir "$temp/source"
+    tar -xf "$temp/source.tar" -C "$temp/source"
+    flake="path:$temp/source#packages.x86_64-linux.oci"
+    nix build --print-build-logs --out-link "$temp/image" "$flake"
+    tag=$(nix eval --raw "$flake.imageTag")
+    archive="$temp/image"
+else
+    progress "Building the teeko.cc image on i2"
+    directory=$(remote deploy@i2.xmit.dev 'mktemp -d /var/tmp/teeko-build.XXXXXXXX')
+    [[ $directory =~ ^/var/tmp/teeko-build\.[a-zA-Z0-9]+$ ]] || fail "Unexpected build directory from i2."
+    remote_build=$directory
+    remote deploy@i2.xmit.dev "timeout 120s tar -xf - -C '$remote_build'" < "$temp/source.tar"
+    flake="path:$remote_build#packages.x86_64-linux.oci"
+    tag=$(remote deploy@i2.xmit.dev \
+        "nix build --print-build-logs --keep-going --max-jobs 2 --cores 4 --out-link '$remote_build/image' '$flake' >&2 && nix eval --raw '$flake.imageTag'")
+fi
+
+image_name=teeko.local/teeko
+[[ $tag =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]] || fail "Unexpected OCI image tag."
+image="$image_name:$tag"
+inspect="sudo -n timeout 30s /run/current-system/sw/bin/k3s crictl inspecti '$image'"
+import="sudo -n timeout --kill-after=10s 300s /run/current-system/sw/bin/k3s ctr images import --base-name $image_name"
+for host in i0 i1 i2; do
+    if remote "deploy@$host.xmit.dev" "$inspect >/dev/null 2>&1"; then
+        progress "$host already has $image"
+        continue
+    else
+        status=$?
+        [[ $status == 1 ]] || fail "Could not check the teeko.cc image on $host (exit $status)."
+    fi
+    if [[ $host == i2 && -n $remote_build ]]; then
+        progress "Importing $image on i2 from the build output"
+        remote deploy@i2.xmit.dev "$import '$remote_build/image'" ||
+            fail "Could not import the teeko.cc image on i2."
+    else
+        command -v rsync >/dev/null || fail "Install rsync to upload the teeko.cc image to $host."
+        if [[ -z $archive ]]; then
+            progress "Downloading $image from i2"
+            archive="$temp/teeko.oci.tar"
+            remote -o Compression=no deploy@i2.xmit.dev "timeout 300s cat '$remote_build/image'" > "$archive" ||
+                fail "Could not download the teeko.cc image from i2."
+        fi
+        upload_host="deploy@$host.xmit.dev"
+        staging=$(remote "$upload_host" 'mktemp -d /var/tmp/teeko-image.XXXXXXXX')
+        [[ $staging =~ ^/var/tmp/teeko-image\.[a-zA-Z0-9]+$ ]] ||
+            fail "Unexpected upload directory from $host."
+        upload_dir=$staging
+        progress "Uploading $image to $host"
+        for attempt in {1..3}; do
+            if rsync --copy-links --partial --append --progress --timeout=30 --bwlimit=2048 \
+                -e 'ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=10 -o ServerAliveCountMax=3 -o Compression=no -o IPQoS=none' \
+                "$archive" "$upload_host:$upload_dir/image.tar"; then
+                break
+            fi
+            [[ $attempt != 3 ]] || fail "Could not upload the teeko.cc image to $host."
+            progress "Resuming the image upload to $host"
+        done
+        progress "Importing $image on $host"
+        remote "$upload_host" "$import '$upload_dir/image.tar'" ||
+            fail "Could not import the teeko.cc image on $host."
+        remote "$upload_host" "rm -r -- '$upload_dir'" ||
+            progress "Could not remove the staging directory $upload_dir on $host."
+        upload_dir=
+    fi
+    remote "deploy@$host.xmit.dev" "$inspect >/dev/null"
+done
+
+kube apply -f - < deploy/namespace.yaml
+secret=$(kube -n teeko get secret/flower-admin --ignore-not-found -o name)
+if [[ -z $secret ]]; then
+    openssl rand -hex 32 | tr -d '\n' | kube -n teeko create secret generic flower-admin \
+        --from-file=FLOWER_ADMIN_TOKEN=/dev/stdin
+fi
+
+# Matchmaking notices go to Discord when DISCORD_WEBHOOK is set here or saved
+# in .local/discord-webhook; an existing secret stays otherwise.
+if [[ -z ${DISCORD_WEBHOOK:-} && -s .local/discord-webhook ]]; then
+    DISCORD_WEBHOOK=$(<.local/discord-webhook)
+fi
+if [[ -n ${DISCORD_WEBHOOK:-} ]]; then
+    printf '%s' "$DISCORD_WEBHOOK" | kube -n teeko create secret generic discord \
+        --from-file=DISCORD_WEBHOOK=/dev/stdin --dry-run=client -o yaml | kube apply -f -
+fi
+
+kube apply -f - < deploy/certificate.yaml
+gateway=$(kube -n kube-system get gateway/public -o json)
+# Preserve listeners for other applications and guard against concurrent changes.
+patch=$(jq --slurpfile listener deploy/listener.json '
+    ($listener[0]) as $desired
+    | (.spec.listeners | map(.name) | index($desired.name)) as $index
+    | if $index != null then
+        if .spec.listeners[$index].hostname == $desired.hostname
+          and .spec.listeners[$index].port == $desired.port
+          and .spec.listeners[$index].protocol == $desired.protocol
+          and .spec.listeners[$index].tls.mode == $desired.tls.mode
+          and .spec.listeners[$index].tls.certificateRefs[0].name == $desired.tls.certificateRefs[0].name
+          and .spec.listeners[$index].allowedRoutes == $desired.allowedRoutes
+        then []
+        else error("Existing teeko-https listener differs from the expected configuration")
+        end
+      else [
+        {op: "test", path: "/metadata/resourceVersion", value: .metadata.resourceVersion},
+        {op: "add", path: "/spec/listeners/-", value: $desired}
+      ] end
+' <<<"$gateway")
+if [[ $patch != '[]' ]]; then
+    kube -n kube-system patch gateway/public --type=json --patch "$patch"
+fi
+
+flower() {
+    local pod=$1
+    shift
+    kube -n teeko exec "$pod" -c flower -- cargo-flower flower "$@" --endpoint http://127.0.0.1:8188
+}
+
+statefulset=$(kube -n teeko get statefulset/flower --ignore-not-found -o name)
+if [[ -z $statefulset ]]; then
+    bootstrap=$(kube -n teeko get job/flower-bootstrap --ignore-not-found -o name)
+    if [[ -z $bootstrap ]]; then
+        seed_volume=$(kube -n teeko get pvc/data-flower-0 --ignore-not-found -o jsonpath='{.spec.volumeName}')
+        [[ -z $seed_volume ]] || fail "An existing Flower seed volume requires recovery before bootstrapping."
+        sed -e "s|image: TEEKO_IMAGE|image: $image|" -e "s|SEED_NODE|i0|" deploy/bootstrap.yaml | kube apply -f -
+    fi
+    kube -n teeko wait job/flower-bootstrap --for=condition=Complete --timeout=10m
+else
+    progress "Preserving the currently served web files"
+    for pod in flower-0 flower-1 flower-2; do
+        kube -n teeko exec -i "$pod" -c flower -- sh -s -- stage /share/teeko/dist /data/web < bin/stage-web
+    done
+fi
+
+progress "Applying the Flower StatefulSet"
+sed "s|image: TEEKO_IMAGE|image: $image|" deploy/workload.yaml | kube apply -f -
+kube -n teeko wait pod/flower-0 --for=condition=Ready --timeout=5m
+has_three_voters() {
+    grep -qxF 'voters[0]=1,2,3' <<<"$1" && ! grep -q '^voters\[1\]' <<<"$1"
+}
+
+for attempt in {1..6}; do
+    membership=$(flower flower-0 membership)
+    if has_three_voters "$membership"; then
+        break
+    fi
+    kube -n teeko wait pod/flower-1 pod/flower-2 --timeout=5m \
+        --for='jsonpath={.status.containerStatuses[?(@.name=="flower")].started}=true'
+    if flower flower-0 membership \
+        --members 1=flower-0.flower.teeko.svc.cluster.local:9198 \
+        --members 2=flower-1.flower.teeko.svc.cluster.local:9198 \
+        --members 3=flower-2.flower.teeko.svc.cluster.local:9198; then
+        break
+    fi
+    sleep 3
+done
+membership=$(flower flower-0 membership)
+has_three_voters "$membership" || fail "Flower did not commit the three-voter configuration."
+kube -n teeko rollout status statefulset/flower --timeout=5m
+progress "Deploying the teeko.cc module and checking the gateways"
+flower flower-0 deploy --db teeko --module app --wasm /share/teeko/app.wasm
+for pod in flower-0 flower-1 flower-2; do
+    membership=$(flower "$pod" membership)
+    has_three_voters "$membership" || fail "$pod has not applied the three-voter configuration."
+    for attempt in {1..6}; do
+        if kube -n teeko exec "$pod" -c gateway -- wget -q -T 10 -O - \
+            --header='Content-Type: application/json' --post-data='{}' \
+            http://127.0.0.1:4280/api/query/ping | jq -e '.value == true' >/dev/null; then
+            break
+        fi
+        [[ $attempt != 6 ]] || fail "$pod could not reach the module."
+        sleep 3
+    done
+done
+progress "Publishing the new web page"
+for pod in flower-0 flower-1 flower-2; do
+    kube -n teeko exec "$pod" -c flower -- stage-teeko-web publish /share/teeko/dist /data/web
+done
+kube apply -f - < deploy/route.yaml
+# The certificate uses an HTTP-01 challenge, so it can only issue once
+# teeko.cc resolves to the ingress nodes.
+ingress='5.9.17.230 5.9.17.76 5.9.17.77'
+resolved=$(dig +short A teeko.cc 2>/dev/null | sort | tr '\n' ' ' | sed 's/ $//')
+if [[ $resolved != "$ingress" ]]; then
+    progress "teeko.cc resolves to '$resolved', not the ingress nodes ($ingress)."
+    progress "Everything else is deployed. Point the three A records at them, then run this again."
+    exit 0
+fi
+kube -n kube-system wait certificate/teeko --for=condition=Ready --timeout=10m
+curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-all-errors \
+    --retry-delay 3 --max-time 10 --header "Content-Type: application/json" \
+    --data '{}' https://teeko.cc/api/query/ping | jq -e '.value == true' >/dev/null
+printf 'teeko.cc is available at https://teeko.cc/\n'

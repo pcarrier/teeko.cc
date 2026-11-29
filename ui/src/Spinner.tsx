@@ -5,7 +5,7 @@ export const spinner = (
     width="11pt"
     height="11pt"
   >
-    <circle r="0.35" fill="#0040ff" cx="0" cy="0">
+    <circle r="0.35" fill="#3fa0ff" cx="0" cy="0">
       <animate
         calcMode="spline"
         attributeName="cx"
@@ -25,7 +25,7 @@ export const spinner = (
         keySplines="0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1"
       />
     </circle>
-    <circle r="0.35" fill="#0040ff" cx="1" cy="0">
+    <circle r="0.35" fill="#3fa0ff" cx="1" cy="0">
       <animate
         calcMode="spline"
         attributeName="cx"
@@ -45,7 +45,7 @@ export const spinner = (
         keySplines="0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1"
       />
     </circle>
-    <circle r="0.35" fill="#0040ff" cx="2" cy="0">
+    <circle r="0.35" fill="#3fa0ff" cx="2" cy="0">
       <animate
         calcMode="spline"
         attributeName="cx"
@@ -65,7 +65,7 @@ export const spinner = (
         keySplines="0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1"
       />
     </circle>
-    <circle r="0.35" fill="#0040ff" cx="2" cy="1">
+    <circle r="0.35" fill="#3fa0ff" cx="2" cy="1">
       <animate
         calcMode="spline"
         attributeName="cx"
@@ -85,7 +85,7 @@ export const spinner = (
         keySplines="0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1"
       />
     </circle>
-    <circle r="0.35" fill="#ff0000" cx="2" cy="2">
+    <circle r="0.35" fill="#ff5a4a" cx="2" cy="2">
       <animate
         calcMode="spline"
         attributeName="cx"
@@ -105,7 +105,7 @@ export const spinner = (
         keySplines="0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1"
       />
     </circle>
-    <circle r="0.35" fill="#ff0000" cx="1" cy="2">
+    <circle r="0.35" fill="#ff5a4a" cx="1" cy="2">
       <animate
         calcMode="spline"
         attributeName="cx"
@@ -125,7 +125,7 @@ export const spinner = (
         keySplines="0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1"
       />
     </circle>
-    <circle r="0.35" fill="#ff0000" cx="0" cy="2">
+    <circle r="0.35" fill="#ff5a4a" cx="0" cy="2">
       <animate
         calcMode="spline"
         attributeName="cx"
@@ -145,7 +145,7 @@ export const spinner = (
         keySplines="0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1; 0.8 0 0.2 1"
       />
     </circle>
-    <circle r="0.35" fill="#ff0000" cx="0" cy="1">
+    <circle r="0.35" fill="#ff5a4a" cx="0" cy="1">
       <animate
         calcMode="spline"
         attributeName="cx"

@@ -1,3 +1,4 @@
+import dbUrl from "./assets/db2?url";
 import {
   Board,
   WINNING_POSITIONS,
@@ -218,7 +219,7 @@ async function loadDatabase(): Promise<void> {
 
   dbLoading = (async () => {
     notify(0);
-    const res = await fetch("/assets/db2");
+    const res = await fetch(dbUrl);
     if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
 
     // Get content length for progress

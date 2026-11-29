@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+mode=$1
+source=$2
+target=$3
+
+case "$mode" in
+    stage|publish) ;;
+    *) echo "Usage: $0 {stage|publish} <source> <target>" >&2; exit 2 ;;
+esac
+
+cd "$source"
+test -s index.html
+mkdir -p "$target"
+
+install_file() {
+    directory="$target/${1%/*}"
+    mkdir -p "$directory"
+    temporary=$(mktemp "$directory/.teeko.XXXXXXXX")
+    trap 'rm -f "$temporary"' EXIT
+    cp "$1" "$temporary"
+    mv -f "$temporary" "$target/$1"
+    trap - EXIT
+}
+
+# Keep previous hashed assets available for browsers holding an older page.
+files=$(find . -type f ! -path ./index.html)
+while IFS= read -r file; do
+    [ -n "$file" ] || continue
+    if [ "$mode" = publish ] || [ ! -f "$target/$file" ]; then
+        install_file "$file"
+    fi
+done <<FILES
+$files
+FILES
+
+# Stage the initial page only once. Publish later, when every replica has the
+# new files, so a browser can fetch the page and its assets from any replica.
+if [ "$mode" = publish ] || [ ! -f "$target/index.html" ]; then
+    install_file ./index.html
+fi

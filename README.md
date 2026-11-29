@@ -4,6 +4,43 @@ This is an edition of Teeko published at [teeko.cc](https://teeko.cc).
 
 Contributions more than welcome.
 
+
+## Run locally
+
+From the repository root, run:
+
+```sh
+nix develop --command process-compose up
+```
+
+Process Compose builds the Flower CLI, starts Flower, builds and deploys the game module, builds the browser app with Bun and Vite, and starts the gateway. Open [http://localhost:4280](http://localhost:4280). The first run takes a few minutes. For hot reload, run `bun run dev` in `ui` while the stack runs: Vite proxies `/api` to the gateway.
+
+If another local Flower instance is running, set `FLOWER_HTTP_PORT`, `FLOWER_RAFT_PORT`, `FLOWER_DATA_DIR` and `PORT` to separate values. Set `FLOWER_CLI` to an existing `cargo-flower` built from the same Flower revision to skip building it.
+
+`cargo test -p teeko-app` checks the rules.
+
+## Deploy to xmit K3s
+
+The target is the K3s fleet in `xmit-dev/sys`, as for Overpip: it needs the public Traefik Gateway, the `letsencrypt` issuer and the `local-path` storage class, and SSH as `deploy` on all three nodes. From `nix develop`:
+
+```sh
+./bin/deploy
+```
+
+Matchmaking notices go to the Discord webhook in `DISCORD_WEBHOOK` or `.local/discord-webhook` (git-ignored); once set, the cluster keeps it. The command builds the browser app, builds the OCI image with Nix (over SSH on i2 unless run on x86-64 Linux), imports it on each node, and runs Flower as a three-voter StatefulSet with a gateway beside each voter. Pass `--context <xmit-kube-context>` to use a local kubeconfig instead of K3s kubectl over SSH to i0.
+
+The certificate uses an HTTP-01 challenge, so `teeko.cc` must have three **A** records, `5.9.17.230`, `5.9.17.77` and `5.9.17.76`, before it can issue. Until then the command deploys everything else and says so; run it again once DNS points at the cluster.
+
+Deploys do not break pages already open. Hashed files under `/assets/` are cached for good and never removed: the deploy stages the new files on every replica's volume next to the old ones, deploys the module, and only then publishes the new `index.html`. Everything outside `/assets/` revalidates on each load, and a missing file is a 404 rather than the page.
+
+## Architecture
+
+- `ui/` is the browser app (Preact, built by Vite). Local games and bots run entirely in the browser; the bot loads its solved-game database from `/assets/db2-<hash>`.
+- `app/` is the Flower module, the authority for online play. Each browser starts a guest session and keeps its bearer token in local storage. Rooms hold the board and its two seats: the first player to move as Blue or Red takes that seat until the board restarts, and the module checks every move against the rules. Presence is a heartbeat that lapses after 50 seconds, matchmaking pairs the next two seekers into a fresh room, and WebRTC voice signals wait in their recipient's inbox until acknowledged.
+- `gateway/` serves `ui/dist` and forwards `POST /api/{query|mutate|watch}/{method}` to the `app` module of one Flower database, streaming watches back as server-sent events. It holds no Flower credentials. When `DISCORD_WEBHOOK` is set, it posts the matchmaking notices mutations return.
+
+`HOST` and `PORT` select the gateway's listen address, `FLOWER_ENDPOINT` the Flower node, `FLOWER_DATABASE` the database (`teeko` by default) and `TEEKO_DIST` the built app (`ui/dist`). Keep Flower's HTTP API reachable only from the gateway.
+
 ## Contributors
 
 - Pierre Carrier

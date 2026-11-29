@@ -54,7 +54,11 @@
     "findPlayer": "寻找对手",
     "playWithFriends": "与好友对战",
     "install": "安装",
-    "offline": "当前离线"
+    "offline": "当前离线",
+    "tagline": "连成一线，或围成方块。",
+    "pitch": "5×5 棋盘上的双人策略游戏。先放下四枚棋子，再移动它们连成一线或组成小方块。",
+    "localDesc": "同屏对战，或挑战从入门到完美的机器人。",
+    "onlineDesc": "取个昵称，然后寻找对手或邀请好友到私人棋盘。"
   },
   "bot": {
     "title": "机器人",

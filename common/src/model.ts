@@ -83,30 +83,11 @@ export function y(pos: number) {
   return Math.floor(pos / SIZE);
 }
 
-export type State = {
-  board?: Board;
-  analyzed?: boolean; // true if player used analysis
-};
-
-export type Message = {
-  join?: string;
-  pop?: number;
-  st?: State;
-};
-
 export type RTCSignal = {
   type: "offer" | "answer" | "ice-candidate";
   from: string;
   to: string;
   payload: unknown;
-};
-
-export type RoomMessage = {
-  st?: State;
-  rtc?: RTCSignal;
-  peers?: string[];
-  voice?: boolean;
-  voicePeers?: string[];
 };
 
 export function computeMove(board: Board, from: number, to: number) {

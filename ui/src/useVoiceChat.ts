@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
-import type Sockette from "sockette";
-import type { RoomMessage, RTCSignal } from "teeko-cc-common/src/model";
+import type { RTCSignal } from "teeko-cc-common/src/model";
+
+/** How voice chat reaches the other players in the room. */
+export type Signaling = {
+  send(signal: Omit<RTCSignal, "from">): void;
+  setVoice(enabled: boolean): void;
+};
 
 export type VoiceChatState = "off" | "connecting" | "connected" | "error";
 
@@ -30,8 +35,9 @@ function setVoiceHash(enabled: boolean) {
 }
 
 export function useVoiceChat(
-  ws: Sockette | undefined,
+  ws: Signaling | undefined,
   isConnected: boolean,
+  /** This player's ID, which peers use to address signals. */
   nickname: string,
   peers: string[],
   onRTCSignal: (handler: (signal: RTCSignal) => void) => void
@@ -63,12 +69,7 @@ export function useVoiceChat(
   }, [nickname]);
 
   const sendSignal = useCallback((signal: Omit<RTCSignal, "from">) => {
-    if (wsRef.current && isConnectedRef.current) {
-      const msg: RoomMessage = {
-        rtc: { ...signal, from: nicknameRef.current } as RTCSignal,
-      };
-      wsRef.current.send(JSON.stringify(msg));
-    }
+    if (wsRef.current && isConnectedRef.current) wsRef.current.send(signal);
   }, []);
 
   const createPeerConnection = useCallback(
@@ -230,7 +231,7 @@ export function useVoiceChat(
 
       // Announce voice chat to server
       if (wsRef.current && isConnectedRef.current) {
-        wsRef.current.send(JSON.stringify({ voice: true }));
+        wsRef.current.setVoice(true);
       }
 
       // Initiate connections to all peers (we initiate if our nickname is "smaller")
@@ -249,7 +250,7 @@ export function useVoiceChat(
   const stopVoiceChat = useCallback(() => {
     // Announce leaving voice chat to server
     if (wsRef.current && isConnectedRef.current) {
-      wsRef.current.send(JSON.stringify({ voice: false }));
+      wsRef.current.setVoice(false);
     }
 
     // Stop local stream

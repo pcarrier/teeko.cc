@@ -54,7 +54,11 @@
     "findPlayer": "Trovi ludanton",
     "playWithFriends": "Ludi kun amikoj",
     "install": "Instali",
-    "offline": "Nuntempe senreta"
+    "offline": "Nuntempe senreta",
+    "tagline": "Vicigu, aŭ kvadratigu.",
+    "pitch": "Strategia ludo por du sur tabulo 5×5. Metu viajn kvar pecojn, poste glitigu ilin en vicon aŭ malgrandan kvadraton.",
+    "localDesc": "Kunhavu unu ekranon, aŭ defiu roboton, de komencanto ĝis perfekta.",
+    "onlineDesc": "Elektu kromnomon, poste trovu kontraŭulon aŭ invitu amikojn al privata tabulo."
   },
   "bot": {
     "title": "Roboto",

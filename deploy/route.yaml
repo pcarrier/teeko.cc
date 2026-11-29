@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: teeko
+  namespace: teeko
+spec:
+  selector:
+    app: teeko-ha
+  ports:
+    - port: 80
+      targetPort: http
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: teeko
+  namespace: teeko
+spec:
+  parentRefs:
+    - name: public
+      namespace: kube-system
+      sectionName: teeko-https
+  hostnames:
+    - teeko.cc
+  rules:
+    - backendRefs:
+        - name: teeko
+          port: 80

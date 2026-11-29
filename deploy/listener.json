@@ -1,0 +1,16 @@
+{
+  "name": "teeko-https",
+  "hostname": "teeko.cc",
+  "port": 443,
+  "protocol": "HTTPS",
+  "tls": {
+    "mode": "Terminate",
+    "certificateRefs": [{ "name": "teeko-tls" }]
+  },
+  "allowedRoutes": {
+    "namespaces": {
+      "from": "Selector",
+      "selector": { "matchLabels": { "xmit.dev/public-routes": "true" } }
+    }
+  }
+}
