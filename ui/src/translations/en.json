@@ -18,17 +18,13 @@
     "wikipedia": "Wikipedia",
     "undo": "Undo",
     "restart": "Restart",
-    "analysis": "Analyze"
+    "analysis": "Analyze",
+    "dismiss": "Dismiss"
   },
   "titleBar": {
     "local": "Local",
     "online": "Online",
-    "nicknamePlaceholder": "Choose a nickname",
-    "matching": "Finding a player…",
-    "friends": "Play with friends",
     "cancel": "Cancel",
-    "boardNameInput": "Board name (optional)",
-    "join": "Join",
     "invite": "Invite",
     "copied": "Copied!",
     "alone": "alone"
@@ -55,7 +51,8 @@
     "tagline": "Line up, or square up.",
     "pitch": "A strategy game for two on a 5×5 board. Place your four pieces, then slide them into a line or a small square.",
     "localDesc": "Share one screen, or take on a bot from beginner to perfect.",
-    "onlineDesc": "Choose a nickname, then find an opponent or invite friends to a private board."
+    "onlineDesc": "Find an opponent, invite a friend with a link, or replay finished games.",
+    "openLobby": "Open the lobby"
   },
   "bot": {
     "difficulty": "Difficulty:",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "Language",
-    "nickname": "Nickname",
-    "boardName": "Board name",
     "difficulty": "Difficulty",
     "mainNav": "Main navigation",
     "links": "Links",
@@ -80,6 +75,64 @@
     "mute": "Mute microphone",
     "unmute": "Unmute microphone",
     "connected": "Connected",
-    "disconnected": "Disconnected"
+    "disconnected": "Disconnected",
+    "account": "Account"
+  },
+  "account": {
+    "nickname": "Nickname",
+    "save": "Save nickname",
+    "passkeyText": "Keep your games and sign in on another device with a passkey.",
+    "createPasskey": "Create passkey",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "lobby": {
+    "title": "Play online",
+    "text": "Find an opponent or invite a friend. Every game is saved for replay.",
+    "yours": "Your games",
+    "loading": "Loading…",
+    "noneYours": "You have no ongoing online games.",
+    "resume": "Resume",
+    "public": "Public games",
+    "noOthers": "No other games right now.",
+    "join": "Join",
+    "watch": "Watch",
+    "more": "More games",
+    "history": "Game history",
+    "noHistory": "Finished games will appear here. Open one to replay every move.",
+    "finished": "Finished",
+    "won": "{{name}} won in {{moves}} moves",
+    "replay": "Replay",
+    "older": "Older games",
+    "open": "{{name}}’s game",
+    "waitingForOpponent": "Waiting for an opponent",
+    "moves": "{{moves}} moves"
+  },
+  "game": {
+    "back": "Back to the lobby",
+    "unavailable": "Game unavailable.",
+    "loading": "Loading game…",
+    "waitingTitle": "Waiting for an opponent",
+    "waiting": "Share the link with a friend, or wait here: the next player looking for a game joins you.",
+    "join": "Join game",
+    "rematch": "Rematch",
+    "toRematch": "Go to the rematch",
+    "watchRematch": "Watch the rematch",
+    "spectating": "You are watching this game."
+  },
+  "errors": {
+    "UNAVAILABLE": "teeko.cc is unreachable. Retrying…",
+    "PASSKEYS_UNSUPPORTED": "This browser does not support passkeys.",
+    "PASSKEY_CANCELLED": "The passkey request was cancelled.",
+    "PASSKEY_INVALID": "The passkey could not be verified.",
+    "PASSKEY_UNKNOWN": "Passkey not recognized.",
+    "CEREMONY_EXPIRED": "Passkey request expired. Start again.",
+    "ALREADY_REGISTERED": "This account already has a passkey.",
+    "INVALID_NAME": "Choose a nickname of 1–{{max}} characters.",
+    "NOT_FOUND": "Game not found.",
+    "STARTED": "This game has already started.",
+    "NOT_YOUR_TURN": "It is not your turn.",
+    "ILLEGAL_MOVE": "That move is not allowed.",
+    "NOT_FINISHED": "Only players of a finished game can ask for a rematch."
   }
 }

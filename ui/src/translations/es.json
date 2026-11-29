@@ -18,17 +18,13 @@
     "wikipedia": "Wikipedia",
     "undo": "Deshacer",
     "restart": "Reiniciar",
-    "analysis": "Analizar"
+    "analysis": "Analizar",
+    "dismiss": "Cerrar"
   },
   "titleBar": {
     "local": "Local",
     "online": "Online",
-    "nicknamePlaceholder": "Elige un apodo",
-    "matching": "Buscando jugador…",
-    "friends": "Amigos",
     "cancel": "Cancelar",
-    "boardNameInput": "Nombre del tablero (opcional)",
-    "join": "Entra",
     "invite": "Invitar",
     "copied": "Copiado!",
     "alone": "solo"
@@ -55,7 +51,8 @@
     "tagline": "Alinea, o forma un cuadrado.",
     "pitch": "Un juego de estrategia para dos en un tablero de 5×5. Coloca tus cuatro fichas y deslízalas hasta formar una línea o un cuadrado pequeño.",
     "localDesc": "Comparte una pantalla, o enfréntate a un bot, de principiante a perfecto.",
-    "onlineDesc": "Elige un apodo y busca un rival o invita a tus amigos a un tablero privado."
+    "onlineDesc": "Encuentra un rival, invita a un amigo con un enlace o repasa partidas terminadas.",
+    "openLobby": "Abrir la sala"
   },
   "bot": {
     "difficulty": "Dificultad:",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "Idioma",
-    "nickname": "Apodo",
-    "boardName": "Nombre del tablero",
     "difficulty": "Dificultad",
     "mainNav": "Navegación principal",
     "links": "Enlaces",
@@ -80,6 +75,64 @@
     "mute": "Silenciar micrófono",
     "unmute": "Activar micrófono",
     "connected": "Conectado",
-    "disconnected": "Desconectado"
+    "disconnected": "Desconectado",
+    "account": "Cuenta"
+  },
+  "account": {
+    "nickname": "Apodo",
+    "save": "Guardar apodo",
+    "passkeyText": "Conserva tus partidas e inicia sesión en otro dispositivo con una llave de acceso.",
+    "createPasskey": "Crear llave de acceso",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión"
+  },
+  "lobby": {
+    "title": "Jugar en línea",
+    "text": "Encuentra un rival o invita a un amigo. Cada partida se guarda para repasarla.",
+    "yours": "Tus partidas",
+    "loading": "Cargando…",
+    "noneYours": "No tienes partidas en línea en curso.",
+    "resume": "Continuar",
+    "public": "Partidas públicas",
+    "noOthers": "No hay otras partidas ahora mismo.",
+    "join": "Unirse",
+    "watch": "Mirar",
+    "more": "Más partidas",
+    "history": "Historial",
+    "noHistory": "Las partidas terminadas aparecerán aquí. Abre una para repasar cada jugada.",
+    "finished": "Terminada",
+    "won": "Ganó {{name}} en {{moves}} jugadas",
+    "replay": "Repasar",
+    "older": "Partidas anteriores",
+    "open": "Partida de {{name}}",
+    "waitingForOpponent": "Esperando rival",
+    "moves": "{{moves}} jugadas"
+  },
+  "game": {
+    "back": "Volver a la sala",
+    "unavailable": "Partida no disponible.",
+    "loading": "Cargando partida…",
+    "waitingTitle": "Esperando rival",
+    "waiting": "Comparte el enlace con un amigo o espera aquí: se unirá el próximo jugador que busque partida.",
+    "join": "Unirse a la partida",
+    "rematch": "Revancha",
+    "toRematch": "Ir a la revancha",
+    "watchRematch": "Ver la revancha",
+    "spectating": "Estás mirando esta partida."
+  },
+  "errors": {
+    "UNAVAILABLE": "No se puede conectar con teeko.cc. Reintentando…",
+    "PASSKEYS_UNSUPPORTED": "Este navegador no admite llaves de acceso.",
+    "PASSKEY_CANCELLED": "Se canceló la solicitud de llave de acceso.",
+    "PASSKEY_INVALID": "No se pudo verificar la llave de acceso.",
+    "PASSKEY_UNKNOWN": "Llave de acceso no reconocida.",
+    "CEREMONY_EXPIRED": "La solicitud de llave de acceso caducó. Vuelve a empezar.",
+    "ALREADY_REGISTERED": "Esta cuenta ya tiene una llave de acceso.",
+    "INVALID_NAME": "Elige un apodo de 1 a {{max}} caracteres.",
+    "NOT_FOUND": "Partida no encontrada.",
+    "STARTED": "Esta partida ya ha empezado.",
+    "NOT_YOUR_TURN": "No es tu turno.",
+    "ILLEGAL_MOVE": "Esa jugada no está permitida.",
+    "NOT_FINISHED": "Solo los jugadores de una partida terminada pueden pedir la revancha."
   }
 }

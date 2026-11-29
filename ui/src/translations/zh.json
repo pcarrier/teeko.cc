@@ -18,17 +18,13 @@
     "wikipedia": "维基百科",
     "undo": "撤销",
     "restart": "重新开始",
-    "analysis": "分析"
+    "analysis": "分析",
+    "dismiss": "关闭"
   },
   "titleBar": {
     "local": "本地",
     "online": "在线",
-    "nicknamePlaceholder": "选择昵称",
-    "matching": "寻找对手中…",
-    "friends": "开启或加入房间",
     "cancel": "取消",
-    "boardNameInput": "房间名 (选择性)",
-    "join": "加入",
     "invite": "邀请",
     "copied": "拷贝！",
     "alone": "仅你一人"
@@ -55,7 +51,8 @@
     "tagline": "连成一线，或围成方块。",
     "pitch": "5×5 棋盘上的双人策略游戏。先放下四枚棋子，再移动它们连成一线或组成小方块。",
     "localDesc": "同屏对战，或挑战从入门到完美的机器人。",
-    "onlineDesc": "取个昵称，然后寻找对手或邀请好友到私人棋盘。"
+    "onlineDesc": "寻找对手、用链接邀请好友，或回放已结束的对局。",
+    "openLobby": "打开大厅"
   },
   "bot": {
     "difficulty": "难度：",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "语言",
-    "nickname": "昵称",
-    "boardName": "棋盘名称",
     "difficulty": "难度",
     "mainNav": "主导航",
     "links": "链接",
@@ -80,6 +75,64 @@
     "mute": "静音麦克风",
     "unmute": "取消静音",
     "connected": "已连接",
-    "disconnected": "已断开"
+    "disconnected": "已断开",
+    "account": "账户"
+  },
+  "account": {
+    "nickname": "昵称",
+    "save": "保存昵称",
+    "passkeyText": "创建通行密钥，即可保留对局并在其他设备上登录。",
+    "createPasskey": "创建通行密钥",
+    "signIn": "登录",
+    "signOut": "退出登录"
+  },
+  "lobby": {
+    "title": "在线游戏",
+    "text": "寻找对手或邀请好友。每局对局都会保存以便回放。",
+    "yours": "我的对局",
+    "loading": "正在加载…",
+    "noneYours": "你没有进行中的在线对局。",
+    "resume": "继续",
+    "public": "公开对局",
+    "noOthers": "目前没有其他对局。",
+    "join": "加入",
+    "watch": "观战",
+    "more": "更多对局",
+    "history": "历史对局",
+    "noHistory": "已结束的对局会显示在这里。打开即可回放每一步。",
+    "finished": "已结束",
+    "won": "{{name}} 以 {{moves}} 步获胜",
+    "replay": "回放",
+    "older": "更早的对局",
+    "open": "{{name}} 的对局",
+    "waitingForOpponent": "等待对手",
+    "moves": "{{moves}} 步"
+  },
+  "game": {
+    "back": "返回大厅",
+    "unavailable": "无法打开该对局。",
+    "loading": "正在加载对局…",
+    "waitingTitle": "等待对手",
+    "waiting": "把链接分享给好友，或在此等待：下一位寻找对局的玩家会加入。",
+    "join": "加入对局",
+    "rematch": "再来一局",
+    "toRematch": "前往再来一局",
+    "watchRematch": "观看再来一局",
+    "spectating": "你正在观战。"
+  },
+  "errors": {
+    "UNAVAILABLE": "无法连接 teeko.cc，正在重试…",
+    "PASSKEYS_UNSUPPORTED": "此浏览器不支持通行密钥。",
+    "PASSKEY_CANCELLED": "通行密钥请求已取消。",
+    "PASSKEY_INVALID": "无法验证通行密钥。",
+    "PASSKEY_UNKNOWN": "无法识别该通行密钥。",
+    "CEREMONY_EXPIRED": "通行密钥请求已过期，请重新开始。",
+    "ALREADY_REGISTERED": "此账户已有通行密钥。",
+    "INVALID_NAME": "请选择 1 至 {{max}} 个字符的昵称。",
+    "NOT_FOUND": "找不到该对局。",
+    "STARTED": "这局已经开始了。",
+    "NOT_YOUR_TURN": "还没轮到你。",
+    "ILLEGAL_MOVE": "不允许这样走。",
+    "NOT_FINISHED": "只有已结束对局的玩家才能要求再来一局。"
   }
 }

@@ -34,6 +34,8 @@ let
     };
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [ pkgs.openssl ];
+    # Passkeys are checked against the origin browsers use.
+    env.TEEKO_ORIGIN = "https://teeko.cc";
     doCheck = false;
     buildPhase = ''
       runHook preBuild

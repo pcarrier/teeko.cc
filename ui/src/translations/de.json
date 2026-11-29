@@ -18,17 +18,13 @@
     "wikipedia": "Wikipedia",
     "undo": "Zurück",
     "restart": "Neu starten",
-    "analysis": "Analysieren"
+    "analysis": "Analysieren",
+    "dismiss": "Schließen"
   },
   "titleBar": {
     "local": "Lokal",
     "online": "Online",
-    "nicknamePlaceholder": "Spitznamen wählen",
-    "matching": "Suche Gegner…",
-    "friends": "Mit Freunden spielen",
     "cancel": "Abbrechen",
-    "boardNameInput": "Name des Bretts (optional)",
-    "join": "Beitreten",
     "invite": "Einladen",
     "copied": "Kopiert!",
     "alone": "allein"
@@ -55,7 +51,8 @@
     "tagline": "In Reihe oder ins Quadrat.",
     "pitch": "Ein Strategiespiel für zwei auf einem 5×5-Brett. Setze deine vier Steine und ziehe sie dann zu einer Reihe oder einem kleinen Quadrat.",
     "localDesc": "Teilt euch einen Bildschirm oder fordere einen Bot heraus, vom Anfänger bis perfekt.",
-    "onlineDesc": "Wähle einen Spitznamen, dann finde einen Gegner oder lade Freunde an ein privates Brett ein."
+    "onlineDesc": "Finde einen Gegner, lade Freunde per Link ein oder spiele beendete Partien nach.",
+    "openLobby": "Lobby öffnen"
   },
   "bot": {
     "difficulty": "Schwierigkeit:",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "Sprache",
-    "nickname": "Spitzname",
-    "boardName": "Name des Bretts",
     "difficulty": "Schwierigkeit",
     "mainNav": "Hauptnavigation",
     "links": "Links",
@@ -80,6 +75,64 @@
     "mute": "Mikrofon stummschalten",
     "unmute": "Mikrofon einschalten",
     "connected": "Verbunden",
-    "disconnected": "Getrennt"
+    "disconnected": "Getrennt",
+    "account": "Konto"
+  },
+  "account": {
+    "nickname": "Spitzname",
+    "save": "Spitznamen speichern",
+    "passkeyText": "Behalte deine Partien und melde dich mit einem Passkey auf einem anderen Gerät an.",
+    "createPasskey": "Passkey erstellen",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden"
+  },
+  "lobby": {
+    "title": "Online spielen",
+    "text": "Finde einen Gegner oder lade Freunde ein. Jede Partie wird zum Nachspielen gespeichert.",
+    "yours": "Deine Partien",
+    "loading": "Wird geladen…",
+    "noneYours": "Du hast keine laufenden Online-Partien.",
+    "resume": "Fortsetzen",
+    "public": "Öffentliche Partien",
+    "noOthers": "Gerade keine anderen Partien.",
+    "join": "Beitreten",
+    "watch": "Zuschauen",
+    "more": "Weitere Partien",
+    "history": "Verlauf",
+    "noHistory": "Beendete Partien erscheinen hier. Öffne eine, um jeden Zug nachzuspielen.",
+    "finished": "Beendet",
+    "won": "Sieg: {{name}} in {{moves}} Zügen",
+    "replay": "Nachspielen",
+    "older": "Ältere Partien",
+    "open": "Partie von {{name}}",
+    "waitingForOpponent": "Wartet auf Gegner",
+    "moves": "{{moves}} Züge"
+  },
+  "game": {
+    "back": "Zurück zur Lobby",
+    "unavailable": "Partie nicht verfügbar.",
+    "loading": "Partie wird geladen…",
+    "waitingTitle": "Warte auf Gegner",
+    "waiting": "Teile den Link mit Freunden oder warte hier: Wer als Nächstes eine Partie sucht, steigt ein.",
+    "join": "Partie beitreten",
+    "rematch": "Revanche",
+    "toRematch": "Zur Revanche",
+    "watchRematch": "Revanche ansehen",
+    "spectating": "Du schaust dieser Partie zu."
+  },
+  "errors": {
+    "UNAVAILABLE": "teeko.cc ist nicht erreichbar. Neuer Versuch…",
+    "PASSKEYS_UNSUPPORTED": "Dieser Browser unterstützt keine Passkeys.",
+    "PASSKEY_CANCELLED": "Die Passkey-Anfrage wurde abgebrochen.",
+    "PASSKEY_INVALID": "Der Passkey konnte nicht überprüft werden.",
+    "PASSKEY_UNKNOWN": "Passkey nicht erkannt.",
+    "CEREMONY_EXPIRED": "Die Passkey-Anfrage ist abgelaufen. Bitte neu beginnen.",
+    "ALREADY_REGISTERED": "Dieses Konto hat bereits einen Passkey.",
+    "INVALID_NAME": "Wähle einen Spitznamen mit 1–{{max}} Zeichen.",
+    "NOT_FOUND": "Partie nicht gefunden.",
+    "STARTED": "Diese Partie hat bereits begonnen.",
+    "NOT_YOUR_TURN": "Du bist nicht am Zug.",
+    "ILLEGAL_MOVE": "Dieser Zug ist nicht erlaubt.",
+    "NOT_FINISHED": "Nur wer in einer beendeten Partie gespielt hat, kann eine Revanche verlangen."
   }
 }

@@ -30,6 +30,8 @@ case "${1:-}" in
         "$flower" flower status | grep 'state=Leader' >/dev/null
         ;;
     deploy)
+        # The module checks passkeys against the origin browsers use.
+        export TEEKO_ORIGIN=${PUBLIC_ORIGIN:-http://localhost:${PORT:-4280}}
         "$flower" flower build --package teeko-app --locked
         exec "$flower" flower deploy --db "${FLOWER_DATABASE:-teeko}" --module app --wasm .flower/teeko-app.wasm
         ;;

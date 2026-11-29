@@ -94,6 +94,9 @@ async fn main() -> std::io::Result<()> {
         .route_service("/", index.clone())
         .route_service("/rules", index.clone())
         .route_service("/play", index.clone())
+        .route_service("/online", index.clone())
+        .route_service("/games/{id}", index.clone())
+        // Old links: named boards and the friends page open the lobby.
         .route_service("/friends", index.clone())
         .route_service("/room/{*id}", index)
         .fallback_service(ServeDir::new(&dist))

@@ -70,7 +70,8 @@ function isForced(score: number | null): boolean {
 
 export const Game: FunctionComponent<{
   board: Board;
-  roomPath?: string;
+  /** An online game: moves go to the server, and there is no undo or restart. */
+  online?: boolean;
   moveToBoard: (board: Board) => void;
   disabled?: boolean;
   singleBotMode?: boolean;
@@ -84,7 +85,7 @@ export const Game: FunctionComponent<{
   children?: ComponentChildren;
 }> = ({
   board,
-  roomPath,
+  online,
   moveToBoard,
   disabled,
   singleBotMode,
@@ -116,7 +117,7 @@ export const Game: FunctionComponent<{
   const viewingBoard = useMemo(
     () =>
       safeViewingMove !== null ? boardAtMove(board.m, safeViewingMove) : board,
-    [safeViewingMove, board.a, board.b, board.m.length]
+    [safeViewingMove, board.a, board.b, board.m.length, board.p]
   );
   const viewingGameOver = isGameOver(viewingBoard);
   const analysisMoves = useAnalysis(
@@ -196,7 +197,11 @@ export const Game: FunctionComponent<{
 
   const play = (after: Board | undefined) => {
     if (!after) return;
-    if (roomPath) after.p = false;
+    if (online) {
+      // Online games record moves as played: no branching from the past.
+      if (safeViewingMove !== null) return;
+      after.p = false;
+    }
     // When playing from a past position, disable the bot for this player
     if (safeViewingMove !== null && onDisableBot) {
       const player = viewingBoard.m.length % 2 === 0 ? "a" : "b";
@@ -218,7 +223,6 @@ export const Game: FunctionComponent<{
   const undo = () => {
     let after = computeUndo(board);
     if (after && singleBotMode) after = computeUndo(after) ?? after;
-    if (after && roomPath) after.p = !after.p;
     if (after) moveToBoard(after);
   };
 
@@ -276,13 +280,16 @@ export const Game: FunctionComponent<{
           ))}
         </ol>
         <div class="labeledButtons">
-          <button
-            onClick={undo}
-            disabled={board.m.length === 0 || bothBotsEnabled}
-          >
-            <FontAwesomeIcon icon={faBackwardStep} /> <Text id="buttons.undo" />
-          </button>
-          {restartButton}
+          {!online && (
+            <button
+              onClick={undo}
+              disabled={board.m.length === 0 || bothBotsEnabled}
+            >
+              <FontAwesomeIcon icon={faBackwardStep} />{" "}
+              <Text id="buttons.undo" />
+            </button>
+          )}
+          {!online && restartButton}
           {analysisButton(analysisOn)}
         </div>
         {analysisLoading && (

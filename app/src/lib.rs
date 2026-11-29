@@ -1,38 +1,57 @@
 //! teeko.cc's Flower module: the authority for online play.
 //!
 //! Browsers call its HTTP methods through the gateway with their session
-//! token as a bearer credential, and watch `room`, `paired` and `inbox` to
-//! stay current. Local games and bots never reach it.
+//! token as a bearer credential, and watch `me`, `lobby`, `my_games`,
+//! `history`, `game`, `presence` and `inbox` to stay current: Flower
+//! re-evaluates a watched query whenever anything it read changes. Accounts,
+//! sessions and passkeys work exactly as in Overpip. Local games and bots
+//! never reach the module.
 
 extern crate alloc;
 
+mod accounts;
 mod auth;
-mod lobby;
-mod rooms;
+mod games;
+mod presence;
 pub mod rules;
 mod voice;
+mod wire;
 
 use flower_sdk::{App, MutationCtx, QueryCtx, Result, crypto::hex_encode, export, query};
 
 pub static APP: App = App::new(&[
     &auth::AUTHORIZATION,
     &auth::Sessions,
-    &auth::GUEST,
-    &rooms::Rooms,
-    &rooms::Presences,
-    &rooms::PLACE,
-    &rooms::SLIDE,
-    &rooms::UNDO,
-    &rooms::RESTART,
-    &rooms::ANALYZED,
-    &rooms::HERE,
-    &rooms::LEAVE,
-    &rooms::ROOM,
-    &lobby::Waiting,
-    &lobby::Pairings,
-    &lobby::SEEK,
-    &lobby::UNSEEK,
-    &lobby::PAIRED,
+    &accounts::Accounts,
+    &accounts::Passkeys,
+    &accounts::Ceremonies,
+    &accounts::GUEST,
+    &accounts::ME,
+    &accounts::RENAME,
+    &accounts::REGISTER_START,
+    &accounts::REGISTER_FINISH,
+    &accounts::LOGIN_START,
+    &accounts::LOGIN_FINISH,
+    &accounts::SIGN_OUT,
+    &games::Games,
+    &games::Lobby,
+    &games::History,
+    &games::OFFER,
+    &games::JOIN,
+    &games::QUICK,
+    &games::CANCEL,
+    &games::PLACE,
+    &games::SLIDE,
+    &games::REMATCH,
+    &games::ANALYZED,
+    &games::LOBBY,
+    &games::HISTORY,
+    &games::MY_GAMES,
+    &games::GAME,
+    &presence::Presences,
+    &presence::HERE,
+    &presence::LEAVE,
+    &presence::PRESENCE,
     &voice::Signals,
     &voice::SIGNAL,
     &voice::INBOX,

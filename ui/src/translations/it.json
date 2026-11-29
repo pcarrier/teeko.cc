@@ -18,17 +18,13 @@
     "wikipedia": "Wikipedia",
     "undo": "Annulla",
     "restart": "Ricomincia",
-    "analysis": "Analizza"
+    "analysis": "Analizza",
+    "dismiss": "Chiudi"
   },
   "titleBar": {
     "local": "Locale",
     "online": "Online",
-    "nicknamePlaceholder": "Scegli un soprannome",
-    "matching": "Ricerca di un avversario…",
-    "friends": "Gioca con gli amici",
     "cancel": "Annulla",
-    "boardNameInput": "Nome del tavoliere (facoltativo)",
-    "join": "Entra",
     "invite": "Invita",
     "copied": "Copiato!",
     "alone": "da solo"
@@ -55,7 +51,8 @@
     "tagline": "In fila, o in quadrato.",
     "pitch": "Un gioco di strategia per due su un tavoliere 5×5. Posiziona le tue quattro pedine, poi spostale per formare una fila o un piccolo quadrato.",
     "localDesc": "Condividi uno schermo, o sfida un bot, da principiante a perfetto.",
-    "onlineDesc": "Scegli un soprannome, poi trova un avversario o invita gli amici a un tavoliere privato."
+    "onlineDesc": "Trova un avversario, invita un amico con un link o rivedi le partite concluse.",
+    "openLobby": "Apri la sala"
   },
   "bot": {
     "difficulty": "Difficoltà:",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "Lingua",
-    "nickname": "Soprannome",
-    "boardName": "Nome del tavoliere",
     "difficulty": "Difficoltà",
     "mainNav": "Navigazione principale",
     "links": "Link",
@@ -80,6 +75,64 @@
     "mute": "Disattiva il microfono",
     "unmute": "Riattiva il microfono",
     "connected": "Connesso",
-    "disconnected": "Disconnesso"
+    "disconnected": "Disconnesso",
+    "account": "Account"
+  },
+  "account": {
+    "nickname": "Soprannome",
+    "save": "Salva soprannome",
+    "passkeyText": "Conserva le tue partite e accedi da un altro dispositivo con una passkey.",
+    "createPasskey": "Crea passkey",
+    "signIn": "Accedi",
+    "signOut": "Esci"
+  },
+  "lobby": {
+    "title": "Gioca online",
+    "text": "Trova un avversario o invita un amico. Ogni partita viene salvata per rivederla.",
+    "yours": "Le tue partite",
+    "loading": "Caricamento…",
+    "noneYours": "Non hai partite online in corso.",
+    "resume": "Riprendi",
+    "public": "Partite pubbliche",
+    "noOthers": "Nessun'altra partita al momento.",
+    "join": "Unisciti",
+    "watch": "Guarda",
+    "more": "Altre partite",
+    "history": "Cronologia",
+    "noHistory": "Le partite concluse appariranno qui. Aprine una per rivedere ogni mossa.",
+    "finished": "Conclusa",
+    "won": "Ha vinto {{name}} in {{moves}} mosse",
+    "replay": "Rivedi",
+    "older": "Partite precedenti",
+    "open": "Partita di {{name}}",
+    "waitingForOpponent": "In attesa di un avversario",
+    "moves": "{{moves}} mosse"
+  },
+  "game": {
+    "back": "Torna alla sala",
+    "unavailable": "Partita non disponibile.",
+    "loading": "Caricamento della partita…",
+    "waitingTitle": "In attesa di un avversario",
+    "waiting": "Condividi il link con un amico o aspetta qui: il prossimo giocatore che cerca una partita ti raggiungerà.",
+    "join": "Unisciti alla partita",
+    "rematch": "Rivincita",
+    "toRematch": "Vai alla rivincita",
+    "watchRematch": "Guarda la rivincita",
+    "spectating": "Stai guardando questa partita."
+  },
+  "errors": {
+    "UNAVAILABLE": "teeko.cc non è raggiungibile. Nuovo tentativo…",
+    "PASSKEYS_UNSUPPORTED": "Questo browser non supporta le passkey.",
+    "PASSKEY_CANCELLED": "La richiesta della passkey è stata annullata.",
+    "PASSKEY_INVALID": "Non è stato possibile verificare la passkey.",
+    "PASSKEY_UNKNOWN": "Passkey non riconosciuta.",
+    "CEREMONY_EXPIRED": "La richiesta della passkey è scaduta. Ricomincia.",
+    "ALREADY_REGISTERED": "Questo account ha già una passkey.",
+    "INVALID_NAME": "Scegli un soprannome da 1 a {{max}} caratteri.",
+    "NOT_FOUND": "Partita non trovata.",
+    "STARTED": "Questa partita è già iniziata.",
+    "NOT_YOUR_TURN": "Non è il tuo turno.",
+    "ILLEGAL_MOVE": "Questa mossa non è consentita.",
+    "NOT_FINISHED": "Solo i giocatori di una partita conclusa possono chiedere la rivincita."
   }
 }

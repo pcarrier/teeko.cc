@@ -18,17 +18,13 @@
     "wikipedia": "Wikipédia",
     "undo": "Desfazer",
     "restart": "Reiniciar",
-    "analysis": "Analisar"
+    "analysis": "Analisar",
+    "dismiss": "Fechar"
   },
   "titleBar": {
     "local": "Local",
     "online": "Online",
-    "nicknamePlaceholder": "Escolha um apelido",
-    "matching": "Procurando jogador…",
-    "friends": "Amigos",
     "cancel": "Cancelar",
-    "boardNameInput": "Nome do tabuleiro (opcional)",
-    "join": "Entrar",
     "invite": "Convidar",
     "copied": "Copiado!",
     "alone": "sozinho"
@@ -55,7 +51,8 @@
     "tagline": "Alinhe, ou forme um quadrado.",
     "pitch": "Um jogo de estratégia para dois num tabuleiro 5×5. Coloque suas quatro peças e deslize-as até formar uma linha ou um pequeno quadrado.",
     "localDesc": "Compartilhe uma tela, ou desafie um bot, de iniciante a perfeito.",
-    "onlineDesc": "Escolha um apelido e encontre um adversário ou convide amigos para um tabuleiro privado."
+    "onlineDesc": "Encontre um adversário, convide um amigo com um link ou reveja partidas terminadas.",
+    "openLobby": "Abrir o salão"
   },
   "bot": {
     "difficulty": "Dificuldade:",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "Idioma",
-    "nickname": "Apelido",
-    "boardName": "Nome do tabuleiro",
     "difficulty": "Dificuldade",
     "mainNav": "Navegação principal",
     "links": "Links",
@@ -80,6 +75,64 @@
     "mute": "Silenciar microfone",
     "unmute": "Ativar microfone",
     "connected": "Conectado",
-    "disconnected": "Desconectado"
+    "disconnected": "Desconectado",
+    "account": "Conta"
+  },
+  "account": {
+    "nickname": "Apelido",
+    "save": "Salvar apelido",
+    "passkeyText": "Mantenha suas partidas e entre em outro aparelho com uma chave de acesso.",
+    "createPasskey": "Criar chave de acesso",
+    "signIn": "Entrar",
+    "signOut": "Sair"
+  },
+  "lobby": {
+    "title": "Jogar online",
+    "text": "Encontre um adversário ou convide um amigo. Cada partida fica salva para rever.",
+    "yours": "Suas partidas",
+    "loading": "Carregando…",
+    "noneYours": "Você não tem partidas online em andamento.",
+    "resume": "Continuar",
+    "public": "Partidas públicas",
+    "noOthers": "Nenhuma outra partida agora.",
+    "join": "Entrar",
+    "watch": "Assistir",
+    "more": "Mais partidas",
+    "history": "Histórico",
+    "noHistory": "As partidas terminadas aparecerão aqui. Abra uma para rever cada jogada.",
+    "finished": "Terminada",
+    "won": "{{name}} venceu em {{moves}} jogadas",
+    "replay": "Rever",
+    "older": "Partidas anteriores",
+    "open": "Partida de {{name}}",
+    "waitingForOpponent": "Aguardando adversário",
+    "moves": "{{moves}} jogadas"
+  },
+  "game": {
+    "back": "Voltar ao salão",
+    "unavailable": "Partida indisponível.",
+    "loading": "Carregando partida…",
+    "waitingTitle": "Aguardando adversário",
+    "waiting": "Compartilhe o link com um amigo ou espere aqui: o próximo jogador que procurar uma partida entra.",
+    "join": "Entrar na partida",
+    "rematch": "Revanche",
+    "toRematch": "Ir para a revanche",
+    "watchRematch": "Assistir à revanche",
+    "spectating": "Você está assistindo a esta partida."
+  },
+  "errors": {
+    "UNAVAILABLE": "Não foi possível acessar o teeko.cc. Tentando de novo…",
+    "PASSKEYS_UNSUPPORTED": "Este navegador não suporta chaves de acesso.",
+    "PASSKEY_CANCELLED": "O pedido de chave de acesso foi cancelado.",
+    "PASSKEY_INVALID": "Não foi possível verificar a chave de acesso.",
+    "PASSKEY_UNKNOWN": "Chave de acesso não reconhecida.",
+    "CEREMONY_EXPIRED": "O pedido de chave de acesso expirou. Comece de novo.",
+    "ALREADY_REGISTERED": "Esta conta já tem uma chave de acesso.",
+    "INVALID_NAME": "Escolha um apelido de 1 a {{max}} caracteres.",
+    "NOT_FOUND": "Partida não encontrada.",
+    "STARTED": "Esta partida já começou.",
+    "NOT_YOUR_TURN": "Não é sua vez.",
+    "ILLEGAL_MOVE": "Essa jogada não é permitida.",
+    "NOT_FINISHED": "Só os jogadores de uma partida terminada podem pedir revanche."
   }
 }

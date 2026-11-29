@@ -18,17 +18,13 @@
     "wikipedia": "Vikipedio",
     "undo": "Malfari",
     "restart": "Rekomenci",
-    "analysis": "Analizi"
+    "analysis": "Analizi",
+    "dismiss": "Fermi"
   },
   "titleBar": {
     "local": "Loka",
     "online": "Reta",
-    "nicknamePlaceholder": "Elektu kromnomon",
-    "matching": "Serĉante ludanton…",
-    "friends": "Ludi kun amikoj",
     "cancel": "Malaranĝi",
-    "boardNameInput": "Tabula nomo (nedeviga)",
-    "join": "Enigi",
     "invite": "Inviti",
     "copied": "Kopiis!",
     "alone": "sola"
@@ -55,7 +51,8 @@
     "tagline": "Vicigu, aŭ kvadratigu.",
     "pitch": "Strategia ludo por du sur tabulo 5×5. Metu viajn kvar pecojn, poste glitigu ilin en vicon aŭ malgrandan kvadraton.",
     "localDesc": "Kunhavu unu ekranon, aŭ defiu roboton, de komencanto ĝis perfekta.",
-    "onlineDesc": "Elektu kromnomon, poste trovu kontraŭulon aŭ invitu amikojn al privata tabulo."
+    "onlineDesc": "Trovu kontraŭulon, invitu amikon per ligilo, aŭ revidu finitajn ludojn.",
+    "openLobby": "Malfermi la halon"
   },
   "bot": {
     "difficulty": "Malfacilo:",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "Lingvo",
-    "nickname": "Kromnomo",
-    "boardName": "Nomo de la tabulo",
     "difficulty": "Malfacileco",
     "mainNav": "Ĉefa navigado",
     "links": "Ligiloj",
@@ -80,6 +75,64 @@
     "mute": "Silentigi mikrofonon",
     "unmute": "Malsilentigi mikrofonon",
     "connected": "Konektita",
-    "disconnected": "Malkonektita"
+    "disconnected": "Malkonektita",
+    "account": "Konto"
+  },
+  "account": {
+    "nickname": "Kromnomo",
+    "save": "Konservi kromnomon",
+    "passkeyText": "Gardu viajn ludojn kaj ensalutu per alia aparato per ŝlosilo.",
+    "createPasskey": "Krei ŝlosilon",
+    "signIn": "Ensaluti",
+    "signOut": "Elsaluti"
+  },
+  "lobby": {
+    "title": "Ludi rete",
+    "text": "Trovu kontraŭulon aŭ invitu amikon. Ĉiu ludo estas konservata por revido.",
+    "yours": "Viaj ludoj",
+    "loading": "Ŝargante…",
+    "noneYours": "Vi ne havas daŭrantajn retajn ludojn.",
+    "resume": "Daŭrigi",
+    "public": "Publikaj ludoj",
+    "noOthers": "Neniu alia ludo nun.",
+    "join": "Aliĝi",
+    "watch": "Spekti",
+    "more": "Pliaj ludoj",
+    "history": "Historio",
+    "noHistory": "Finitaj ludoj aperos ĉi tie. Malfermu unu por revidi ĉiun movon.",
+    "finished": "Finita",
+    "won": "{{name}} venkis per {{moves}} movoj",
+    "replay": "Revidi",
+    "older": "Pli malnovaj ludoj",
+    "open": "Ludo de {{name}}",
+    "waitingForOpponent": "Atendante kontraŭulon",
+    "moves": "{{moves}} movoj"
+  },
+  "game": {
+    "back": "Reen al la halo",
+    "unavailable": "La ludo ne disponeblas.",
+    "loading": "Ŝargante la ludon…",
+    "waitingTitle": "Atendante kontraŭulon",
+    "waiting": "Kunhavigu la ligilon kun amiko, aŭ atendu ĉi tie: la sekva ludanto serĉanta ludon aliĝos.",
+    "join": "Aliĝi al la ludo",
+    "rematch": "Revanĉo",
+    "toRematch": "Al la revanĉo",
+    "watchRematch": "Spekti la revanĉon",
+    "spectating": "Vi spektas ĉi tiun ludon."
+  },
+  "errors": {
+    "UNAVAILABLE": "teeko.cc ne estas atingebla. Reprovante…",
+    "PASSKEYS_UNSUPPORTED": "Ĉi tiu retumilo ne subtenas ŝlosilojn.",
+    "PASSKEY_CANCELLED": "La peto pri ŝlosilo estis nuligita.",
+    "PASSKEY_INVALID": "Ne eblis kontroli la ŝlosilon.",
+    "PASSKEY_UNKNOWN": "Nekonata ŝlosilo.",
+    "CEREMONY_EXPIRED": "La peto pri ŝlosilo eksvalidiĝis. Rekomencu.",
+    "ALREADY_REGISTERED": "Ĉi tiu konto jam havas ŝlosilon.",
+    "INVALID_NAME": "Elektu kromnomon de 1 ĝis {{max}} signoj.",
+    "NOT_FOUND": "Ludo ne trovita.",
+    "STARTED": "Ĉi tiu ludo jam komenciĝis.",
+    "NOT_YOUR_TURN": "Ne estas via vico.",
+    "ILLEGAL_MOVE": "Tiu movo ne estas permesata.",
+    "NOT_FINISHED": "Nur ludantoj de finita ludo povas peti revanĉon."
   }
 }

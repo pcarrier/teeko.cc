@@ -13,7 +13,7 @@ From the repository root, run:
 nix develop --command process-compose up
 ```
 
-Process Compose builds the Flower CLI, starts Flower, builds and deploys the game module, builds the browser app with Bun and Vite, and starts the gateway. Open [http://localhost:4280](http://localhost:4280). The first run takes a few minutes. For hot reload, run `bun run dev` in `ui` while the stack runs: Vite proxies `/api` to the gateway.
+Process Compose builds the Flower CLI, starts Flower, builds and deploys the game module, builds the browser app with Bun and Vite, and starts the gateway. Open [http://localhost:4280](http://localhost:4280), which is also the origin passkeys use locally (set `PUBLIC_ORIGIN` when deploying the module to use another). The first run takes a few minutes. For hot reload, run `bun run dev` in `ui` while the stack runs: Vite proxies `/api` to the gateway.
 
 If another local Flower instance is running, set `FLOWER_HTTP_PORT`, `FLOWER_RAFT_PORT`, `FLOWER_DATA_DIR` and `PORT` to separate values. Set `FLOWER_CLI` to an existing `cargo-flower` built from the same Flower revision to skip building it.
 
@@ -35,8 +35,8 @@ Deploys do not break pages already open. Hashed files under `/assets/` are cache
 
 ## Architecture
 
-- `ui/` is the browser app (Preact, built by Vite). Local games and bots run entirely in the browser; the bot loads its solved-game database from `/assets/db2-<hash>`.
-- `app/` is the Flower module, the authority for online play. Each browser starts a guest session and keeps its bearer token in local storage. Rooms hold the board and its two seats: the first player to move as Blue or Red takes that seat until the board restarts, and the module checks every move against the rules. Presence is a heartbeat that lapses after 50 seconds, matchmaking pairs the next two seekers into a fresh room, and WebRTC voice signals wait in their recipient's inbox until acknowledged.
+- `ui/` is the browser app (Preact, built by Vite). Local games and bots run entirely in the browser; the bot loads its solved-game database from `/assets/db2-<hash>`. Online pages watch `me`, `lobby`, `my_games`, `history`, `game`, `presence` and `inbox`: Flower pushes a new value whenever anything a query read changes.
+- `app/` is the Flower module, the authority for online play. Accounts work exactly as in Overpip: every browser starts as a guest with a bearer token, stored only as its hash; a nickname and a passkey make it an account to sign in with elsewhere, and signing in moves a guest's games over. Games are records: offered to a friend by link, or found by quick match, which pairs the next two players looking. The module checks every move against the rules; finished games go to the history for replay, and either player can start a rematch with colors swapped. Presence is a heartbeat that lapses after 50 seconds, and WebRTC voice signals wait in their recipient's inbox until acknowledged.
 - `gateway/` serves `ui/dist` and forwards `POST /api/{query|mutate|watch}/{method}` to the `app` module of one Flower database, streaming watches back as server-sent events. It holds no Flower credentials. When `DISCORD_WEBHOOK` is set, it posts the matchmaking notices mutations return.
 
 `HOST` and `PORT` select the gateway's listen address, `FLOWER_ENDPOINT` the Flower node, `FLOWER_DATABASE` the database (`teeko` by default) and `TEEKO_DIST` the built app (`ui/dist`). Keep Flower's HTTP API reachable only from the gateway.

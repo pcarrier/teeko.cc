@@ -768,6 +768,184 @@ header {
   font-size: 0.875rem;
 }
 
+/* Online: lobby, account, waiting room (as in Overpip) */
+
+.lobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  animation: sectionIn 240ms ease-out;
+
+  h2 {
+    font: 700 1.6rem/1.1 Georgia, serif;
+  }
+}
+
+.archive {
+  grid-column: 1 / -1;
+}
+
+.room-list {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid @line;
+    animation: fadeIn 150ms ease-out;
+  }
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    display: block;
+    color: @muted;
+    overflow-wrap: anywhere;
+  }
+
+  .quiet {
+    flex: none;
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+.empty {
+  padding-block: 0.85rem 0.25rem;
+}
+
+.more {
+  margin-top: 0.55rem;
+}
+
+.account,
+.error {
+  margin-top: 1rem;
+}
+
+.account {
+  max-width: 40rem;
+  animation: sectionIn 180ms ease-out;
+
+  h2 {
+    font: 700 1.6rem/1.1 Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin-block: 0.6rem;
+  }
+
+  form {
+    margin-top: 0.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: end;
+  }
+
+  label {
+    display: grid;
+    gap: 0.25rem;
+    color: @muted;
+    font-size: 0.875rem;
+  }
+}
+
+.account-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+
+  p {
+    flex-basis: 100%;
+  }
+}
+
+header nav .account-button {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error {
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  background: #4a2b30;
+  color: #ffdddd;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  text-decoration: underline;
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+}
+
+.match {
+  padding-top: 1.2rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.waiting {
+  max-width: 40rem;
+  animation: sectionIn 220ms ease-out;
+
+  h1 {
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+  }
+
+  p {
+    margin-block: 0.7rem;
+  }
+}
+
+.waiting-actions,
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.game-actions:empty {
+  display: none;
+}
+
+.spectating {
+  color: @muted;
+  font-style: italic;
+}
+
 @keyframes sectionIn {
   from {
     opacity: 0;
@@ -784,6 +962,7 @@ header {
 @media (max-width: 760px) {
   .play-modes,
   .table,
+  .lobby-grid,
   .rules-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,20 +1,22 @@
 // Calls and watches against teeko.cc's Flower module, through the gateway.
 //
 // The session token lives in local storage and travels as a bearer
-// credential. A watch streams a query's value as server-sent events: Flower
-// pushes a new snapshot whenever anything the query read changes.
+// credential; tabs share it and follow each other's sign-ins and sign-outs.
+// A watch streams a query's value as server-sent events: Flower pushes a new
+// snapshot whenever anything the query read changes.
 
 const TOKEN_KEY = "teeko.token";
-const PLAYER_KEY = "teeko.player";
 const RECONNECT_MS = 2000;
 
 export class ApiError extends Error {
   constructor(public code: string, message: string) {
     super(message);
   }
+  /** The session is unknown or over: the browser needs a new one. */
   get signedOut() {
     return (
       this.code === "UNAUTHENTICATED" ||
+      this.code === "unauthorized" ||
       this.message.includes("UNAUTHENTICATED")
     );
   }
@@ -31,33 +33,55 @@ function read(key: string): string | null {
   }
 }
 
-function forget() {
-  try {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(PLAYER_KEY);
-  } catch {}
+const listeners = new Set<(token: string | null) => void>();
+
+export function getToken(): string | null {
+  return read(TOKEN_KEY);
 }
 
-let pending: Promise<string> | undefined;
+/** Follow sign-ins and sign-outs, from this tab or others. */
+export function onToken(listener: (token: string | null) => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
 
-/** This browser's player ID, starting a session first if needed. */
-export function session(): Promise<string> {
-  const player = read(PLAYER_KEY);
-  if (player && read(TOKEN_KEY)) return Promise.resolve(player);
-  pending ??= call<{ player: string; token: string }>(
-    "mutate",
-    "guest",
-    {},
-    false
-  )
-    .then(({ player, token }) => {
+export function setToken(token: string | null) {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {}
+  listeners.forEach((listener) => listener(token));
+}
+
+window.addEventListener("storage", (event) => {
+  if (event.key === TOKEN_KEY)
+    listeners.forEach((listener) => listener(event.newValue));
+});
+
+export type Account = { id: string; name: string; registered: boolean };
+export type SignedIn = { account: Account; token: string };
+
+/** The nickname this browser used before accounts, to carry over once. */
+function legacyNickname(): string | undefined {
+  return read("nickname")?.trim() || undefined;
+}
+
+let pending: Promise<void> | undefined;
+
+/** Make sure this browser has a session, starting as a new guest if not. */
+export function ensureSession(): Promise<void> {
+  if (getToken()) return Promise.resolve();
+  pending ??= (async () => {
+    const signedIn = await call<SignedIn>("mutate", "guest", {}, null);
+    setToken(signedIn.token);
+    const nickname = legacyNickname();
+    if (nickname) {
       try {
-        localStorage.setItem(TOKEN_KEY, token);
-        localStorage.setItem(PLAYER_KEY, player);
+        localStorage.removeItem("nickname");
+        await call("mutate", "rename", { name: nickname.slice(0, 32) });
       } catch {}
-      return player;
-    })
-    .finally(() => (pending = undefined));
+    }
+  })().finally(() => (pending = undefined));
   return pending;
 }
 
@@ -65,13 +89,12 @@ async function send(
   kind: string,
   method: string,
   args: unknown,
-  signed: boolean,
+  token: string | null,
   init: RequestInit = {}
 ): Promise<Response> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
-  const token = signed && read(TOKEN_KEY);
   if (token) headers.Authorization = `Bearer ${token}`;
   try {
     return await fetch(`/api/${kind}/${method}`, {
@@ -104,10 +127,10 @@ async function call<T>(
   kind: string,
   method: string,
   args: unknown,
-  signed = true,
+  token: string | null = getToken(),
   init?: RequestInit
 ): Promise<T> {
-  const response = await send(kind, method, args, signed, init);
+  const response = await send(kind, method, args, token, init);
   if (response.status >= 502 && response.status <= 504) throw unavailable();
   return decode<T>(await response.text());
 }
@@ -118,23 +141,34 @@ export async function mutate<T = null>(
   args: unknown,
   init?: RequestInit
 ): Promise<T> {
-  await session();
+  await ensureSession();
   try {
-    return await call<T>("mutate", method, args, true, init);
+    return await call<T>("mutate", method, args, getToken(), init);
   } catch (e) {
     if (!(e instanceof ApiError && e.signedOut)) throw e;
-    forget();
-    await session();
-    return call<T>("mutate", method, args, true, init);
+    setToken(null);
+    await ensureSession();
+    return call<T>("mutate", method, args, getToken(), init);
   }
+}
+
+/** Call a mutation as a given session, or none. */
+export function mutateAs<T>(
+  method: string,
+  args: unknown,
+  token: string | null
+): Promise<T> {
+  return call<T>("mutate", method, args, token);
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * Watch a query until the returned function is called. Dropped connections
- * reconnect after reporting `onConnection(false)`; a failure the module
- * reports ends the watch with `onError`.
+ * Watch a query until the returned function is called, signed in when the
+ * browser has a session. Dropped connections reconnect after reporting
+ * `onConnection(false)`; a failure the module reports ends the watch with
+ * `onError`. A session the server no longer accepts is dropped, and the
+ * watch carries on anonymously.
  */
 export function watch<T>(
   method: string,
@@ -147,15 +181,14 @@ export function watch<T>(
   const { signal } = controller;
 
   const stream = async (): Promise<ApiError | undefined> => {
-    await session();
-    const response = await send("watch", method, args, true, { signal });
+    const response = await send("watch", method, args, getToken(), { signal });
     if (!response.ok) {
       if (response.status >= 502 && response.status <= 504) return;
       try {
         decode(await response.text());
       } catch (e) {
-        if (e instanceof ApiError && e.signedOut) {
-          forget();
+        if (e instanceof ApiError && e.signedOut && getToken()) {
+          setToken(null);
           return;
         }
         if (e instanceof ApiError && e.code !== "UNAVAILABLE") return e;

@@ -18,17 +18,13 @@
     "wikipedia": "Wikipédia",
     "undo": "Annuler",
     "restart": "Recommencer",
-    "analysis": "Analyser"
+    "analysis": "Analyser",
+    "dismiss": "Fermer"
   },
   "titleBar": {
     "local": "Local",
     "online": "En ligne",
-    "nicknamePlaceholder": "Choisissez un pseudo",
-    "matching": "Recherche d'adversaire…",
-    "friends": "Jouer avec des ami·e·s",
     "cancel": "Renoncer",
-    "boardNameInput": "Nom du plateau (optionnel)",
-    "join": "Joindre",
     "invite": "Inviter",
     "copied": "Copié !",
     "alone": "seul·e"
@@ -55,7 +51,8 @@
     "tagline": "Alignez, ou formez un carré.",
     "pitch": "Un jeu de stratégie à deux sur un plateau de 5×5. Posez vos quatre pions, puis glissez-les en ligne ou en petit carré.",
     "localDesc": "Partagez un écran, ou affrontez un bot, de débutant à parfait.",
-    "onlineDesc": "Choisissez un pseudo, puis trouvez un·e adversaire ou invitez vos ami·e·s sur un plateau privé."
+    "onlineDesc": "Trouvez un·e adversaire, invitez un·e ami·e avec un lien, ou revoyez les parties terminées.",
+    "openLobby": "Ouvrir le salon"
   },
   "bot": {
     "difficulty": "Difficulté :",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "Langue",
-    "nickname": "Pseudo",
-    "boardName": "Nom du plateau",
     "difficulty": "Difficulté",
     "mainNav": "Navigation principale",
     "links": "Liens",
@@ -80,6 +75,64 @@
     "mute": "Couper le micro",
     "unmute": "Réactiver le micro",
     "connected": "Connecté",
-    "disconnected": "Déconnecté"
+    "disconnected": "Déconnecté",
+    "account": "Compte"
+  },
+  "account": {
+    "nickname": "Pseudo",
+    "save": "Enregistrer le pseudo",
+    "passkeyText": "Gardez vos parties et connectez-vous sur un autre appareil avec une clé d’accès.",
+    "createPasskey": "Créer une clé d’accès",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter"
+  },
+  "lobby": {
+    "title": "Jouer en ligne",
+    "text": "Trouvez un·e adversaire ou invitez un·e ami·e. Chaque partie est enregistrée pour être revue.",
+    "yours": "Vos parties",
+    "loading": "Chargement…",
+    "noneYours": "Vous n’avez aucune partie en ligne en cours.",
+    "resume": "Reprendre",
+    "public": "Parties publiques",
+    "noOthers": "Aucune autre partie pour le moment.",
+    "join": "Rejoindre",
+    "watch": "Regarder",
+    "more": "Plus de parties",
+    "history": "Historique",
+    "noHistory": "Les parties terminées apparaîtront ici. Ouvrez-en une pour revoir chaque coup.",
+    "finished": "Terminée",
+    "won": "Victoire de {{name}} en {{moves}} coups",
+    "replay": "Revoir",
+    "older": "Parties plus anciennes",
+    "open": "Partie de {{name}}",
+    "waitingForOpponent": "En attente d’adversaire",
+    "moves": "{{moves}} coups"
+  },
+  "game": {
+    "back": "Retour au salon",
+    "unavailable": "Partie indisponible.",
+    "loading": "Chargement de la partie…",
+    "waitingTitle": "En attente d’adversaire",
+    "waiting": "Partagez le lien avec un·e ami·e, ou attendez ici : la prochaine personne qui cherche une partie vous rejoindra.",
+    "join": "Rejoindre la partie",
+    "rematch": "Revanche",
+    "toRematch": "Aller à la revanche",
+    "watchRematch": "Regarder la revanche",
+    "spectating": "Vous regardez cette partie."
+  },
+  "errors": {
+    "UNAVAILABLE": "teeko.cc est injoignable. Nouvelle tentative…",
+    "PASSKEYS_UNSUPPORTED": "Ce navigateur ne prend pas en charge les clés d’accès.",
+    "PASSKEY_CANCELLED": "La demande de clé d’accès a été annulée.",
+    "PASSKEY_INVALID": "La clé d’accès n’a pas pu être vérifiée.",
+    "PASSKEY_UNKNOWN": "Clé d’accès inconnue.",
+    "CEREMONY_EXPIRED": "La demande de clé d’accès a expiré. Recommencez.",
+    "ALREADY_REGISTERED": "Ce compte a déjà une clé d’accès.",
+    "INVALID_NAME": "Choisissez un pseudo de 1 à {{max}} caractères.",
+    "NOT_FOUND": "Partie introuvable.",
+    "STARTED": "Cette partie a déjà commencé.",
+    "NOT_YOUR_TURN": "Ce n’est pas votre tour.",
+    "ILLEGAL_MOVE": "Ce coup n’est pas permis.",
+    "NOT_FINISHED": "Seul·e·s les joueur·euse·s d’une partie terminée peuvent demander une revanche."
   }
 }

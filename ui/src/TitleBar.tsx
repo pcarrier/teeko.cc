@@ -1,6 +1,5 @@
 import { FunctionComponent } from "preact";
 import { Text, useText } from "preact-i18n";
-import { OnlineStatus } from "./App";
 import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
 import { faMicrophone } from "@fortawesome/free-solid-svg-icons/faMicrophone";
 import { faMicrophoneSlash } from "@fortawesome/free-solid-svg-icons/faMicrophoneSlash";
@@ -8,6 +7,11 @@ import { faWalkieTalkie } from "@fortawesome/free-solid-svg-icons/faWalkieTalkie
 import { faPhone } from "@fortawesome/free-solid-svg-icons/faPhone";
 import { faPhoneSlash } from "@fortawesome/free-solid-svg-icons/faPhoneSlash";
 import type { VoiceChatState } from "./useVoiceChat";
+
+export enum OnlineStatus {
+  OFFLINE,
+  ONLINE,
+}
 
 type VoiceChatControls = {
   state: VoiceChatState;
@@ -19,12 +23,12 @@ type VoiceChatControls = {
 };
 
 export const TitleBar: FunctionComponent<{
-  roomPath?: string;
+  title?: string;
   peers: string[];
   onlineStatus: OnlineStatus;
   voiceChat?: VoiceChatControls;
   voicePeers: Set<string>;
-}> = ({ onlineStatus, roomPath, peers, voiceChat, voicePeers }) => {
+}> = ({ onlineStatus, title, peers, voiceChat, voicePeers }) => {
   const label = useText({
     start: "a11y.startVoice",
     end: "a11y.endVoice",
@@ -35,9 +39,9 @@ export const TitleBar: FunctionComponent<{
   });
   return (
     <div class="titleBar">
-      {roomPath && (
+      {title && (
         <>
-          <h1>{roomPath}</h1>
+          <h1>{title}</h1>
           <div class="peers">
             {peers.length === 0 ? (
               <span class="alone">

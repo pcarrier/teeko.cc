@@ -18,17 +18,13 @@
     "wikipedia": "Wikipedia",
     "undo": "一手戻す",
     "restart": "最初から",
-    "analysis": "解析"
+    "analysis": "解析",
+    "dismiss": "閉じる"
   },
   "titleBar": {
     "local": "ローカル",
     "online": "オンライン",
-    "nicknamePlaceholder": "ニックネームを入力",
-    "matching": "対戦相手を探しています…",
-    "friends": "友だちと遊ぶ",
     "cancel": "キャンセル",
-    "boardNameInput": "盤の名前（任意）",
-    "join": "参加",
     "invite": "招待",
     "copied": "コピーしました！",
     "alone": "ひとり"
@@ -55,7 +51,8 @@
     "tagline": "一列に、または四角に。",
     "pitch": "5×5の盤で遊ぶ2人用の戦略ゲーム。4つの駒を置いたら、動かして一列か小さな正方形を作りましょう。",
     "localDesc": "1つの画面で対戦するか、入門から完璧までのボットに挑戦しましょう。",
-    "onlineDesc": "ニックネームを決めて、対戦相手を探すか、友だちを専用の盤に招待しましょう。"
+    "onlineDesc": "対戦相手を探す、リンクで友だちを招待する、終わった対局を再生する。",
+    "openLobby": "ロビーを開く"
   },
   "bot": {
     "difficulty": "難易度：",
@@ -70,8 +67,6 @@
   },
   "a11y": {
     "language": "言語",
-    "nickname": "ニックネーム",
-    "boardName": "盤の名前",
     "difficulty": "難易度",
     "mainNav": "メインナビゲーション",
     "links": "リンク",
@@ -80,6 +75,64 @@
     "mute": "マイクをミュート",
     "unmute": "ミュートを解除",
     "connected": "接続中",
-    "disconnected": "切断されました"
+    "disconnected": "切断されました",
+    "account": "アカウント"
+  },
+  "account": {
+    "nickname": "ニックネーム",
+    "save": "ニックネームを保存",
+    "passkeyText": "パスキーを作ると、対局を保ったまま別の端末からサインインできます。",
+    "createPasskey": "パスキーを作成",
+    "signIn": "サインイン",
+    "signOut": "サインアウト"
+  },
+  "lobby": {
+    "title": "オンラインで遊ぶ",
+    "text": "対戦相手を探すか、友だちを招待しましょう。対局はすべて保存され、再生できます。",
+    "yours": "あなたの対局",
+    "loading": "読み込み中…",
+    "noneYours": "進行中のオンライン対局はありません。",
+    "resume": "再開",
+    "public": "公開対局",
+    "noOthers": "今は他の対局はありません。",
+    "join": "参加",
+    "watch": "観戦",
+    "more": "さらに表示",
+    "history": "対局履歴",
+    "noHistory": "終わった対局はここに表示されます。開くと全手順を再生できます。",
+    "finished": "終了",
+    "won": "{{name}}の勝ち（{{moves}}手）",
+    "replay": "再生",
+    "older": "さらに前の対局",
+    "open": "{{name}}の対局",
+    "waitingForOpponent": "対戦相手を待っています",
+    "moves": "{{moves}}手"
+  },
+  "game": {
+    "back": "ロビーに戻る",
+    "unavailable": "対局を表示できません。",
+    "loading": "対局を読み込み中…",
+    "waitingTitle": "対戦相手を待っています",
+    "waiting": "リンクを友だちに送るか、ここで待ちましょう。次に対局を探した人が参加します。",
+    "join": "対局に参加",
+    "rematch": "再戦",
+    "toRematch": "再戦へ",
+    "watchRematch": "再戦を観戦",
+    "spectating": "この対局を観戦しています。"
+  },
+  "errors": {
+    "UNAVAILABLE": "teeko.cc に接続できません。再試行しています…",
+    "PASSKEYS_UNSUPPORTED": "このブラウザはパスキーに対応していません。",
+    "PASSKEY_CANCELLED": "パスキーの操作がキャンセルされました。",
+    "PASSKEY_INVALID": "パスキーを確認できませんでした。",
+    "PASSKEY_UNKNOWN": "パスキーが認識されません。",
+    "CEREMONY_EXPIRED": "パスキーの操作が期限切れです。やり直してください。",
+    "ALREADY_REGISTERED": "このアカウントにはすでにパスキーがあります。",
+    "INVALID_NAME": "ニックネームは1〜{{max}}文字にしてください。",
+    "NOT_FOUND": "対局が見つかりません。",
+    "STARTED": "この対局はすでに始まっています。",
+    "NOT_YOUR_TURN": "あなたの番ではありません。",
+    "ILLEGAL_MOVE": "その手は指せません。",
+    "NOT_FINISHED": "再戦を申し込めるのは、終わった対局のプレイヤーだけです。"
   }
 }

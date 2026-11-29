@@ -1,5 +1,6 @@
-//! WebRTC signaling for voice chat: offers, answers and ICE candidates wait
-//! in their recipient's inbox until acknowledged.
+//! WebRTC signaling for voice chat in a game (`room` is its ID): offers,
+//! answers and ICE candidates wait in their recipient’s inbox until
+//! acknowledged.
 
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -10,7 +11,6 @@ use flower_sdk::{
 
 use crate::auth::caller;
 use crate::random_hex;
-use crate::rooms::room_name;
 
 const SIGNAL_MS: f64 = 60_000.0;
 const INBOX_LIMIT: u32 = 100;
@@ -62,11 +62,10 @@ pub fn signal(
     kind: String,
     payload: Value,
 ) -> Result<()> {
-    let room = room_name(&room)?;
     if !KINDS.contains(&kind.as_str()) {
         return Err(fail("INVALID_SIGNAL", "Unknown signal."));
     }
-    let from = caller(ctx)?;
+    let from = caller(ctx)?.account;
     let now = ctx.now()?;
     let pending = inbox_rows(ctx, &to)?;
     if pending.len() >= INBOX_LIMIT as usize {
@@ -88,7 +87,7 @@ pub fn signal(
 
 #[query(http)]
 pub fn inbox(ctx: &mut QueryCtx<'_, '_>) -> Result<Vec<Received>> {
-    let player = caller(ctx)?;
+    let player = caller(ctx)?.account;
     let now = ctx.clock()?;
     Ok(inbox_rows(ctx, &player)?
         .into_iter()
@@ -106,7 +105,7 @@ pub fn inbox(ctx: &mut QueryCtx<'_, '_>) -> Result<Vec<Received>> {
 /// Drop handled signals from the caller's inbox.
 #[mutation(http)]
 pub fn ack(ctx: &mut MutationCtx<'_, '_>, ids: Vec<String>) -> Result<()> {
-    let player = caller(ctx)?;
+    let player = caller(ctx)?.account;
     for id in ids.iter().take(INBOX_LIMIT as usize) {
         if Signals::get(ctx, id)?.is_some_and(|signal| signal.to == player) {
             Signals::delete(ctx, id)?;
