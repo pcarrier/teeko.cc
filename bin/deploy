@@ -148,6 +148,16 @@ if [[ -n ${DISCORD_WEBHOOK:-} ]]; then
         --from-file=DISCORD_WEBHOOK=/dev/stdin --dry-run=client -o yaml | kube apply -f -
 fi
 
+# Voice chat's TURN credentials derive from the secret the xmit-dev/sys
+# coturn relays share (/var/lib/xmit-turn/auth-secret on each host).
+if [[ -z ${TURN_SECRET:-} && -s .local/turn-secret ]]; then
+    TURN_SECRET=$(<.local/turn-secret)
+fi
+if [[ -n ${TURN_SECRET:-} ]]; then
+    printf '%s' "$TURN_SECRET" | kube -n teeko create secret generic turn \
+        --from-file=TURN_SECRET=/dev/stdin --dry-run=client -o yaml | kube apply -f -
+fi
+
 kube apply -f - < deploy/certificate.yaml
 gateway=$(kube -n kube-system get gateway/public -o json)
 # Preserve listeners for other applications and guard against concurrent changes.
@@ -243,7 +253,7 @@ kube apply -f - < deploy/route.yaml
 # The certificate uses an HTTP-01 challenge, so it can only issue once
 # teeko.cc resolves to the ingress nodes.
 ingress='5.9.17.230 5.9.17.76 5.9.17.77'
-resolved=$(dig +short A teeko.cc 2>/dev/null | sort | tr '\n' ' ' | sed 's/ $//')
+resolved=$(dig +short A teeko.cc 2>/dev/null | grep -E '^[0-9.]+$' | sort | tr '\n' ' ' | sed 's/ $//')
 if [[ $resolved != "$ingress" ]]; then
     progress "teeko.cc resolves to '$resolved', not the ingress nodes ($ingress)."
     progress "Everything else is deployed. Point the three A records at them, then run this again."

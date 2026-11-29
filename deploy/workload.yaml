@@ -102,6 +102,12 @@ spec:
                   name: discord
                   key: DISCORD_WEBHOOK
                   optional: true
+            - name: TURN_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: turn
+                  key: TURN_SECRET
+                  optional: true
           volumeMounts:
             - name: data
               mountPath: /web

@@ -13,9 +13,15 @@
 //!
 //! Mutation results carrying a `notify` message are posted to the Discord
 //! webhook in `DISCORD_WEBHOOK`, when set.
+//!
+//! `GET /api/turn` returns the ICE servers for voice chat: STUN, and TURN
+//! with credentials that expire, derived from `TURN_SECRET` as the TURN REST
+//! API scheme describes (coturn's `use-auth-secret`).
 
 use std::env;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use axum::Router;
 use axum::body::{Body, Bytes};
@@ -23,7 +29,10 @@ use axum::extract::{DefaultBodyLimit, Path, Request, State};
 use axum::http::{HeaderMap, HeaderValue, StatusCode, header};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
-use axum::routing::post;
+use axum::routing::{get, post};
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64;
+use hmac::{Hmac, Mac};
 use serde_json::{Value, json};
 use tower_http::services::{ServeDir, ServeFile};
 
@@ -33,6 +42,25 @@ struct Flower {
     endpoint: String,
     database: String,
     discord: Option<String>,
+    turn: Arc<Turn>,
+}
+
+struct Turn {
+    secret: Option<Vec<u8>>,
+    turn_urls: Vec<String>,
+    stun_urls: Vec<String>,
+}
+
+/// How long TURN credentials last: long enough for any call they start.
+const TURN_TTL: Duration = Duration::from_secs(24 * 60 * 60);
+
+fn list(name: &str, default: &str) -> Vec<String> {
+    setting(name, default)
+        .split(',')
+        .map(str::trim)
+        .filter(|url| !url.is_empty())
+        .map(String::from)
+        .collect()
 }
 
 fn setting(name: &str, default: &str) -> String {
@@ -48,6 +76,17 @@ async fn main() -> std::io::Result<()> {
         discord: env::var("DISCORD_WEBHOOK")
             .ok()
             .filter(|url| !url.is_empty()),
+        turn: Arc::new(Turn {
+            secret: env::var("TURN_SECRET")
+                .ok()
+                .map(|secret| secret.trim().as_bytes().to_vec())
+                .filter(|secret| !secret.is_empty()),
+            turn_urls: list(
+                "TURN_URLS",
+                "turn:turn.teeko.cc:3478?transport=udp,turn:turn.teeko.cc:3478?transport=tcp",
+            ),
+            stun_urls: list("STUN_URLS", "stun:ident.me,stun:tnedi.me"),
+        }),
     };
     let dist = PathBuf::from(setting("TEEKO_DIST", "ui/dist"));
     let index = ServeFile::new(dist.join("index.html"));
@@ -60,6 +99,7 @@ async fn main() -> std::io::Result<()> {
         .fallback_service(ServeDir::new(&dist))
         .layer(middleware::from_fn(caching));
     let api = Router::new()
+        .route("/turn", get(ice_servers))
         .route("/{kind}/{method}", post(call))
         .fallback(|| async { StatusCode::NOT_FOUND })
         .layer(DefaultBodyLimit::max(64 * 1024))
@@ -94,6 +134,31 @@ async fn caching(request: Request, next: Next) -> Response {
         HeaderValue::from_static("frame-ancestors 'self' https://pcarrier.com"),
     );
     response
+}
+
+async fn ice_servers(State(flower): State<Flower>) -> Response {
+    let turn = &flower.turn;
+    let mut servers = vec![json!({ "urls": turn.stun_urls })];
+    if let Some(secret) = &turn.secret {
+        let expires = (SystemTime::now() + TURN_TTL)
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_secs();
+        let username = format!("{expires}:teeko");
+        let mut mac = Hmac::<sha1::Sha1>::new_from_slice(secret).expect("HMAC takes any key");
+        mac.update(username.as_bytes());
+        let credential = BASE64.encode(mac.finalize().into_bytes());
+        servers.push(json!({
+            "urls": turn.turn_urls,
+            "username": username,
+            "credential": credential,
+        }));
+    }
+    (
+        [(header::CACHE_CONTROL, "no-store")],
+        axum::Json(json!({ "iceServers": servers })),
+    )
+        .into_response()
 }
 
 async fn call(

@@ -14,13 +14,20 @@ type PeerConnection = {
   remoteStream: MediaStream | null;
 };
 
-const ICE_SERVERS: RTCConfiguration = {
-  iceServers: [
-    { urls: "stun:ident.me" },
-    { urls: "stun:tnedi.me" },
-    { urls: "turn:turn.teeko.cc:3478", username: "teeko", credential: "teeko" },
-  ],
+// STUN alone until the gateway hands out TURN credentials.
+let iceServers: RTCConfiguration = {
+  iceServers: [{ urls: ["stun:ident.me", "stun:tnedi.me"] }],
 };
+
+/** Fetch ICE servers, with TURN credentials that expire, from the gateway. */
+async function loadIceServers() {
+  try {
+    const response = await fetch("/api/turn", { cache: "no-store" });
+    if (response.ok) iceServers = await response.json();
+  } catch (e) {
+    console.error("Could not load TURN servers:", e);
+  }
+}
 
 function hasVoiceHash(): boolean {
   return window.location.hash === "#voice";
@@ -74,7 +81,7 @@ export function useVoiceChat(
 
   const createPeerConnection = useCallback(
     (peerId: string, isInitiator: boolean): RTCPeerConnection => {
-      const pc = new RTCPeerConnection(ICE_SERVERS);
+      const pc = new RTCPeerConnection(iceServers);
 
       pc.onicecandidate = (event) => {
         if (event.candidate) {
@@ -224,7 +231,10 @@ export function useVoiceChat(
   const startVoiceChat = useCallback(async () => {
     try {
       setState("connecting");
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const [stream] = await Promise.all([
+        navigator.mediaDevices.getUserMedia({ audio: true }),
+        loadIceServers(),
+      ]);
       localStreamRef.current = stream;
       setState("connected");
       setVoiceHash(true);

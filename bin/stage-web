@@ -10,6 +10,12 @@ case "$mode" in
     *) echo "Usage: $0 {stage|publish} <source> <target>" >&2; exit 2 ;;
 esac
 
+# Resolve the target before leaving the current directory.
+case "$target" in
+    /*) ;;
+    *) target="$PWD/$target" ;;
+esac
+
 cd "$source"
 test -s index.html
 mkdir -p "$target"
