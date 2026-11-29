@@ -24,17 +24,14 @@
     "local": "Lokal",
     "online": "Online",
     "nicknamePlaceholder": "Spitznamen wählen",
-    "matched": "Gegner finden",
     "matching": "Suche Gegner…",
     "friends": "Mit Freunden spielen",
     "cancel": "Abbrechen",
     "boardNameInput": "Name des Bretts (optional)",
     "join": "Beitreten",
-    "leave": "Verlassen",
     "invite": "Einladen",
     "copied": "Kopiert!",
-    "alone": "allein",
-    "pop": "{{pop}}S"
+    "alone": "allein"
   },
   "status": {
     "aWin": "Teeko! Blau gewinnt in {{turns}} Zügen.",
@@ -61,7 +58,6 @@
     "onlineDesc": "Wähle einen Spitznamen, dann finde einen Gegner oder lade Freunde an ein privates Brett ein."
   },
   "bot": {
-    "title": "Bot",
     "difficulty": "Schwierigkeit:",
     "beginner": "Anfänger",
     "easy": "Leicht",
@@ -71,5 +67,19 @@
     "loading": "Datenbank wird geladen… {{progress}} %",
     "delay": "Bot-Verzögerung (ms):",
     "autoRestart": "Automatisch neu starten"
+  },
+  "a11y": {
+    "language": "Sprache",
+    "nickname": "Spitzname",
+    "boardName": "Name des Bretts",
+    "difficulty": "Schwierigkeit",
+    "mainNav": "Hauptnavigation",
+    "links": "Links",
+    "startVoice": "Sprachchat starten",
+    "endVoice": "Sprachchat beenden",
+    "mute": "Mikrofon stummschalten",
+    "unmute": "Mikrofon einschalten",
+    "connected": "Verbunden",
+    "disconnected": "Getrennt"
   }
 }

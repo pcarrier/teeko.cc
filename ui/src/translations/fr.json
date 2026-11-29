@@ -24,17 +24,14 @@
     "local": "Local",
     "online": "En ligne",
     "nicknamePlaceholder": "Choisissez un pseudo",
-    "matched": "Trouver un·e adversaire",
     "matching": "Recherche d'adversaire…",
     "friends": "Jouer avec des ami·e·s",
     "cancel": "Renoncer",
     "boardNameInput": "Nom du plateau (optionnel)",
     "join": "Joindre",
-    "leave": "Sortir",
     "invite": "Inviter",
     "copied": "Copié !",
-    "alone": "seul·e",
-    "pop": "{{pop}}J"
+    "alone": "seul·e"
   },
   "status": {
     "aWin": "Teeko ! Bleu gagne en {{turns}} coups.",
@@ -61,7 +58,6 @@
     "onlineDesc": "Choisissez un pseudo, puis trouvez un·e adversaire ou invitez vos ami·e·s sur un plateau privé."
   },
   "bot": {
-    "title": "Bot",
     "difficulty": "Difficulté :",
     "beginner": "Débutant",
     "easy": "Facile",
@@ -71,5 +67,19 @@
     "loading": "Chargement de la base… {{progress}}%",
     "delay": "Délai du bot (ms) :",
     "autoRestart": "Redémarrage auto"
+  },
+  "a11y": {
+    "language": "Langue",
+    "nickname": "Pseudo",
+    "boardName": "Nom du plateau",
+    "difficulty": "Difficulté",
+    "mainNav": "Navigation principale",
+    "links": "Liens",
+    "startVoice": "Démarrer le chat vocal",
+    "endVoice": "Quitter le chat vocal",
+    "mute": "Couper le micro",
+    "unmute": "Réactiver le micro",
+    "connected": "Connecté",
+    "disconnected": "Déconnecté"
   }
 }

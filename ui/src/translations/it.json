@@ -24,17 +24,14 @@
     "local": "Locale",
     "online": "Online",
     "nicknamePlaceholder": "Scegli un soprannome",
-    "matched": "Trova un avversario",
     "matching": "Ricerca di un avversario…",
     "friends": "Gioca con gli amici",
     "cancel": "Annulla",
     "boardNameInput": "Nome del tavoliere (facoltativo)",
     "join": "Entra",
-    "leave": "Esci",
     "invite": "Invita",
     "copied": "Copiato!",
-    "alone": "da solo",
-    "pop": "{{pop}}G"
+    "alone": "da solo"
   },
   "status": {
     "aWin": "Teeko! Il blu vince in {{turns}} mosse.",
@@ -61,7 +58,6 @@
     "onlineDesc": "Scegli un soprannome, poi trova un avversario o invita gli amici a un tavoliere privato."
   },
   "bot": {
-    "title": "Bot",
     "difficulty": "Difficoltà:",
     "beginner": "Principiante",
     "easy": "Facile",
@@ -71,5 +67,19 @@
     "loading": "Caricamento del database… {{progress}}%",
     "delay": "Ritardo del bot (ms):",
     "autoRestart": "Riavvio automatico"
+  },
+  "a11y": {
+    "language": "Lingua",
+    "nickname": "Soprannome",
+    "boardName": "Nome del tavoliere",
+    "difficulty": "Difficoltà",
+    "mainNav": "Navigazione principale",
+    "links": "Link",
+    "startVoice": "Avvia la chat vocale",
+    "endVoice": "Termina la chat vocale",
+    "mute": "Disattiva il microfono",
+    "unmute": "Riattiva il microfono",
+    "connected": "Connesso",
+    "disconnected": "Disconnesso"
   }
 }

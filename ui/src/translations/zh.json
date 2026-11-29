@@ -24,21 +24,18 @@
     "local": "本地",
     "online": "在线",
     "nicknamePlaceholder": "选择昵称",
-    "matched": "寻找对手",
     "matching": "寻找对手中…",
     "friends": "开启或加入房间",
     "cancel": "取消",
     "boardNameInput": "房间名 (选择性)",
     "join": "加入",
-    "leave": "离开",
     "invite": "邀请",
     "copied": "拷贝！",
-    "alone": "单独",
-    "pop": "{{pop}}P"
+    "alone": "仅你一人"
   },
   "status": {
-    "aWin": "Teeko! 蓝方在{{turns}}回合内获胜。",
-    "bWin": "Teeko! 红方在{{turns}}回合内获胜。",
+    "aWin": "Teeko！蓝方用{{turns}}回合获胜。",
+    "bWin": "Teeko！红方用{{turns}}回合获胜。",
     "aDrop": "蓝方放置第 {{piece}} 块棋子。共有4子…",
     "bDrop": "红方放置第 {{piece}} 块棋子。共有4子…",
     "aMoveFrom": "蓝方移动自…",
@@ -61,7 +58,6 @@
     "onlineDesc": "取个昵称，然后寻找对手或邀请好友到私人棋盘。"
   },
   "bot": {
-    "title": "机器人",
     "difficulty": "难度：",
     "beginner": "入门",
     "easy": "简单",
@@ -71,5 +67,19 @@
     "loading": "加载数据库… {{progress}}%",
     "delay": "机器人延迟（毫秒）：",
     "autoRestart": "自动重启"
+  },
+  "a11y": {
+    "language": "语言",
+    "nickname": "昵称",
+    "boardName": "棋盘名称",
+    "difficulty": "难度",
+    "mainNav": "主导航",
+    "links": "链接",
+    "startVoice": "开始语音聊天",
+    "endVoice": "结束语音聊天",
+    "mute": "静音麦克风",
+    "unmute": "取消静音",
+    "connected": "已连接",
+    "disconnected": "已断开"
   }
 }

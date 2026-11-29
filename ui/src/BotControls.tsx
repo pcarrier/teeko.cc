@@ -1,5 +1,5 @@
 import { FunctionComponent } from "preact";
-import { Text } from "preact-i18n";
+import { Text, useText } from "preact-i18n";
 import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
 import { faRobot } from "@fortawesome/free-solid-svg-icons/faRobot";
 import { faRotate } from "@fortawesome/free-solid-svg-icons/faRotate";
@@ -30,7 +30,7 @@ const DifficultySelect: FunctionComponent<{
   onChange: (d: Difficulty) => void;
 }> = ({ value, onChange }) => (
   <select
-    aria-label="Difficulty"
+    aria-label={useText({ label: "a11y.difficulty" }).label}
     value={value}
     onChange={(e) =>
       onChange((e.target as HTMLSelectElement).value as Difficulty)

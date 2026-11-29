@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "preact/hooks";
-import { IntlProvider, Localizer, Text } from "preact-i18n";
+import { IntlProvider, Localizer, Text, useText } from "preact-i18n";
 import { useEvent } from "./useEvent.js";
 import {
   Board,
@@ -23,7 +23,7 @@ import { TitleBar } from "./TitleBar";
 import { BotControls } from "./BotControls";
 import { mutate, session, watch } from "./api";
 import { randomID } from "./random";
-import translations from "./translations";
+import translations, { htmlLang } from "./translations";
 import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
 import { faUserPlus } from "@fortawesome/free-solid-svg-icons/faUserPlus";
 import { faClipboardCheck } from "@fortawesome/free-solid-svg-icons/faClipboardCheck";
@@ -123,7 +123,7 @@ function loadBoard(key: string): Board {
 const FooterLinks: FunctionComponent<{ onInstall?: () => void }> = ({
   onInstall,
 }) => (
-  <nav class="footerLinks" aria-label="Footer links">
+  <nav class="footerLinks" aria-label={useText({ links: "a11y.links" }).links}>
     {onInstall && (
       <a
         href="#"
@@ -182,6 +182,9 @@ export const App: FunctionComponent = () => {
   };
 
   const [lang, setLang] = useState(startLang);
+  useEffect(() => {
+    document.documentElement.lang = htmlLang[lang] ?? lang;
+  }, [lang]);
   const [nickname, setNickname] = usePersistentState("nickname", "");
   const [route, setRoute] = useState<Route>(() =>
     parseRoute(window.location.pathname)
@@ -563,37 +566,43 @@ export const App: FunctionComponent = () => {
             </span>
             Teeko
           </a>
-          <nav aria-label="Main navigation">
-            <a {...link("/rules")}>
-              <Text id="menu.rules" />
-            </a>
-            <a {...link("/play")}>
-              <Text id="titleBar.local" />
-            </a>
-            {route.type === "room" && (
-              <button class="quiet" onClick={share}>
-                <FontAwesomeIcon
-                  icon={hasCopied ? faClipboardCheck : faUserPlus}
-                />{" "}
-                <Text id={hasCopied ? "titleBar.copied" : "titleBar.invite"} />
-              </button>
-            )}
-            <select
-              class="quiet"
-              aria-label="Language"
-              onChange={(e) => {
-                const v = (e.target as HTMLSelectElement).value;
-                localStorage.setItem("lang", v);
-                setLang(v);
-              }}
-            >
-              {Object.keys(translations).map((l) => (
-                <option value={l} selected={l === lang}>
-                  {l.toUpperCase()}
-                </option>
-              ))}
-            </select>
-          </nav>
+          <Localizer>
+            <nav aria-label={<Text id="a11y.mainNav" />}>
+              <a {...link("/rules")}>
+                <Text id="menu.rules" />
+              </a>
+              <a {...link("/play")}>
+                <Text id="titleBar.local" />
+              </a>
+              {route.type === "room" && (
+                <button class="quiet" onClick={share}>
+                  <FontAwesomeIcon
+                    icon={hasCopied ? faClipboardCheck : faUserPlus}
+                  />{" "}
+                  <Text
+                    id={hasCopied ? "titleBar.copied" : "titleBar.invite"}
+                  />
+                </button>
+              )}
+              <Localizer>
+                <select
+                  class="quiet"
+                  aria-label={<Text id="a11y.language" />}
+                  onChange={(e) => {
+                    const v = (e.target as HTMLSelectElement).value;
+                    localStorage.setItem("lang", v);
+                    setLang(v);
+                  }}
+                >
+                  {Object.keys(translations).map((l) => (
+                    <option value={l} selected={l === lang}>
+                      {l.toUpperCase()}
+                    </option>
+                  ))}
+                </select>
+              </Localizer>
+            </nav>
+          </Localizer>
         </header>
 
         {route.type === "menu" && (
@@ -642,7 +651,7 @@ export const App: FunctionComponent = () => {
                         <input
                           type="text"
                           value={nickname}
-                          aria-label="Nickname"
+                          aria-label={<Text id="a11y.nickname" />}
                           placeholder={
                             <Text id="titleBar.nicknamePlaceholder" />
                           }
@@ -696,7 +705,7 @@ export const App: FunctionComponent = () => {
                 <input
                   type="text"
                   value={nextRoom}
-                  aria-label="Board name"
+                  aria-label={<Text id="a11y.boardName" />}
                   placeholder={<Text id="titleBar.boardNameInput" />}
                   maxLength={256}
                   onInput={(e: Event) =>

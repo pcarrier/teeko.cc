@@ -1,5 +1,5 @@
 import { FunctionComponent } from "preact";
-import { Text } from "preact-i18n";
+import { Text, useText } from "preact-i18n";
 import { OnlineStatus } from "./App";
 import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
 import { faMicrophone } from "@fortawesome/free-solid-svg-icons/faMicrophone";
@@ -25,6 +25,14 @@ export const TitleBar: FunctionComponent<{
   voiceChat?: VoiceChatControls;
   voicePeers: Set<string>;
 }> = ({ onlineStatus, roomPath, peers, voiceChat, voicePeers }) => {
+  const label = useText({
+    start: "a11y.startVoice",
+    end: "a11y.endVoice",
+    mute: "a11y.mute",
+    unmute: "a11y.unmute",
+    connected: "a11y.connected",
+    disconnected: "a11y.disconnected",
+  });
   return (
     <div class="titleBar">
       {roomPath && (
@@ -54,8 +62,8 @@ export const TitleBar: FunctionComponent<{
                 <button
                   class="icon"
                   onClick={voiceChat.startVoiceChat}
-                  aria-label="Start voice chat"
-                  title="Start voice chat"
+                  aria-label={label.start}
+                  title={label.start}
                 >
                   <FontAwesomeIcon icon={faPhone} />
                 </button>
@@ -65,9 +73,9 @@ export const TitleBar: FunctionComponent<{
                     class={`icon ${voiceChat.isMicMuted ? "muted" : ""}`}
                     onClick={voiceChat.toggleMic}
                     aria-label={
-                      voiceChat.isMicMuted ? "Unmute mic" : "Mute mic"
+                      voiceChat.isMicMuted ? label.unmute : label.mute
                     }
-                    title={voiceChat.isMicMuted ? "Unmute mic" : "Mute mic"}
+                    title={voiceChat.isMicMuted ? label.unmute : label.mute}
                   >
                     <FontAwesomeIcon
                       icon={
@@ -78,8 +86,8 @@ export const TitleBar: FunctionComponent<{
                   <button
                     class="icon hangup"
                     onClick={voiceChat.stopVoiceChat}
-                    aria-label="End voice chat"
-                    title="End voice chat"
+                    aria-label={label.end}
+                    title={label.end}
                   >
                     <FontAwesomeIcon icon={faPhoneSlash} />
                   </button>
@@ -96,7 +104,11 @@ export const TitleBar: FunctionComponent<{
             class={`onlineStatus ${
               onlineStatus === OnlineStatus.ONLINE ? "online" : "offline"
             }`}
-            title={onlineStatus === OnlineStatus.ONLINE ? "Online" : "Offline"}
+            title={
+              onlineStatus === OnlineStatus.ONLINE
+                ? label.connected
+                : label.disconnected
+            }
           />
         </>
       )}

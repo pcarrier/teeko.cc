@@ -24,21 +24,18 @@
     "local": "Local",
     "online": "Online",
     "nicknamePlaceholder": "Elige un apodo",
-    "matched": "Buscar un jugador",
     "matching": "Buscando jugador…",
     "friends": "Amigos",
     "cancel": "Cancelar",
     "boardNameInput": "Nombre del tablero (opcional)",
     "join": "Entra",
-    "leave": "Salir",
     "invite": "Invitar",
     "copied": "Copiado!",
-    "alone": "solo",
-    "pop": "{{pop}}J"
+    "alone": "solo"
   },
   "status": {
-    "aWin": "Teeko! Azul ganó en {{turns}} turnos.",
-    "bWin": "Teeko! Rojo ganó en {{turns}} turnos.",
+    "aWin": "¡Teeko! Azul ganó en {{turns}} turnos.",
+    "bWin": "¡Teeko! Rojo ganó en {{turns}} turnos.",
     "aDrop": "Azul pone la pieza {{piece}} de 4…",
     "bDrop": "Rojo pone la pieza {{piece}} de 4…",
     "aMoveFrom": "Azul se mueve de…",
@@ -61,7 +58,6 @@
     "onlineDesc": "Elige un apodo y busca un rival o invita a tus amigos a un tablero privado."
   },
   "bot": {
-    "title": "Bot",
     "difficulty": "Dificultad:",
     "beginner": "Principiante",
     "easy": "Fácil",
@@ -71,5 +67,19 @@
     "loading": "Cargando base de datos… {{progress}}%",
     "delay": "Retraso del bot (ms):",
     "autoRestart": "Auto-reinicio"
+  },
+  "a11y": {
+    "language": "Idioma",
+    "nickname": "Apodo",
+    "boardName": "Nombre del tablero",
+    "difficulty": "Dificultad",
+    "mainNav": "Navegación principal",
+    "links": "Enlaces",
+    "startVoice": "Iniciar chat de voz",
+    "endVoice": "Salir del chat de voz",
+    "mute": "Silenciar micrófono",
+    "unmute": "Activar micrófono",
+    "connected": "Conectado",
+    "disconnected": "Desconectado"
   }
 }

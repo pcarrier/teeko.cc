@@ -24,17 +24,14 @@
     "local": "Loka",
     "online": "Reta",
     "nicknamePlaceholder": "Elektu kromnomon",
-    "matched": "Trovi ludanton",
     "matching": "Serĉante ludanton…",
     "friends": "Ludi kun amikoj",
     "cancel": "Malaranĝi",
     "boardNameInput": "Tabula nomo (nedeviga)",
     "join": "Enigi",
-    "leave": "Eligi",
     "invite": "Inviti",
     "copied": "Kopiis!",
-    "alone": "sola",
-    "pop": "{{pop}}L"
+    "alone": "sola"
   },
   "status": {
     "aWin": "Teeko! Bluo gajnis en {{turns}} movoj.",
@@ -61,7 +58,6 @@
     "onlineDesc": "Elektu kromnomon, poste trovu kontraŭulon aŭ invitu amikojn al privata tabulo."
   },
   "bot": {
-    "title": "Roboto",
     "difficulty": "Malfacilo:",
     "beginner": "Komencanto",
     "easy": "Facila",
@@ -71,5 +67,19 @@
     "loading": "Ŝargante datumbazon… {{progress}}%",
     "delay": "Robota prokrasto (ms):",
     "autoRestart": "Aŭto-rekomenci"
+  },
+  "a11y": {
+    "language": "Lingvo",
+    "nickname": "Kromnomo",
+    "boardName": "Nomo de la tabulo",
+    "difficulty": "Malfacileco",
+    "mainNav": "Ĉefa navigado",
+    "links": "Ligiloj",
+    "startVoice": "Komenci voĉan babilon",
+    "endVoice": "Fini voĉan babilon",
+    "mute": "Silentigi mikrofonon",
+    "unmute": "Malsilentigi mikrofonon",
+    "connected": "Konektita",
+    "disconnected": "Malkonektita"
   }
 }

@@ -5,9 +5,9 @@
   "help": {
     "open": "Cada jogador tem 4 peças. Azul começa.",
     "placeTitle": "Colocar",
-    "place": "Primeiro, coloca todas as peças, uma por turno.",
+    "place": "Primeiro, coloque todas as peças, uma por turno.",
     "moveTitle": "Mover",
-    "move": "Depois, em cada turno, move uma peça para uma posição vizinha vazia, em qualquer direção.",
+    "move": "Depois, a cada turno, mova uma peça para uma posição vizinha vazia, em qualquer direção.",
     "winTitle": "Vencer",
     "win": "Forma uma linha de 4, reta ou diagonal, ou um quadrado pequeno para vencer.",
     "credits": "Teeko foi inventado por John Scarne. Solução de Guy L. Steele.",
@@ -24,17 +24,14 @@
     "local": "Local",
     "online": "Online",
     "nicknamePlaceholder": "Escolha um apelido",
-    "matched": "Procurar jogador",
     "matching": "Procurando jogador…",
     "friends": "Amigos",
     "cancel": "Cancelar",
     "boardNameInput": "Nome do tabuleiro (opcional)",
     "join": "Entrar",
-    "leave": "Sair",
     "invite": "Convidar",
     "copied": "Copiado!",
-    "alone": "sozinho",
-    "pop": "{{pop}}J"
+    "alone": "sozinho"
   },
   "status": {
     "aWin": "Teeko! Azul ganhou em {{turns}} turnos.",
@@ -56,12 +53,11 @@
     "install": "Instalar",
     "offline": "Sem conexão",
     "tagline": "Alinhe, ou forme um quadrado.",
-    "pitch": "Um jogo de estratégia para dois num tabuleiro 5×5. Coloque as suas quatro peças e deslize-as até formar uma linha ou um pequeno quadrado.",
-    "localDesc": "Partilhe um ecrã, ou desafie um bot, de iniciante a perfeito.",
-    "onlineDesc": "Escolha uma alcunha e encontre um adversário ou convide amigos para um tabuleiro privado."
+    "pitch": "Um jogo de estratégia para dois num tabuleiro 5×5. Coloque suas quatro peças e deslize-as até formar uma linha ou um pequeno quadrado.",
+    "localDesc": "Compartilhe uma tela, ou desafie um bot, de iniciante a perfeito.",
+    "onlineDesc": "Escolha um apelido e encontre um adversário ou convide amigos para um tabuleiro privado."
   },
   "bot": {
-    "title": "Bot",
     "difficulty": "Dificuldade:",
     "beginner": "Iniciante",
     "easy": "Fácil",
@@ -71,5 +67,19 @@
     "loading": "Carregando banco de dados… {{progress}}%",
     "delay": "Atraso do bot (ms):",
     "autoRestart": "Auto-reinício"
+  },
+  "a11y": {
+    "language": "Idioma",
+    "nickname": "Apelido",
+    "boardName": "Nome do tabuleiro",
+    "difficulty": "Dificuldade",
+    "mainNav": "Navegação principal",
+    "links": "Links",
+    "startVoice": "Iniciar chat de voz",
+    "endVoice": "Sair do chat de voz",
+    "mute": "Silenciar microfone",
+    "unmute": "Ativar microfone",
+    "connected": "Conectado",
+    "disconnected": "Desconectado"
   }
 }

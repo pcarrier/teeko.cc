@@ -24,17 +24,14 @@
     "local": "Local",
     "online": "Online",
     "nicknamePlaceholder": "Choose a nickname",
-    "matched": "Find a player",
     "matching": "Finding a player…",
     "friends": "Play with friends",
     "cancel": "Cancel",
     "boardNameInput": "Board name (optional)",
     "join": "Join",
-    "leave": "Leave",
     "invite": "Invite",
     "copied": "Copied!",
-    "alone": "alone",
-    "pop": "{{pop}}P"
+    "alone": "alone"
   },
   "status": {
     "aWin": "Teeko! Blue won in {{turns}} turns.",
@@ -61,7 +58,6 @@
     "onlineDesc": "Choose a nickname, then find an opponent or invite friends to a private board."
   },
   "bot": {
-    "title": "Bot",
     "difficulty": "Difficulty:",
     "beginner": "Beginner",
     "easy": "Easy",
@@ -71,5 +67,19 @@
     "loading": "Loading database… {{progress}}%",
     "delay": "Bot delay (ms):",
     "autoRestart": "Auto-restart"
+  },
+  "a11y": {
+    "language": "Language",
+    "nickname": "Nickname",
+    "boardName": "Board name",
+    "difficulty": "Difficulty",
+    "mainNav": "Main navigation",
+    "links": "Links",
+    "startVoice": "Start voice chat",
+    "endVoice": "End voice chat",
+    "mute": "Mute microphone",
+    "unmute": "Unmute microphone",
+    "connected": "Connected",
+    "disconnected": "Disconnected"
   }
 }
