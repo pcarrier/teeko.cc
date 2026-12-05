@@ -56,6 +56,13 @@ const FooterLinks: FunctionComponent<{ onInstall?: () => void }> = ({
       </a>
     )}
     {children}
+    <a
+      href="https://github.com/pcarrier/teeko.cc"
+      target="_blank"
+      rel="noopener"
+    >
+      <FontAwesomeIcon icon={faGithub} /> <Text id="buttons.code" />
+    </a>
     <a href="https://discord.gg/KEj9brTRS6" target="_blank" rel="noopener">
       <FontAwesomeIcon icon={faDiscord} /> <Text id="buttons.discord" />
     </a>
@@ -65,13 +72,6 @@ const FooterLinks: FunctionComponent<{ onInstall?: () => void }> = ({
       rel="noopener"
     >
       <FontAwesomeIcon icon={faWikipediaW} /> <Text id="buttons.wikipedia" />
-    </a>
-    <a
-      href="https://github.com/pcarrier/teeko.cc"
-      target="_blank"
-      rel="noopener"
-    >
-      <FontAwesomeIcon icon={faGithub} /> <Text id="buttons.code" />
     </a>
   </nav>
 );

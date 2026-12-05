@@ -5,8 +5,8 @@
   "description": "Play Teeko online or against bots",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#191d1b",
-  "theme_color": "#191d1b",
+  "background_color": "#08090a",
+  "theme_color": "#08090a",
   "icons": [
     {
       "src": "/icon-dark.svg",
