@@ -1,6 +1,7 @@
 {
   "name": "teeko-cc",
   "private": true,
+  "license": "0BSD",
   "scripts": {
     "lint:fix": "prettier -w .",
     "start": "process-compose up"

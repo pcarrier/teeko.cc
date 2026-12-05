@@ -1,6 +1,7 @@
 {
   "name": "teeko-cc-common",
   "private": true,
+  "license": "0BSD",
   "devDependencies": {
     "prettier": "^2.8.0",
     "typescript": "^4.9.3"

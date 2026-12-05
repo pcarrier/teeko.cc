@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 import { IntlProvider, Localizer, Text, useText } from "preact-i18n";
 import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons/faDiscord";
+import { faGithub } from "@fortawesome/free-brands-svg-icons/faGithub";
 import { faWikipediaW } from "@fortawesome/free-brands-svg-icons/faWikipediaW";
 import { faDownload } from "@fortawesome/free-solid-svg-icons/faDownload";
 import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
@@ -61,6 +62,13 @@ const FooterLinks: FunctionComponent<{ onInstall?: () => void }> = ({
       rel="noopener"
     >
       <FontAwesomeIcon icon={faWikipediaW} /> <Text id="buttons.wikipedia" />
+    </a>
+    <a
+      href="https://github.com/pcarrier/teeko.cc"
+      target="_blank"
+      rel="noopener"
+    >
+      <FontAwesomeIcon icon={faGithub} /> <Text id="buttons.code" />
     </a>
   </nav>
 );

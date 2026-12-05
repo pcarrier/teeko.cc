@@ -14,6 +14,7 @@
     "close": "Play"
   },
   "buttons": {
+    "code": "Code (0BSD)",
     "discord": "Discord",
     "wikipedia": "Wikipedia",
     "undo": "Undo",

@@ -3,6 +3,7 @@ resolver = "3"
 members = ["app", "gateway"]
 
 [workspace.package]
+license = "0BSD"
 version = "0.1.0"
 edition = "2024"
 

@@ -3,6 +3,7 @@ name = "teeko-gateway"
 description = "Serves the teeko.cc browser app and passes its calls through to Flower."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 
 [dependencies]
 axum = "0.8"

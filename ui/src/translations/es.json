@@ -14,6 +14,7 @@
     "close": "Jugar"
   },
   "buttons": {
+    "code": "Código (0BSD)",
     "discord": "Discord",
     "wikipedia": "Wikipedia",
     "undo": "Deshacer",

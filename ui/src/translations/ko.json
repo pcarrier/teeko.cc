@@ -14,6 +14,7 @@
     "close": "플레이"
   },
   "buttons": {
+    "code": "소스 코드 (0BSD)",
     "discord": "Discord",
     "wikipedia": "위키백과",
     "undo": "무르기",

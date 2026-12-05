@@ -14,6 +14,7 @@
     "close": "遊ぶ"
   },
   "buttons": {
+    "code": "ソースコード (0BSD)",
     "discord": "Discord",
     "wikipedia": "Wikipedia",
     "undo": "一手戻す",

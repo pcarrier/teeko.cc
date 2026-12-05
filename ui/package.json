@@ -1,6 +1,7 @@
 {
   "name": "teeko-cc-ui",
   "private": true,
+  "license": "0BSD",
   "scripts": {
     "start": "vite preview --host",
     "build": "vite build",
