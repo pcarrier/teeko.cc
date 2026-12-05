@@ -44,7 +44,9 @@
   },
   "menu": {
     "rules": "Правила",
-    "playLocally": "Играй офлайн",
+    "playLocally": "Игра на едно устройство",
+    "playOnline": "Игра онлайн",
+    "howToPlay": "Как се играе",
     "findPlayer": "Намери противник",
     "playWithFriends": "Играй с приятели",
     "install": "Инсталиране",

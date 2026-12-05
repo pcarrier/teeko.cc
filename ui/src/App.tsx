@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons/faDiscord";
 import { faGithub } from "@fortawesome/free-brands-svg-icons/faGithub";
 import { faWikipediaW } from "@fortawesome/free-brands-svg-icons/faWikipediaW";
+import { faBookOpen } from "@fortawesome/free-solid-svg-icons/faBookOpen";
 import { faDownload } from "@fortawesome/free-solid-svg-icons/faDownload";
 import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
 import { faSearch } from "@fortawesome/free-solid-svg-icons/faSearch";
@@ -39,6 +40,7 @@ function parseRoute(pathname: string): Route {
 }
 
 const FooterLinks: FunctionComponent<{ onInstall?: () => void }> = ({
+  children,
   onInstall,
 }) => (
   <nav class="footerLinks" aria-label={useText({ links: "a11y.links" }).links}>
@@ -53,6 +55,7 @@ const FooterLinks: FunctionComponent<{ onInstall?: () => void }> = ({
         <FontAwesomeIcon icon={faDownload} /> <Text id="menu.install" />
       </a>
     )}
+    {children}
     <a href="https://discord.gg/KEj9brTRS6" target="_blank" rel="noopener">
       <FontAwesomeIcon icon={faDiscord} /> <Text id="buttons.discord" />
     </a>
@@ -172,14 +175,11 @@ export const App: FunctionComponent = () => {
           </a>
           <Localizer>
             <nav aria-label={<Text id="a11y.mainNav" />}>
-              <a {...link("/rules")}>
-                <Text id="menu.rules" />
-              </a>
               <a {...link("/play")}>
-                <Text id="titleBar.local" />
+                <Text id="menu.playLocally" />
               </a>
               <a {...link("/online")}>
-                <Text id="titleBar.online" />
+                <Text id="menu.playOnline" />
               </a>
               {online && (
                 <button
@@ -233,14 +233,12 @@ export const App: FunctionComponent = () => {
         {route.type === "menu" && (
           <>
             <section class="intro">
-              <div>
-                <h1>
-                  <Text id="menu.tagline" />
-                </h1>
-                <p>
-                  <Text id="menu.pitch" />
-                </p>
-              </div>
+              <h1>
+                <Text id="menu.tagline" />
+              </h1>
+              <p>
+                <Text id="menu.pitch" />
+              </p>
               <div class="intro-demo" aria-hidden="true">
                 <RuleDemo frames={winDemo} />
               </div>
@@ -260,7 +258,7 @@ export const App: FunctionComponent = () => {
               </section>
               <section class="panel play-mode online-mode">
                 <h2>
-                  <Text id="titleBar.online" />
+                  <Text id="menu.playOnline" />
                 </h2>
                 {isOffline ? (
                   <p class="offlineNotice">
@@ -323,7 +321,14 @@ export const App: FunctionComponent = () => {
             onInstall={
               installPrompt && !isStandalone ? handleInstall : undefined
             }
-          />
+          >
+            {route.type !== "rules" && (
+              <a {...link("/rules")}>
+                <FontAwesomeIcon icon={faBookOpen} />{" "}
+                <Text id="menu.howToPlay" />
+              </a>
+            )}
+          </FooterLinks>
         </footer>
       </main>
     </IntlProvider>

@@ -44,7 +44,9 @@
   },
   "menu": {
     "rules": "규칙",
-    "playLocally": "오프라인 플레이",
+    "playLocally": "로컬로 플레이",
+    "playOnline": "온라인으로 플레이",
+    "howToPlay": "게임 방법",
     "findPlayer": "상대 찾기",
     "playWithFriends": "친구와 플레이",
     "install": "설치",

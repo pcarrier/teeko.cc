@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "Teeko",
+  "short_name": "Teeko",
+  "description": "Play Teeko online or against bots",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#191d1b",
+  "theme_color": "#191d1b",
+  "icons": [
+    {
+      "src": "/icon-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-dark-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-dark-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

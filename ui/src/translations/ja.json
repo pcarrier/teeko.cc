@@ -44,7 +44,9 @@
   },
   "menu": {
     "rules": "ルール",
-    "playLocally": "オフラインで遊ぶ",
+    "playLocally": "ローカルで遊ぶ",
+    "playOnline": "オンラインで遊ぶ",
+    "howToPlay": "遊び方",
     "findPlayer": "対戦相手を探す",
     "playWithFriends": "友だちと遊ぶ",
     "install": "インストール",

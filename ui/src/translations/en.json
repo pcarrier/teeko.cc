@@ -44,7 +44,9 @@
   },
   "menu": {
     "rules": "Rules",
-    "playLocally": "Play offline",
+    "playLocally": "Play locally",
+    "playOnline": "Play online",
+    "howToPlay": "How to play",
     "findPlayer": "Find a player",
     "playWithFriends": "Play with friends",
     "install": "Install",

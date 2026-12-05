@@ -14,6 +14,9 @@ import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
 import { faUserPlus } from "@fortawesome/free-solid-svg-icons/faUserPlus";
 import { faClipboardCheck } from "@fortawesome/free-solid-svg-icons/faClipboardCheck";
 import { faRotate } from "@fortawesome/free-solid-svg-icons/faRotate";
+import { faEye } from "@fortawesome/free-solid-svg-icons/faEye";
+import { faRightToBracket } from "@fortawesome/free-solid-svg-icons/faRightToBracket";
+import { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
 import { Board, emptyBoard, RTCSignal } from "teeko-cc-common/src/model";
 import { Account, ensureSession, mutate, watch } from "./api";
 import { Game } from "./Game";
@@ -238,6 +241,7 @@ export const OnlineGame: FunctionComponent<{
                     })
                   }
                 >
+                  <FontAwesomeIcon icon={faXmark} />{" "}
                   <Text id="titleBar.cancel" />
                 </button>
               </div>
@@ -247,6 +251,7 @@ export const OnlineGame: FunctionComponent<{
               class="primary"
               onClick={() => act(() => mutate("join", { id }))}
             >
+              <FontAwesomeIcon icon={faRightToBracket} />{" "}
               <Text id="game.join" />
             </button>
           )}
@@ -296,7 +301,7 @@ export const OnlineGame: FunctionComponent<{
         )}
         {finished && seat === null && view.rematch && (
           <a class="quiet" {...link(`/games/${view.rematch}`)}>
-            <Text id="game.watchRematch" />
+            <FontAwesomeIcon icon={faEye} /> <Text id="game.watchRematch" />
           </a>
         )}
         {seat === null && !finished && (

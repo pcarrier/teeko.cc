@@ -20,10 +20,29 @@
     <meta name="twitter:site" content="@PlayTeeko" />
     <meta name="theme-color" content="#191d1b" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/icon-dark.svg"
+      type="image/svg+xml"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="manifest" href="/manifest.json" />
     <link rel="mask-icon" href="/icon.svg" color="#191d1b" />
     <link rel="apple-touch-icon" href="/icon-192x192.png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/icon-512x512.png" sizes="512x512" />
+    <script>
+      const appearance = matchMedia("(prefers-color-scheme: dark)");
+      function selectInstallIcons() {
+        const suffix = appearance.matches ? "-dark" : "";
+        document.querySelector(
+          'link[rel="manifest"]'
+        ).href = `/manifest${suffix}.json`;
+        document.querySelector(
+          'link[rel="apple-touch-icon"]'
+        ).href = `/icon${suffix}-192x192.png`;
+      }
+      selectInstallIcons();
+      appearance.addEventListener("change", selectInstallIcons);
+    </script>
     <meta
       name="viewport"
       content="width=device-width, minimum-scale=1.0, maximum-scale=5.0"

@@ -2,17 +2,17 @@
 deploy: icons
 	./bin/deploy
 
-ui/public/icon-512x512.png: ui/public/icon.svg
-	rsvg-convert --height 512 --output ui/public/icon-512x512.png ui/public/icon.svg
+LIGHT_ICONS := $(addprefix ui/public/icon-,192x192.png 256x256.png 512x512.png)
+DARK_ICONS := $(addprefix ui/public/icon-dark-,192x192.png 512x512.png)
 
-ui/public/icon-256x256.png: ui/public/icon.svg
-	rsvg-convert --height 256 --output ui/public/icon-256x256.png ui/public/icon.svg
+$(LIGHT_ICONS): ui/public/icon-%.png: ui/public/icon.svg
+	rsvg-convert --height $(firstword $(subst x, ,$*)) --output $@ $<
 
-ui/public/icon-192x192.png: ui/public/icon.svg
-	rsvg-convert --height 192 --output ui/public/icon-192x192.png ui/public/icon.svg
+$(DARK_ICONS): ui/public/icon-dark-%.png: ui/public/icon-dark.svg
+	rsvg-convert --height $(firstword $(subst x, ,$*)) --output $@ $<
 
 .PHONY: icons
-icons: ui/public/icon-512x512.png ui/public/icon-256x256.png ui/public/icon-192x192.png
+icons: $(LIGHT_ICONS) $(DARK_ICONS)
 
 .PHONY: build-ui
 build-ui: icons

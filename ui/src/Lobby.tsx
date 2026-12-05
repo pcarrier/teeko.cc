@@ -7,6 +7,10 @@ import { Text } from "preact-i18n";
 import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
 import { faSearch } from "@fortawesome/free-solid-svg-icons/faSearch";
 import { faUserPlus } from "@fortawesome/free-solid-svg-icons/faUserPlus";
+import { faEye } from "@fortawesome/free-solid-svg-icons/faEye";
+import { faPlay } from "@fortawesome/free-solid-svg-icons/faPlay";
+import { faRightToBracket } from "@fortawesome/free-solid-svg-icons/faRightToBracket";
+import { faRotate } from "@fortawesome/free-solid-svg-icons/faRotate";
 import { Account, ensureSession, mutate } from "./api";
 import {
   Listing,
@@ -22,9 +26,15 @@ type Link = (path: string) => {
   onClick: (e: MouseEvent) => void;
 };
 
+const rowIcons = {
+  "lobby.join": faRightToBracket,
+  "lobby.resume": faPlay,
+  "lobby.watch": faEye,
+};
+
 const GameRow: FunctionComponent<{
   entry: Summary;
-  action: string;
+  action: keyof typeof rowIcons;
   link: Link;
 }> = ({ entry, action, link }) => (
   <li>
@@ -45,7 +55,7 @@ const GameRow: FunctionComponent<{
       </small>
     </div>
     <a class="quiet" {...link(`/games/${entry.id}`)}>
-      <Text id={action} />
+      <FontAwesomeIcon icon={rowIcons[action]} /> <Text id={action} />
     </a>
   </li>
 );
@@ -190,6 +200,7 @@ export const Lobby: FunctionComponent<{
                     <small>{names(entry)}</small>
                   </div>
                   <a class="quiet" {...link(`/games/${entry.id}`)}>
+                    <FontAwesomeIcon icon={faRotate} />{" "}
                     <Text id="lobby.replay" />
                   </a>
                 </li>

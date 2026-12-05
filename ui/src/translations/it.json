@@ -44,7 +44,9 @@
   },
   "menu": {
     "rules": "Regole",
-    "playLocally": "Gioca offline",
+    "playLocally": "Gioca in locale",
+    "playOnline": "Gioca online",
+    "howToPlay": "Come si gioca",
     "findPlayer": "Trova un avversario",
     "playWithFriends": "Gioca con gli amici",
     "install": "Installa",
