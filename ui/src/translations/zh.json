@@ -58,6 +58,8 @@
     "openLobby": "打开大厅"
   },
   "bot": {
+    "blue": "蓝方机器人",
+    "red": "红方机器人",
     "difficulty": "难度：",
     "beginner": "入门",
     "easy": "简单",

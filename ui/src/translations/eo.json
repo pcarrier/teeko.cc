@@ -58,6 +58,8 @@
     "openLobby": "Malfermi la halon"
   },
   "bot": {
+    "blue": "Blua roboto",
+    "red": "Ruĝa roboto",
     "difficulty": "Malfacilo:",
     "beginner": "Komencanto",
     "easy": "Facila",

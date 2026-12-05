@@ -712,8 +712,9 @@ header {
     color: var(--accent);
     border-color: var(--accent);
   }
-  button.selected {
-    background-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  button[aria-pressed="true"] {
+    background: var(--accent);
+    color: @bg;
   }
 }
 

@@ -58,6 +58,8 @@
     "openLobby": "Abrir la sala"
   },
   "bot": {
+    "blue": "Bot azul",
+    "red": "Bot rojo",
     "difficulty": "Dificultad:",
     "beginner": "Principiante",
     "easy": "Fácil",

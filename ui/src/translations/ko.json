@@ -58,6 +58,8 @@
     "openLobby": "로비 열기"
   },
   "bot": {
+    "blue": "파란색 봇",
+    "red": "빨간색 봇",
     "difficulty": "난이도:",
     "beginner": "입문",
     "easy": "쉬움",

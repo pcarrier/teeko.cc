@@ -58,6 +58,8 @@
     "openLobby": "ロビーを開く"
   },
   "bot": {
+    "blue": "青のボット",
+    "red": "赤のボット",
     "difficulty": "難易度：",
     "beginner": "入門",
     "easy": "やさしい",

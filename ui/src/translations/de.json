@@ -58,6 +58,8 @@
     "openLobby": "Lobby öffnen"
   },
   "bot": {
+    "blue": "Blauer Bot",
+    "red": "Roter Bot",
     "difficulty": "Schwierigkeit:",
     "beginner": "Anfänger",
     "easy": "Leicht",

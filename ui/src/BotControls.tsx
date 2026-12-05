@@ -75,29 +75,46 @@ const DelayInput: FunctionComponent<{
   </div>
 );
 
+const RobotButton: FunctionComponent<{
+  blue: boolean;
+  enabled: boolean;
+  onToggle: () => void;
+}> = ({ blue, enabled, onToggle }) => {
+  const { label } = useText({ label: blue ? "bot.blue" : "bot.red" });
+  return (
+    <button
+      type="button"
+      title={label}
+      aria-label={label}
+      aria-pressed={enabled}
+      onClick={onToggle}
+    >
+      <FontAwesomeIcon icon={faRobot} />
+    </button>
+  );
+};
+
 export const BotControls: FunctionComponent<{
   bot: BotState;
 }> = ({ bot }) => (
   <footer class="botControls">
     <div class="botGroup blue">
-      <button
-        onClick={() => bot.setBotAEnabled(!bot.botAEnabled)}
-        class={bot.botAEnabled ? "selected" : undefined}
-      >
-        <FontAwesomeIcon icon={faRobot} />
-      </button>
+      <RobotButton
+        blue={true}
+        enabled={bot.botAEnabled}
+        onToggle={() => bot.setBotAEnabled(!bot.botAEnabled)}
+      />
       <DifficultySelect
         value={bot.botADifficulty}
         onChange={bot.setBotADifficulty}
       />
     </div>
     <div class="botGroup red">
-      <button
-        onClick={() => bot.setBotBEnabled(!bot.botBEnabled)}
-        class={bot.botBEnabled ? "selected" : undefined}
-      >
-        <FontAwesomeIcon icon={faRobot} />
-      </button>
+      <RobotButton
+        blue={false}
+        enabled={bot.botBEnabled}
+        onToggle={() => bot.setBotBEnabled(!bot.botBEnabled)}
+      />
       <DifficultySelect
         value={bot.botBDifficulty}
         onChange={bot.setBotBDifficulty}
@@ -107,6 +124,7 @@ export const BotControls: FunctionComponent<{
       <>
         <DelayInput value={bot.botDelay} onChange={bot.setBotDelay} />
         <button
+          aria-pressed={bot.autoRestart}
           onClick={() => bot.setAutoRestart(!bot.autoRestart)}
           class={bot.autoRestart ? "selected" : undefined}
         >
