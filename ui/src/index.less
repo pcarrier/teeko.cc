@@ -16,7 +16,6 @@
 @bColor: #ff5a4a;
 @aDark: shade(@aColor, 35%);
 @bDark: shade(@bColor, 35%);
-@boardWidth: min(100%, 70vh);
 @maxBoardWidth: 38rem;
 
 :root {
@@ -43,6 +42,28 @@ main {
   max-width: 70rem;
   margin-inline: auto;
   padding-block: 1.5rem 3rem;
+}
+
+/* Size the board against the space below the header, even when navigation wraps. */
+main:has(.game.table) {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding-bottom: 0;
+}
+
+.page-content {
+  display: contents;
+
+  &:has(.game.table) {
+    display: block;
+    flex: 1;
+    container-type: size;
+
+    .site-footer {
+      padding-bottom: 3rem;
+    }
+  }
 }
 
 a {
@@ -484,22 +505,25 @@ header {
 /* Game */
 
 .table {
+  --table-padding: 1.5rem;
   display: grid;
   grid-template-columns: minmax(0, @maxBoardWidth) minmax(15rem, 1fr);
   gap: clamp(1rem, 4vw, 2.4rem);
   align-items: start;
-  padding-top: 1.5rem;
+  padding-top: var(--table-padding);
   animation: sectionIn 200ms ease-out;
 }
 
 .boardColumn {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 0.75rem;
 }
 
 .controls {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   min-width: 0;
 }
@@ -635,6 +659,7 @@ header {
     flex: 1;
     min-width: 0;
     color: @muted;
+    overflow-wrap: anywhere;
     font-size: 0.875rem;
 
     .peer + .peer::before {
@@ -961,7 +986,7 @@ header nav .account-button {
     grid-template-columns: minmax(0, 1fr);
   }
   .table {
-    padding-top: 1rem;
+    --table-padding: 1rem;
   }
   .moveHistory {
     height: 7em;
@@ -1103,8 +1128,8 @@ header nav .account-button {
   border-radius: 0.9rem;
 
   &.full {
-    touch-action: none;
-    width: @boardWidth;
+    touch-action: pinch-zoom;
+    width: min(100%, 70svh, calc(100cqh - var(--table-padding) - 0.5rem));
     max-width: @maxBoardWidth;
   }
 
@@ -1248,5 +1273,23 @@ header nav .account-button {
     text-anchor: middle;
     dominant-baseline: central;
     pointer-events: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) and (min-width: 32rem) {
+  main:has(.game.table) {
+    padding-top: 0.5rem;
+
+    header {
+      padding-bottom: 0.5rem;
+    }
+  }
+  .game.table {
+    --table-padding: 0.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .board.full {
+    width: min(100%, calc(100cqh - var(--table-padding) - 2.5rem));
   }
 }

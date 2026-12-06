@@ -288,48 +288,50 @@ export const App: FunctionComponent = () => {
 
         {route.type === "rules" && <Help onPlay={() => navigate("/play")} />}
 
-        {route.type === "play" && <LocalPlay />}
+        <div class="page-content">
+          {route.type === "play" && <LocalPlay />}
 
-        {online && !token && (
-          <p class="empty" role="status">
-            <Text id="lobby.loading" />
-          </p>
-        )}
+          {online && !token && (
+            <p class="empty" role="status">
+              <Text id="lobby.loading" />
+            </p>
+          )}
 
-        {route.type === "online" && token && (
-          <Lobby
-            account={account}
-            link={link}
-            navigate={navigate}
-            onError={setError}
-          />
-        )}
+          {route.type === "online" && token && (
+            <Lobby
+              account={account}
+              link={link}
+              navigate={navigate}
+              onError={setError}
+            />
+          )}
 
-        {route.type === "game" && token && (
-          <OnlineGame
-            key={route.id}
-            id={route.id}
-            account={account}
-            link={link}
-            navigate={navigate}
-            onError={setError}
-          />
-        )}
+          {route.type === "game" && token && (
+            <OnlineGame
+              key={route.id}
+              id={route.id}
+              account={account}
+              link={link}
+              navigate={navigate}
+              onError={setError}
+            />
+          )}
 
-        <footer class="site-footer">
-          <FooterLinks
-            onInstall={
-              installPrompt && !isStandalone ? handleInstall : undefined
-            }
-          >
-            {route.type !== "rules" && (
-              <a {...link("/rules")}>
-                <FontAwesomeIcon icon={faBookOpen} />{" "}
-                <Text id="menu.howToPlay" />
-              </a>
-            )}
-          </FooterLinks>
-        </footer>
+          <footer class="site-footer">
+            <FooterLinks
+              onInstall={
+                installPrompt && !isStandalone ? handleInstall : undefined
+              }
+            >
+              {route.type !== "rules" && (
+                <a {...link("/rules")}>
+                  <FontAwesomeIcon icon={faBookOpen} />{" "}
+                  <Text id="menu.howToPlay" />
+                </a>
+              )}
+            </FooterLinks>
+          </footer>
+        </div>
       </main>
     </IntlProvider>
   );
