@@ -8,7 +8,7 @@ version = "0.1.0"
 edition = "2024"
 
 [workspace.dependencies]
-flower-sdk = { git = "https://github.com/ipsomachina/flower", rev = "5d36f1dde0d599d875c77dbecb558f7f3f9554a7" }
+flower-sdk = { git = "https://github.com/ipsomachina/flower", rev = "37f277024773516c77ba53eed184735073e016fa" }
 
 [profile.dev]
 debug = 0

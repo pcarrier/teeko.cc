@@ -19,6 +19,12 @@ If another local Flower instance is running, set `FLOWER_HTTP_PORT`, `FLOWER_RAF
 
 `cargo test -p teeko-app` checks the rules.
 
+## Upgrading Flower
+
+This checkout uses `wire10-state17-snapshot1-value4`. Flower cannot open the previous state12 files. For a fresh local game database, run `export FLOWER_DATA_DIR="$PWD/.local/flower/state17"` before starting Process Compose. Keep the old directory if you need its data.
+
+`bin/deploy` checks the compatibility contract on every existing voter before a rolling update. To migrate from wire7/state12, drain writes, wait for all voters to catch up and take a [full backup with the old build](https://github.com/ipsomachina/flower/blob/37f277024773516c77ba53eed184735073e016fa/web/docs/guides/backups.html#L61). Stop the old cluster and restore the same manifest into a fresh directory on each voter with the new build. Keep the original data and published web files. Bootstrap only the founding voter with all three Raft addresses, then check membership, database revisions and game history before reopening traffic.
+
 ## Deploy to xmit K3s
 
 The target is the K3s fleet in `xmit-dev/sys`, as for Overpip: it needs the public Traefik Gateway, the `letsencrypt` issuer and the `local-path` storage class, and SSH as `deploy` on all three nodes. From `nix develop`:

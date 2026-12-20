@@ -43,27 +43,27 @@
         "xmit": "xmit"
       },
       "locked": {
-        "lastModified": 1793958550,
-        "narHash": "sha256-6e5oUno+THm8eezxa/FUa8KsbRN++yzmw4nRi7DXtws=",
+        "lastModified": 1797776176,
+        "narHash": "sha256-rMzP3cY5WUfSu7IK3vEteHmHEjrEFLDhslHaidY65zU=",
         "owner": "ipsomachina",
         "repo": "flower",
-        "rev": "5d36f1dde0d599d875c77dbecb558f7f3f9554a7",
+        "rev": "37f277024773516c77ba53eed184735073e016fa",
         "type": "github"
       },
       "original": {
         "owner": "ipsomachina",
         "repo": "flower",
-        "rev": "5d36f1dde0d599d875c77dbecb558f7f3f9554a7",
+        "rev": "37f277024773516c77ba53eed184735073e016fa",
         "type": "github"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1793633738,
-        "narHash": "sha256-tItrb9M8eYA6WhFgmT9tpGKueri3+wRuVA952o/2xSU=",
+        "lastModified": 1797616968,
+        "narHash": "sha256-pv6XUMHcBT2kuCpkmNAsArwMfWVDijc7woXOC/LqjFI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "7dcdd87373d72e7a2173e4db02e20d3d7f495cfd",
+        "rev": "048a61b1bf7f1d58f3103da0f7f4b2da8e5c261c",
         "type": "github"
       },
       "original": {
@@ -108,11 +108,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793870170,
-        "narHash": "sha256-0psEeQjs1g9oWQ6eVVGlCom+X3/uHyr6jSMyHVU57u8=",
+        "lastModified": 1797752985,
+        "narHash": "sha256-7OztTGEjvu6ZBxzPvShvTuGO+hN85R8HHRMrDNWEkFQ=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "19e0e6c951a7a8a7d3232c64e58d26b89df44c60",
+        "rev": "61811966f23788444354669db4eaaa843e5a45fb",
         "type": "github"
       },
       "original": {
@@ -160,11 +160,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791456391,
-        "narHash": "sha256-bb8oDtNOeZTlyQwI9JysFO5ND/Dwycl7MHxa0NJ9/2I=",
+        "lastModified": 1797674114,
+        "narHash": "sha256-DXCrDiTRn7d7V2qYRMFxqWNfN7w4bJ30ICOQoMgq04k=",
         "owner": "xmit-dev",
         "repo": "xmit",
-        "rev": "2b3d5c59ad7c7bd0a75e4eb4b07f4978be3dd56d",
+        "rev": "0987f37b31c7c4ed894805f5ec976fc8197ce440",
         "type": "github"
       },
       "original": {
