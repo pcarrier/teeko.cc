@@ -7,10 +7,10 @@ license.workspace = true
 
 [dependencies]
 axum = "0.8"
-base64 = "0.22"
-hmac = "0.12"
-reqwest = { version = "0.12", features = ["json", "stream"] }
+base64 = "0.23"
+hmac = "0.13"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json", "stream", "http2", "system-proxy", "charset"] }
 serde_json = "1"
-sha1 = "0.10"
+sha1 = "0.11"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
-tower-http = { version = "0.6", features = ["fs"] }
+tower-http = { version = "0.7", features = ["fs"] }

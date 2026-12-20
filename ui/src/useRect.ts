@@ -36,19 +36,17 @@ export const getRect = (element: Element): Rect | null => {
 };
 
 export function useRect(
-  ref: RefObject<any>,
+  ref: RefObject<Element | null>,
   options?: {
     scroll?: boolean;
     pollInterval?: number;
-    update?: (rect: Rect | null) => any;
-    adjust?: (rect: Rect, ref: RefObject<any>) => Rect;
-  }
+    update?: (rect: Rect | null) => void;
+    adjust?: (rect: Rect, ref: RefObject<Element | null>) => Rect;
+  },
 ): Rect | null {
   if (!ref) throw new Error("a ref is required for useRect");
   const refFn = <T>(init: T) =>
-    options?.update
-      ? ([useRef<T>(init), null] as [{ current: T }, any])
-      : useStateRef<T>(init);
+    options?.update ? ([useRef<T>(init), null] as const) : useStateRef<T>(init);
   const [rectRef, setRectRef] = refFn<Rect | null>(null);
 
   function update() {
@@ -61,9 +59,8 @@ export function useRect(
           options?.adjust && rectRef.current
             ? options.adjust(rectRef.current, ref)
             : rectRef.current;
-        options?.update
-          ? options.update(adjusted)
-          : setRectRef?.(rectRef.current);
+        if (options?.update) options.update(adjusted);
+        else setRectRef?.(rectRef.current);
       }
     }
   }

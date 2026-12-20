@@ -1,8 +1,8 @@
 import classnames from "classnames";
 import { FunctionComponent } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { Localizer, Text } from "preact-i18n";
-import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
+import { useText } from "preact-i18n";
+import { FontAwesomeIcon } from "./FontAwesomeIcon";
 import { faRotateBack } from "@fortawesome/free-solid-svg-icons/faRotateBack";
 import { Player, SLOTS, x, y } from "teeko-cc-common/src/model.js";
 import { BoardBackground } from "./BoardView";
@@ -94,7 +94,7 @@ const OPENING: [Player, number][] = [
 
 export const placeDemo = OPENING.reduce(
   (b, [player, pos]) => b.place(player, pos),
-  new DemoBuilder()
+  new DemoBuilder(),
 )
   .pause(1800)
   .wipe().frames;
@@ -165,7 +165,7 @@ export const RuleDemo: FunctionComponent<{ frames: Frame[] }> = ({
 
   const total = useMemo(
     () => frames.reduce((sum, f) => sum + f.ms, 0),
-    [frames]
+    [frames],
   );
   const elapsed = useMemo(() => {
     let sum = 0;
@@ -316,15 +316,13 @@ export const RuleDemo: FunctionComponent<{ frames: Frame[] }> = ({
             }}
           />
         </div>
-        <Localizer>
-          <button
-            class="icon demoRestart"
-            onClick={restart}
-            aria-label={<Text id="buttons.restart" />}
-          >
-            <FontAwesomeIcon icon={faRotateBack} />
-          </button>
-        </Localizer>
+        <button
+          class="icon demoRestart"
+          onClick={restart}
+          aria-label={useText({ restart: "buttons.restart" }).restart}
+        >
+          <FontAwesomeIcon icon={faRotateBack} />
+        </button>
       </div>
     </div>
   );

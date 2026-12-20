@@ -27,7 +27,9 @@ function loadBoard(): Board {
       const parsed = JSON.parse(stored);
       if (parsed.m) return parsed;
     }
-  } catch {}
+  } catch {
+    // Start fresh if saved state is missing or unreadable.
+  }
   return emptyBoard();
 }
 
@@ -36,30 +38,30 @@ export const LocalPlay: FunctionComponent = () => {
   const [botAEnabled, setBotAEnabled] = usePersistentState(
     "botAEnabled",
     false,
-    boolDeserialize
+    boolDeserialize,
   );
   const [botBEnabled, setBotBEnabled] = usePersistentState(
     "botBEnabled",
     false,
-    boolDeserialize
+    boolDeserialize,
   );
   const [botADifficulty, setBotADifficulty] = usePersistentState<Difficulty>(
     "botADifficulty",
-    "beginner"
+    "beginner",
   );
   const [botBDifficulty, setBotBDifficulty] = usePersistentState<Difficulty>(
     "botBDifficulty",
-    "beginner"
+    "beginner",
   );
   const [botDelay, setBotDelay] = usePersistentState(
     "botDelay",
     0,
-    intDeserialize(0)
+    intDeserialize(0),
   );
   const [autoRestart, setAutoRestart] = usePersistentState(
     "autoRestart",
     false,
-    boolDeserialize
+    boolDeserialize,
   );
   const botDelayRef = useRef(botDelay);
   botDelayRef.current = botDelay;
@@ -113,8 +115,8 @@ export const LocalPlay: FunctionComponent = () => {
           const next = isPlacement
             ? computePlace(currentBoard, move.to)
             : move.from !== undefined
-            ? computeMove(currentBoard, move.from, move.to)
-            : undefined;
+              ? computeMove(currentBoard, move.from, move.to)
+              : undefined;
           if (next) moveToBoard(next);
         };
         if (delay > 0) {
@@ -151,7 +153,7 @@ export const LocalPlay: FunctionComponent = () => {
     if (!isGameOver(board)) return;
     const timeout = setTimeout(
       () => moveToBoard(computeReset(board)),
-      botDelayRef.current
+      botDelayRef.current,
     );
     return () => clearTimeout(timeout);
   }, [autoRestart, botAEnabled, botBEnabled, board.a, board.b]);

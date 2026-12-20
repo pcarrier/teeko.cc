@@ -5,7 +5,7 @@ type Deserializer<T> = (value: string | null) => T;
 export function usePersistentState<T>(
   key: string,
   fallback: T,
-  deserialize?: Deserializer<T>
+  deserialize?: Deserializer<T>,
 ): [T, (value: T) => void] {
   const [state, setState] = useState<T>(() => {
     const stored = localStorage.getItem(key);
@@ -18,7 +18,7 @@ export function usePersistentState<T>(
       localStorage.setItem(key, String(value));
       setState(value);
     },
-    [key]
+    [key],
   );
 
   return [state, setPersistentState];

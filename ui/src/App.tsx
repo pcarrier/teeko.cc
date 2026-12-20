@@ -1,7 +1,7 @@
 import { FunctionComponent } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { IntlProvider, Localizer, Text, useText } from "preact-i18n";
-import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
+import { IntlProvider, Text, translate, useText } from "preact-i18n";
+import { FontAwesomeIcon } from "./FontAwesomeIcon";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons/faDiscord";
 import { faGithub } from "@fortawesome/free-brands-svg-icons/faGithub";
 import { faWikipediaW } from "@fortawesome/free-brands-svg-icons/faWikipediaW";
@@ -21,6 +21,11 @@ import { ErrorText } from "./ErrorText";
 import { Account, ensureSession, mutate } from "./api";
 import { useToken, useWatch } from "./online";
 import translations, { htmlLang } from "./translations";
+
+interface InstallPrompt extends Event {
+  prompt(): Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
 
 type Route =
   | { type: "menu" }
@@ -93,13 +98,15 @@ export const App: FunctionComponent = () => {
     window.addEventListener("offline", () => setIsOffline(true));
     return !navigator.onLine;
   });
-  const [installPrompt, setInstallPrompt] = useState<any>(null);
+  const [installPrompt, setInstallPrompt] = useState<InstallPrompt | null>(
+    null,
+  );
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches;
   useEffect(() => {
     if (isStandalone) return;
     const handler = (e: Event) => {
       e.preventDefault();
-      setInstallPrompt(e);
+      setInstallPrompt(e as InstallPrompt);
     };
     window.addEventListener("beforeinstallprompt", handler);
     return () => window.removeEventListener("beforeinstallprompt", handler);
@@ -112,7 +119,7 @@ export const App: FunctionComponent = () => {
   };
 
   const [route, setRoute] = useState<Route>(() =>
-    parseRoute(window.location.pathname)
+    parseRoute(window.location.pathname),
   );
   const [error, setError] = useState<unknown>(null);
   const [panel, setPanel] = useState(false);
@@ -173,44 +180,42 @@ export const App: FunctionComponent = () => {
             </span>
             Teeko
           </a>
-          <Localizer>
-            <nav aria-label={<Text id="a11y.mainNav" />}>
-              <a {...link("/play")}>
-                <Text id="menu.playLocally" />
-              </a>
-              <a {...link("/online")}>
-                <Text id="menu.playOnline" />
-              </a>
-              {online && (
-                <button
-                  class="quiet account-button"
-                  disabled={!account}
-                  onClick={() => setPanel(!panel)}
-                >
-                  {account?.registered ? (
-                    account.name
-                  ) : (
-                    <Text id="a11y.account" />
-                  )}
-                </button>
-              )}
-              <select
-                class="quiet"
-                aria-label={<Text id="a11y.language" />}
-                onChange={(e) => {
-                  const v = (e.target as HTMLSelectElement).value;
-                  localStorage.setItem("lang", v);
-                  setLang(v);
-                }}
+          <nav aria-label={translate("a11y.mainNav", "", translations[lang])}>
+            <a {...link("/play")}>
+              <Text id="menu.playLocally" />
+            </a>
+            <a {...link("/online")}>
+              <Text id="menu.playOnline" />
+            </a>
+            {online && (
+              <button
+                class="quiet account-button"
+                disabled={!account}
+                onClick={() => setPanel(!panel)}
               >
-                {Object.keys(translations).map((l) => (
-                  <option value={l} selected={l === lang}>
-                    {l.toUpperCase()}
-                  </option>
-                ))}
-              </select>
-            </nav>
-          </Localizer>
+                {account?.registered ? (
+                  account.name
+                ) : (
+                  <Text id="a11y.account" />
+                )}
+              </button>
+            )}
+            <select
+              class="quiet"
+              aria-label={translate("a11y.language", "", translations[lang])}
+              onChange={(e) => {
+                const v = (e.target as HTMLSelectElement).value;
+                localStorage.setItem("lang", v);
+                setLang(v);
+              }}
+            >
+              {Object.keys(translations).map((l) => (
+                <option value={l} selected={l === lang}>
+                  {l.toUpperCase()}
+                </option>
+              ))}
+            </select>
+          </nav>
         </header>
 
         {online && panel && account && (

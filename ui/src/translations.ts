@@ -48,5 +48,5 @@ export default Object.fromEntries(
   Object.entries(languages).map(([code, dictionary]) => [
     code,
     withFallback(en, dictionary),
-  ])
+  ]),
 );

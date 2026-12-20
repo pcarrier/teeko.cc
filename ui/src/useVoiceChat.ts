@@ -47,7 +47,7 @@ export function useVoiceChat(
   /** This player's ID, which peers use to address signals. */
   nickname: string,
   peers: string[],
-  onRTCSignal: (handler: (signal: RTCSignal) => void) => void
+  onRTCSignal: (handler: (signal: RTCSignal) => void) => void,
 ) {
   const [state, setState] = useState<VoiceChatState>("off");
   const [isMicMuted, setIsMicMuted] = useState(false);
@@ -56,7 +56,7 @@ export function useVoiceChat(
   const connectionsRef = useRef<Map<string, PeerConnection>>(new Map());
   const audioElementsRef = useRef<Map<string, HTMLAudioElement>>(new Map());
   const pendingCandidatesRef = useRef<Map<string, RTCIceCandidateInit[]>>(
-    new Map()
+    new Map(),
   );
   const hasAutoStarted = useRef(false);
 
@@ -157,7 +157,7 @@ export function useVoiceChat(
 
       return pc;
     },
-    [sendSignal]
+    [sendSignal],
   );
 
   const handleSignal = useCallback(
@@ -176,7 +176,7 @@ export function useVoiceChat(
         if (!conn) return;
 
         await conn.pc.setRemoteDescription(
-          new RTCSessionDescription(payload as RTCSessionDescriptionInit)
+          new RTCSessionDescription(payload as RTCSessionDescriptionInit),
         );
 
         // Apply any pending ICE candidates
@@ -197,7 +197,7 @@ export function useVoiceChat(
         const conn = connectionsRef.current.get(from);
         if (conn) {
           await conn.pc.setRemoteDescription(
-            new RTCSessionDescription(payload as RTCSessionDescriptionInit)
+            new RTCSessionDescription(payload as RTCSessionDescriptionInit),
           );
           // Apply any pending ICE candidates
           const pending = pendingCandidatesRef.current.get(from) || [];
@@ -210,7 +210,7 @@ export function useVoiceChat(
         const conn = connectionsRef.current.get(from);
         if (conn && conn.pc.remoteDescription) {
           await conn.pc.addIceCandidate(
-            new RTCIceCandidate(payload as RTCIceCandidateInit)
+            new RTCIceCandidate(payload as RTCIceCandidateInit),
           );
         } else {
           // Queue the candidate for later
@@ -220,7 +220,7 @@ export function useVoiceChat(
         }
       }
     },
-    [state, createPeerConnection, sendSignal]
+    [state, createPeerConnection, sendSignal],
   );
 
   // Register signal handler
@@ -335,7 +335,7 @@ export function useVoiceChat(
     state === "connecting" ||
     (state === "connected" &&
       peers.some(
-        (p) => !connectedPeers.has(p) && connectionsRef.current.has(p)
+        (p) => !connectedPeers.has(p) && connectionsRef.current.has(p),
       ));
 
   return {

@@ -9,17 +9,16 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "preserve",
-    "jsxFactory": "h",
-    "jsxFragmentFactory": "Fragment",
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
     "types": ["vite/client"],
     "composite": true
   },
-  "include": ["src/**/*.tsx?", "src/**/*.json"],
+  "include": ["src"],
   "references": [{ "path": "../common" }]
 }

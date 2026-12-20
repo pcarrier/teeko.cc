@@ -9,7 +9,10 @@ const TOKEN_KEY = "teeko.token";
 const RECONNECT_MS = 2000;
 
 export class ApiError extends Error {
-  constructor(public code: string, message: string) {
+  constructor(
+    public code: string,
+    message: string,
+  ) {
     super(message);
   }
   /** The session is unknown or over: the browser needs a new one. */
@@ -49,7 +52,9 @@ export function setToken(token: string | null) {
   try {
     if (token) localStorage.setItem(TOKEN_KEY, token);
     else localStorage.removeItem(TOKEN_KEY);
-  } catch {}
+  } catch {
+    // Storage may be disabled. Still notify listeners in this tab.
+  }
   listeners.forEach((listener) => listener(token));
 }
 
@@ -79,7 +84,9 @@ export function ensureSession(): Promise<void> {
       try {
         localStorage.removeItem("nickname");
         await call("mutate", "rename", { name: nickname.slice(0, 32) });
-      } catch {}
+      } catch {
+        // A legacy nickname is optional for the new session.
+      }
     }
   })().finally(() => (pending = undefined));
   return pending;
@@ -90,7 +97,7 @@ async function send(
   method: string,
   args: unknown,
   token: string | null,
-  init: RequestInit = {}
+  init: RequestInit = {},
 ): Promise<Response> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -128,7 +135,7 @@ async function call<T>(
   method: string,
   args: unknown,
   token: string | null = getToken(),
-  init?: RequestInit
+  init?: RequestInit,
 ): Promise<T> {
   const response = await send(kind, method, args, token, init);
   if (response.status >= 502 && response.status <= 504) throw unavailable();
@@ -139,7 +146,7 @@ async function call<T>(
 export async function mutate<T = null>(
   method: string,
   args: unknown,
-  init?: RequestInit
+  init?: RequestInit,
 ): Promise<T> {
   await ensureSession();
   try {
@@ -156,7 +163,7 @@ export async function mutate<T = null>(
 export function mutateAs<T>(
   method: string,
   args: unknown,
-  token: string | null
+  token: string | null,
 ): Promise<T> {
   return call<T>("mutate", method, args, token);
 }
@@ -175,7 +182,7 @@ export function watch<T>(
   args: unknown,
   onValue: (value: T) => void,
   onError: (error: ApiError) => void = (e) => console.error(method, e),
-  onConnection: (connected: boolean) => void = () => {}
+  onConnection: (connected: boolean) => void = () => {},
 ): () => void {
   const controller = new AbortController();
   const { signal } = controller;

@@ -1,31 +1,28 @@
 {
   "name": "teeko-cc-ui",
   "private": true,
+  "type": "module",
   "license": "0BSD",
   "scripts": {
     "start": "vite preview --host",
     "build": "vite build",
     "dev": "vite --host",
-    "lint": "tsc && eslint src && prettier -c src",
+    "lint": "tsc -b && eslint src && prettier -c src",
     "lint:fix": "prettier -w ."
   },
   "devDependencies": {
-    "@preact/preset-vite": "^2.10.2",
+    "@prefresh/vite": "^4.0.2",
     "@types/preact-i18n": "^2.3.6",
-    "less": "^4.4.2",
-    "typescript": "^5.9.3",
-    "vite": "^4.5.14"
+    "less": "^4.9.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   },
   "dependencies": {
-    "@aduh95/preact-fontawesome": "^0.1.5",
-    "@fortawesome/free-brands-svg-icons": "^6.7.2",
-    "@fortawesome/free-regular-svg-icons": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "classnames": "^2.5.1",
-    "nanoid": "^4.0.2",
-    "preact": "^10.28.0",
+    "preact": "^11.3.0",
     "preact-i18n": "^2.4.0-preactx",
-    "preact-router": "^4.1.2",
-    "teeko-cc-common": "file:../common"
+    "teeko-cc-common": "workspace:*"
   }
 }

@@ -10,7 +10,7 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; overlays = [ rust-overlay.overlays.default ]; };
-        toolchain = pkgs.rust-bin.stable."1.99.0".minimal.override {
+        toolchain = pkgs.rust-bin.stable."1.100.1".minimal.override {
           extensions = [ "clippy" "rustfmt" ];
           targets = [ "wasm32-unknown-unknown" ];
         };
@@ -18,7 +18,7 @@
         devShells.default = pkgs.mkShell {
           FLOWER_SOURCE = flower.outPath;
           packages = with pkgs; [
-            openssl pkg-config process-compose curl dig jq rsync bun go librsvg
+            openssl pkg-config process-compose curl dig jq rsync bun nodejs go librsvg
             toolchain
           ];
         };

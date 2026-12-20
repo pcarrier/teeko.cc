@@ -36,7 +36,7 @@ export function toBoard(board: WireBoard, p: boolean): Board {
     a: board.a,
     b: board.b,
     m: board.m.map((action) =>
-      action.length === 1 ? action[0] : [action[0], action[1]]
+      action.length === 1 ? action[0] : [action[0], action[1]],
     ),
     p,
   };
@@ -81,7 +81,7 @@ export function useWatch<T>(method: string, args: object | null): Watched<T> {
       JSON.parse(key),
       (value) => setState({ value, connected: true }),
       (error) => setState((state) => ({ ...state, error })),
-      (connected) => setState((state) => ({ ...state, connected }))
+      (connected) => setState((state) => ({ ...state, connected })),
     );
   }, [method, key, token]);
   return state;

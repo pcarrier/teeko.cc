@@ -7,7 +7,7 @@ export function useTimer({
 }: {
   enable?: boolean;
   duration?: number;
-  callback?: (tick: number) => any;
+  callback?: (tick: number) => void;
 }) {
   const [state, setState] = useState(0);
   const ref = useRef(0);

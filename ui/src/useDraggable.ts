@@ -8,22 +8,22 @@ export type Position = {
 };
 
 export interface DragEvents {
-  onDragStart: (start: Position, e: any) => any;
-  onDragMove: (delta: Position, start: Position, e: any) => any;
+  onDragStart: (start: Position, e: PointerEvent) => void;
+  onDragMove: (delta: Position, start: Position, e: PointerEvent) => void;
   onDragEnd: (event: {
     start: Position;
     delta: Position;
     end: Position;
-    event: any;
-  }) => any;
+    event: PointerEvent;
+  }) => void;
 }
 
 export interface DraggableOptions extends Partial<DragEvents> {
   minDragDistance?: number;
-  onClick?: (e: any) => any;
-  onDoubleClick?: (e?: any) => any;
-  onPointerEnter?: () => any;
-  onPointerLeave?: () => any;
+  onClick?: (e: MouseEvent) => void;
+  onDoubleClick?: (e?: MouseEvent) => void;
+  onPointerEnter?: () => void;
+  onPointerLeave?: () => void;
 }
 
 export type DragState = {
@@ -38,11 +38,11 @@ export type DragState = {
 };
 
 export type Draggable = {
-  onPointerDown(e: PointerEvent): any;
-  onPointerCancel(e: PointerEvent): any;
-  onPointerMove(e: PointerEvent): any;
-  onPointerUp(e: PointerEvent): any;
-  onClick: (e: MouseEvent) => any;
+  onPointerDown(e: PointerEvent): void;
+  onPointerCancel(e: PointerEvent): void;
+  onPointerMove(e: PointerEvent): void;
+  onPointerUp(e: PointerEvent): void;
+  onClick: (e: MouseEvent) => void;
   state: DragState;
   internalState: {
     suppressClick: boolean;
@@ -176,7 +176,7 @@ export function useDraggable(opts?: DraggableOptions): Draggable {
     }));
   }
 
-  function onClick(e: Event) {
+  function onClick(e: MouseEvent) {
     const { onClick } = { ...opts };
     const { suppressClick } = privateState.current;
     if (suppressClick) {

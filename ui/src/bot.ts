@@ -188,8 +188,8 @@ function lookupScoreV2(a: number, b: number, n: number): number {
 }
 
 // Database
-let checkpoints: Int32Array[] = [];
-let canonicalScores: Int8Array[] = [];
+const checkpoints: Int32Array[] = [];
+const canonicalScores: Int8Array[] = [];
 let dbVersion = 0;
 let dbLoading: Promise<void> | null = null;
 let dbLoaded = false;
@@ -203,7 +203,7 @@ function notify(p: number) {
 }
 
 export function onDbProgress(
-  listener: (p: number | undefined) => void
+  listener: (p: number | undefined) => void,
 ): () => void {
   listener(dbLoaded ? 1 : progress);
   progressListeners.add(listener);
@@ -255,7 +255,7 @@ async function loadDatabase(): Promise<void> {
       view.getUint8(0),
       view.getUint8(1),
       view.getUint8(2),
-      view.getUint8(3)
+      view.getUint8(3),
     );
     if (magic !== "TEEK") throw new Error("Invalid database");
 
@@ -405,7 +405,7 @@ function selectMove(moves: Move[], difficulty: Difficulty) {
 
   // Check if position has forced wins/losses (outside heuristic range)
   const hasForced = sorted.some(
-    (m) => m.score > HEURISTIC_MAX || m.score < -HEURISTIC_MAX
+    (m) => m.score > HEURISTIC_MAX || m.score < -HEURISTIC_MAX,
   );
 
   const missBlunders =
@@ -423,12 +423,12 @@ function selectMove(moves: Move[], difficulty: Difficulty) {
 
   // For positions with only heuristic scores, lower difficulties play more randomly
   const heuristicRandomness = !hasForced
-    ? {
+    ? ({
         beginner: 0.7, // 70% chance to pick randomly
         easy: 0.5, // 50% chance
         medium: 0.2, // 20% chance
         hard: 0.05, // 5% chance
-      }[difficulty] ?? 0
+      }[difficulty] ?? 0)
     : 0;
 
   if (Math.random() < heuristicRandomness) {
@@ -439,22 +439,22 @@ function selectMove(moves: Move[], difficulty: Difficulty) {
     case "hard":
       return weightedRandom(
         candidates.slice(0, Math.max(1, Math.ceil(candidates.length * 0.2))),
-        3
+        3,
       );
     case "medium":
       return weightedRandom(
         candidates.slice(0, Math.max(1, Math.ceil(candidates.length * 0.25))),
-        2
+        2,
       );
     case "easy":
       return weightedRandom(
         candidates.slice(0, Math.max(1, Math.ceil(candidates.length * 0.3))),
-        1
+        1,
       );
     case "beginner":
       return weightedRandom(
         candidates.slice(0, Math.max(1, Math.ceil(candidates.length * 0.5))),
-        0.5
+        0.5,
       );
     default:
       return sorted[0];
@@ -467,7 +467,7 @@ export function isGameOver(board: Board): boolean {
 
 export async function getBotMove(
   board: Board,
-  difficulty: Difficulty
+  difficulty: Difficulty,
 ): Promise<{ from?: number; to: number } | null> {
   if (isGameOver(board)) return null;
   try {

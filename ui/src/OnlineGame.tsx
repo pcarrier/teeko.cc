@@ -10,7 +10,7 @@ import {
   useState,
 } from "preact/hooks";
 import { Text } from "preact-i18n";
-import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
+import { FontAwesomeIcon } from "./FontAwesomeIcon";
 import { faUserPlus } from "@fortawesome/free-solid-svg-icons/faUserPlus";
 import { faClipboardCheck } from "@fortawesome/free-solid-svg-icons/faClipboardCheck";
 import { faRotate } from "@fortawesome/free-solid-svg-icons/faRotate";
@@ -52,7 +52,7 @@ export const OnlineGame: FunctionComponent<{
   // The board as the server last sent it, and as shown with a pending move.
   const serverBoard = useMemo(
     () => (view ? toBoard(view.board, view.p) : emptyBoard()),
-    [view]
+    [view],
   );
   const [shown, setShown] = useState<Board>(serverBoard);
   useEffect(() => setShown(serverBoard), [serverBoard]);
@@ -93,7 +93,7 @@ export const OnlineGame: FunctionComponent<{
 
   // Voice chat: signals wait in this account's inbox until acknowledged.
   const rtcSignalHandlerRef = useRef<((signal: RTCSignal) => void) | null>(
-    null
+    null,
   );
   const onRTCSignal = useCallback((handler: (signal: RTCSignal) => void) => {
     rtcSignalHandlerRef.current = handler;
@@ -115,7 +115,7 @@ export const OnlineGame: FunctionComponent<{
           });
       }
       mutate("ack", { ids: fresh.map((signal) => signal.id) }).catch(
-        console.error
+        console.error,
       );
     });
   }, [id, token]);
@@ -134,10 +134,10 @@ export const OnlineGame: FunctionComponent<{
         heartbeatRef.current();
       },
     }),
-    [id]
+    [id],
   );
   const others = (presence.value ?? []).filter(
-    (peer) => peer.id !== account?.id
+    (peer) => peer.id !== account?.id,
   );
   const voiceChat = useVoiceChat(
     signaling,
@@ -145,9 +145,9 @@ export const OnlineGame: FunctionComponent<{
     account?.id ?? "",
     useMemo(
       () => others.filter((peer) => peer.voice).map((peer) => peer.id),
-      [presence.value, account?.id]
+      [presence.value, account?.id],
     ),
-    onRTCSignal
+    onRTCSignal,
   );
   useEffect(() => () => voiceChat.stopVoiceChat(), [id]);
 

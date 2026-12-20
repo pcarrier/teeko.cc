@@ -8,7 +8,7 @@ import {
 } from "preact/hooks";
 import { Text } from "preact-i18n";
 import classnames from "classnames";
-import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
+import { FontAwesomeIcon } from "./FontAwesomeIcon";
 import { faBackwardStep } from "@fortawesome/free-solid-svg-icons/faBackwardStep";
 import { faRotateBack } from "@fortawesome/free-solid-svg-icons/faRotateBack";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons/faMagnifyingGlass";
@@ -54,7 +54,7 @@ function getMoveScore(board: Board, m: Move): number | null {
   const played = moves.find((mv) =>
     typeof m === "number"
       ? mv.from === undefined && mv.to === m
-      : mv.from === m[0] && mv.to === m[1]
+      : mv.from === m[0] && mv.to === m[1],
   );
   return played?.score ?? null;
 }
@@ -99,7 +99,7 @@ export const Game: FunctionComponent<{
   children,
 }) => {
   const [analysisOn, setAnalysisOn] = useState(
-    () => localStorage.getItem("analysisOn") === "true"
+    () => localStorage.getItem("analysisOn") === "true",
   );
   const [viewingMove, setViewingMove] = useState<number | null>(null);
   const [scores, setScores] = useState<(number | null)[]>([]);
@@ -117,12 +117,12 @@ export const Game: FunctionComponent<{
   const viewingBoard = useMemo(
     () =>
       safeViewingMove !== null ? boardAtMove(board.m, safeViewingMove) : board,
-    [safeViewingMove, board.a, board.b, board.m.length, board.p]
+    [safeViewingMove, board.a, board.b, board.m.length, board.p],
   );
   const viewingGameOver = isGameOver(viewingBoard);
   const analysisMoves = useAnalysis(
     viewingBoard,
-    analysisOn && !viewingGameOver && dbLoaded
+    analysisOn && !viewingGameOver && dbLoaded,
   );
   const analysisLoading = analysisOn && !dbLoaded;
 

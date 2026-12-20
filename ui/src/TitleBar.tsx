@@ -1,6 +1,6 @@
 import { FunctionComponent } from "preact";
 import { Text, useText } from "preact-i18n";
-import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
+import { FontAwesomeIcon } from "./FontAwesomeIcon";
 import { faMicrophone } from "@fortawesome/free-solid-svg-icons/faMicrophone";
 import { faMicrophoneSlash } from "@fortawesome/free-solid-svg-icons/faMicrophoneSlash";
 import { faWalkieTalkie } from "@fortawesome/free-solid-svg-icons/faWalkieTalkie";

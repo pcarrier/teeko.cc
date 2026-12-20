@@ -1,8 +1,9 @@
 import { defineConfig } from "vite";
-import preact from "@preact/preset-vite";
+import prefresh from "@prefresh/vite";
 
 export default defineConfig({
-  plugins: [preact()],
+  plugins: [prefresh()],
+  oxc: { jsx: { runtime: "automatic", importSource: "preact" } },
   build: { sourcemap: true },
   // Run the gateway (see process-compose.yml) for online play under `vite`.
   server: { proxy: { "/api": "http://127.0.0.1:4280" } },

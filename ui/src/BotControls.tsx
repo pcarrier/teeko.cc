@@ -1,6 +1,6 @@
 import { FunctionComponent } from "preact";
 import { Text, useText } from "preact-i18n";
-import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
+import { FontAwesomeIcon } from "./FontAwesomeIcon";
 import { faRobot } from "@fortawesome/free-solid-svg-icons/faRobot";
 import { faRotate } from "@fortawesome/free-solid-svg-icons/faRotate";
 import { spinner } from "./Spinner";

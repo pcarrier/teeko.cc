@@ -74,7 +74,7 @@ export const BoardBackground = (
             class="bg"
           />
         </>
-      ))
+      )),
     )}
     {[0, 1, 2, 3].map((n) => (
       <>
@@ -105,7 +105,7 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
   const allPieces = useMemo(() => pieces(a | b), [a, b]);
   const emptySlots = useMemo(
     () => new Set(POS_ARRAY.filter((x) => !allPieces.has(x))),
-    [a, b]
+    [a, b],
   );
   const aWin = WINNING_POSITIONS.has(a);
   const bWin = WINNING_POSITIONS.has(b);
@@ -147,9 +147,9 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
   const placing = p && !win && ourPieces.size < 4;
 
   const movable = placing
-    ? new Set()
+    ? new Set<number>()
     : new Set(
-        [...ourPieces].filter((pos) => NEIGHS_BY_POSITION[pos] & ~(a | b))
+        [...ourPieces].filter((pos) => NEIGHS_BY_POSITION[pos] & ~(a | b)),
       );
 
   const emptyNeighborsOfSelected =
@@ -157,17 +157,17 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
       ? new Set<number>()
       : new Set(
           [...pieces(NEIGHS_BY_POSITION[selected])].filter(
-            (x) => !allPieces.has(x)
-          )
+            (x) => !allPieces.has(x),
+          ),
         );
 
   const validTargets: Set<number> = win
-    ? new Set()
+    ? new Set<number>()
     : placing
-    ? emptySlots
-    : selected === undefined
-    ? movable
-    : emptyNeighborsOfSelected;
+      ? emptySlots
+      : selected === undefined
+        ? movable
+        : emptyNeighborsOfSelected;
 
   function click(position: number) {
     if (!p) return;
@@ -213,25 +213,30 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
         SIZE * Math.round(Math.floor(selected / SIZE) + dragState.y)
       : undefined;
   const releasePos =
-    dragPos && (selected === dragPos || emptyNeighborsOfSelected.has(dragPos))
+    dragPos !== undefined &&
+    (selected === dragPos || emptyNeighborsOfSelected.has(dragPos))
       ? dragPos
       : selected;
 
   const drawableArrows = useMemo(() => {
     const result = arrows === undefined ? [] : [...arrows];
-    if (releasePos !== selected && releasePos !== undefined)
+    if (
+      selected !== undefined &&
+      releasePos !== undefined &&
+      releasePos !== selected
+    )
       result.push({
         from: selected,
         to: releasePos,
         player: t === 0 ? Player.A : Player.B,
       });
-    else if (!placing && dragPos === undefined && selected !== null) {
+    else if (!placing && dragPos === undefined && selected !== undefined) {
       emptyNeighborsOfSelected.forEach((to) =>
         result.push({
           from: selected,
           to,
           player: t === 0 ? Player.A : Player.B,
-        })
+        }),
       );
     }
     // Show arrows for bot selection
@@ -244,7 +249,7 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
           from: botSelection,
           to,
           player: t === 0 ? Player.A : Player.B,
-        })
+        }),
       );
     }
     return result;
@@ -313,7 +318,7 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
         viewBox={`${-LARGE_CROWN_RADIUS} ${-LARGE_CROWN_RADIUS} ${
           4 + 2 * LARGE_CROWN_RADIUS
         } ${4 + 2 * LARGE_CROWN_RADIUS}`}
-        className={classnames("board", klass)}
+        class={classnames("board", klass)}
         ref={svgRef}
       >
         <defs>
@@ -375,7 +380,7 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
         </g>
 
         <g>
-          {(selected || botSelection !== undefined) && (
+          {(selected !== undefined || botSelection !== undefined) && (
             <circle
               key="selected"
               r={LARGE_CROWN_RADIUS}
@@ -398,9 +403,9 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
                 releasePos === pos
                   ? "release"
                   : (placing || selected !== undefined) && validTargets.has(pos)
-                  ? "target"
-                  : undefined,
-                t === 0 ? "A" : "B"
+                    ? "target"
+                    : undefined,
+                t === 0 ? "A" : "B",
               )}
             />
           ))}
@@ -501,7 +506,7 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
             />
           ))}
         <g>
-          {dragState && selected && (
+          {dragState && selected !== undefined && (
             <Piece
               dummy
               key="dummy"
@@ -593,7 +598,7 @@ export const BoardView: FunctionComponent<BoardViewAttrs> = ({
                 } else {
                   // Show scores on destination squares for selected piece (user or bot)
                   const pieceMoves = analysis.filter(
-                    (m) => m.from === effectiveSelection
+                    (m) => m.from === effectiveSelection,
                   );
                   const pieceBest = Math.max(...pieceMoves.map((m) => m.score));
                   return pieceMoves.map((m) => (

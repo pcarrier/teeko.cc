@@ -4,7 +4,7 @@
 import { FunctionComponent } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { Text } from "preact-i18n";
-import { FontAwesomeIcon } from "@aduh95/preact-fontawesome";
+import { FontAwesomeIcon } from "./FontAwesomeIcon";
 import { faSearch } from "@fortawesome/free-solid-svg-icons/faSearch";
 import { faUserPlus } from "@fortawesome/free-solid-svg-icons/faUserPlus";
 import { faEye } from "@fortawesome/free-solid-svg-icons/faEye";
@@ -92,7 +92,7 @@ export const Lobby: FunctionComponent<{
   };
 
   const others = (open.value?.items ?? []).filter(
-    (entry) => !entry.players.some((player) => player.id === account?.id)
+    (entry) => !entry.players.some((player) => player.id === account?.id),
   );
 
   return (

@@ -12,39 +12,36 @@ export type Credential = { id: string; json: string };
 
 type JsonCredentialClass = {
   parseCreationOptionsFromJSON?: (
-    json: unknown
+    json: unknown,
   ) => PublicKeyCredentialCreationOptions;
   parseRequestOptionsFromJSON?: (
-    json: unknown
+    json: unknown,
   ) => PublicKeyCredentialRequestOptions;
 };
 
 const unsupported = () =>
   new ApiError(
     "PASSKEYS_UNSUPPORTED",
-    "This browser does not support passkeys."
+    "This browser does not support passkeys.",
   );
 
 async function ceremony(
   action: "create" | "get",
-  options: unknown
+  options: unknown,
 ): Promise<Credential> {
   const helpers = window.PublicKeyCredential as unknown as
-    | JsonCredentialClass
-    | undefined;
-  const parse =
+    JsonCredentialClass | undefined;
+  const publicKey =
     action === "create"
-      ? helpers?.parseCreationOptionsFromJSON
-      : helpers?.parseRequestOptionsFromJSON;
-  if (!parse || !navigator.credentials) throw unsupported();
-  const publicKey = parse.call(helpers, options);
+      ? helpers?.parseCreationOptionsFromJSON?.(options)
+      : helpers?.parseRequestOptionsFromJSON?.(options);
+  if (!publicKey || !navigator.credentials) throw unsupported();
   let credential: Credential | null;
   try {
     const result = (await navigator.credentials[action]({
       publicKey,
     } as CredentialCreationOptions & CredentialRequestOptions)) as
-      | (PublicKeyCredential & { toJSON(): unknown })
-      | null;
+      (PublicKeyCredential & { toJSON(): unknown }) | null;
     credential = result && {
       id: result.id,
       json: JSON.stringify(result.toJSON()),
@@ -55,7 +52,7 @@ async function ceremony(
   if (!credential)
     throw new ApiError(
       "PASSKEY_CANCELLED",
-      "The passkey request was cancelled."
+      "The passkey request was cancelled.",
     );
   return credential;
 }

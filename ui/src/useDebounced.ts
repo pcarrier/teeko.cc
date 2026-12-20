@@ -1,10 +1,10 @@
 import { useRef } from "preact/hooks";
 
-export type AnyFunction = (...args: any[]) => any;
+type Callback<Args extends unknown[]> = (...args: Args) => void;
 
-function debounce(d: number, f: AnyFunction) {
+function debounce<Args extends unknown[]>(d: number, f: Callback<Args>) {
   let t: undefined | ReturnType<typeof setTimeout> = undefined;
-  return (...args: any[]) => {
+  return (...args: Args) => {
     if (t !== undefined) clearTimeout(t);
     t = setTimeout(() => {
       f?.(...args);
@@ -12,8 +12,11 @@ function debounce(d: number, f: AnyFunction) {
   };
 }
 
-export function useDebounced(fn: AnyFunction, delay: number): AnyFunction {
+export function useDebounced<Args extends unknown[]>(
+  fn: Callback<Args>,
+  delay: number,
+): Callback<Args> {
   if (!delay) return fn;
-  const ref = useRef<AnyFunction>(debounce(delay, fn));
+  const ref = useRef(debounce(delay, fn));
   return ref.current;
 }

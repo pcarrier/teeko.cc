@@ -19,6 +19,23 @@ If another local Flower instance is running, set `FLOWER_HTTP_PORT`, `FLOWER_RAF
 
 `cargo test -p teeko-app` checks the rules.
 
+## Browser tests
+
+Run these commands from the repository root in `nix develop`.
+
+```sh
+bun install --frozen-lockfile
+bun run cypress install
+bun run --cwd ui lint
+bun run tsc -p cypress
+bun run --cwd ui build
+bun run --cwd ui vite preview --host 127.0.0.1 --port 4173 --strictPort
+```
+
+In another shell run `bun run cypress run`. The tests use the production browser build and simulate the multiplayer API, so they can run without a Flower database.
+
+The UI and common packages use TypeScript 7. The root workspace keeps TypeScript 6 for compatibility with typescript-eslint.
+
 ## Upgrading Flower
 
 This checkout uses `wire10-state17-snapshot1-value4`. Flower cannot open the previous state12 files. For a fresh local game database, run `export FLOWER_DATA_DIR="$PWD/.local/flower/state17"` before starting Process Compose. Keep the old directory if you need its data.
