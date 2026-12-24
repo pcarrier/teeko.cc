@@ -26,9 +26,12 @@ describe("Teeko navigation", () => {
     cy.contains("Blue places piece 1");
   });
 
-  it("offers a game to a friend and cancels it", () => {
-    const account = { id: "ab", name: "Player", registered: false };
-    const id = "cafe";
+  const id = "cafe";
+  function stubGame(status: "Waiting" | "Playing") {
+    const account = { id: "ab", name: "pcarrier", registered: false };
+    const players = [account];
+    if (status === "Playing")
+      players.push({ id: "cd", name: "Player AA6CA1", registered: false });
     const listing = { items: [], more: false };
     const snapshots = {
       me: account,
@@ -38,7 +41,7 @@ describe("Teeko navigation", () => {
       presence: [],
       inbox: [],
       game: {
-        summary: { id, status: "Waiting", players: [account], moves: 0 },
+        summary: { id, status, players, moves: 0 },
         board: { a: 0, b: 0, m: [] },
         seat: 0,
         p: false,
@@ -53,15 +56,19 @@ describe("Teeko navigation", () => {
     cy.intercept("POST", "/api/mutate/guest", {
       body: { ok: true, value: { account, token: "guest" } },
     });
+    cy.intercept("POST", "/api/mutate/{here,leave}", {
+      body: { ok: true, value: null },
+    });
+  }
+
+  it("offers a game to a friend and cancels it", () => {
+    stubGame("Waiting");
     cy.intercept("POST", "/api/mutate/offer", {
       body: { ok: true, value: id },
     }).as("offer");
     cy.intercept("POST", "/api/mutate/cancel", {
       body: { ok: true, value: null },
     }).as("cancel");
-    cy.intercept("POST", "/api/mutate/{here,leave}", {
-      body: { ok: true, value: null },
-    });
 
     cy.visit("/");
     cy.contains("a", "Open the lobby").click();
@@ -74,5 +81,22 @@ describe("Teeko navigation", () => {
     cy.contains("button", "Cancel").click();
     cy.wait("@cancel").its("request.body").should("deep.equal", { id });
     cy.location("pathname").should("eq", "/online");
+  });
+
+  it("keeps the players and presence label readable in a narrow game", () => {
+    stubGame("Playing");
+    cy.viewport(390, 844);
+    cy.visit(`/games/${id}`);
+    cy.get(".titleBar").should(($bar) => {
+      const title = $bar.find("h1")[0];
+      const label = $bar.find(".alone");
+      const call = $bar.find(".voiceChat button");
+      expect(title.scrollWidth).to.be.at.most(title.clientWidth);
+      expect(label).to.be.visible;
+      expect(label[0].getClientRects()).to.have.length(1);
+      expect(label[0].getBoundingClientRect().right).to.be.lessThan(
+        call[0].getBoundingClientRect().left,
+      );
+    });
   });
 });

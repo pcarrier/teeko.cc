@@ -659,25 +659,24 @@ header {
 }
 
 .titleBar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) auto auto;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.3rem 0.6rem;
+  overflow-wrap: anywhere;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid @line;
 
   h1 {
+    grid-column: 1 / -1;
     font-size: 1.6rem;
+    line-height: 1.2;
     letter-spacing: -0.04em;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   .peers {
-    flex: 1;
-    min-width: 0;
     color: @muted;
-    overflow-wrap: anywhere;
     font-size: 0.875rem;
 
     .peer + .peer::before {
@@ -691,6 +690,8 @@ header {
 
   .voiceChat {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
     gap: 0.25rem;
 
