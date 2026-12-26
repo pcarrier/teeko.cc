@@ -202,7 +202,7 @@ else
     # A rolling update needs both peer and storage compatibility.
     for pod in flower-0 flower-1 flower-2; do
         membership=$(flower "$pod" membership)
-        grep -q '^compatibility=wire10-state17-snapshot1-value4 ' <<<"$membership" ||
+        grep -q '^compatibility=wire11-state17-snapshot1-value4 ' <<<"$membership" ||
             fail "$pod needs a coordinated Flower migration before rolling out this image. See README.md."
     done
     progress "Preserving the currently served web files"

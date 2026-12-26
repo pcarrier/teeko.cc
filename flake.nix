@@ -3,7 +3,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
-    flower.url = "github:ipsomachina/flower/37f277024773516c77ba53eed184735073e016fa";
+    flower.url = "github:ipsomachina/flower/6e1d58605efd8aeea7d29e66e77aed4ed9f25563";
     rust-overlay.follows = "flower/rust-overlay";
   };
   outputs = { nixpkgs, flake-utils, flower, rust-overlay, ... }:

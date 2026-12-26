@@ -38,9 +38,11 @@ The UI and common packages use TypeScript 7. The root workspace keeps TypeScript
 
 ## Upgrading Flower
 
-This checkout uses `wire10-state17-snapshot1-value4`. Flower cannot open the previous state12 files. For a fresh local game database, run `export FLOWER_DATA_DIR="$PWD/.local/flower/state17"` before starting Process Compose. Keep the old directory if you need its data.
+This checkout uses [Flower v0.0.20261227](https://github.com/ipsomachina/flower/tree/v0.0.20261227) (`wire11-state17-snapshot1-value4`). For a fresh local database, run `export FLOWER_DATA_DIR="$PWD/.local/flower/wire11"` before starting Process Compose. Keep the old directory if you need its data.
 
-`bin/deploy` checks the compatibility contract on every existing voter before a rolling update. To migrate from wire7/state12, drain writes, wait for all voters to catch up and take a [full backup with the old build](https://github.com/ipsomachina/flower/blob/37f277024773516c77ba53eed184735073e016fa/web/docs/guides/backups.html#L61). Stop the old cluster and restore the same manifest into a fresh directory on each voter with the new build. Keep the original data and published web files. Bootstrap only the founding voter with all three Raft addresses, then check membership, database revisions and game history before reopening traffic.
+`bin/deploy` checks every existing voter before a rolling update. Moving from wire 10 to wire 11 requires a [coordinated restart](https://github.com/ipsomachina/flower/blob/v0.0.20261227/web/docs/guides/operations.html#L139). Verify that each voter has a checksummed `FLRSNP03` snapshot or no snapshot. Drain writes, check `cargo flower transactions` and wait for every voter to apply the full log. Stop the followers before the leader to avoid a leadership transfer during shutdown. Save a copy of each stopped data directory, including the published web files. Start all voters together on the existing directories with the new image. Check membership and game history before reopening traffic. For rollback, use the saved copies. Never start wire 10 on upgraded files.
+
+Older wire7/state12 databases require a [full backup with the old build](https://github.com/ipsomachina/flower/blob/37f277024773516c77ba53eed184735073e016fa/web/docs/guides/backups.html#L61). Stop the old cluster and restore the same manifest into a fresh directory on each voter with the new build. Keep the original data and published web files. Bootstrap only the founding voter with all three Raft addresses, then check membership, database revisions and game history before reopening traffic.
 
 ## Deploy to xmit K3s
 

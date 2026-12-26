@@ -237,16 +237,16 @@ checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
 name = "flower-sdk"
-version = "0.0.20261105"
-source = "git+https://github.com/ipsomachina/flower?rev=37f277024773516c77ba53eed184735073e016fa#37f277024773516c77ba53eed184735073e016fa"
+version = "0.0.20261227"
+source = "git+https://github.com/ipsomachina/flower?rev=6e1d58605efd8aeea7d29e66e77aed4ed9f25563#6e1d58605efd8aeea7d29e66e77aed4ed9f25563"
 dependencies = [
  "flower-sdk-macros",
 ]
 
 [[package]]
 name = "flower-sdk-macros"
-version = "0.0.20261105"
-source = "git+https://github.com/ipsomachina/flower?rev=37f277024773516c77ba53eed184735073e016fa#37f277024773516c77ba53eed184735073e016fa"
+version = "0.0.20261227"
+source = "git+https://github.com/ipsomachina/flower?rev=6e1d58605efd8aeea7d29e66e77aed4ed9f25563#6e1d58605efd8aeea7d29e66e77aed4ed9f25563"
 dependencies = [
  "proc-macro2",
  "quote",

@@ -30,7 +30,7 @@ let
     src = source;
     cargoLock = {
       lockFile = ../Cargo.lock;
-      outputHashes."flower-sdk-0.0.20261105" = flower.narHash;
+      outputHashes."flower-sdk-0.0.20261227" = flower.narHash;
     };
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [ pkgs.openssl ];
@@ -56,7 +56,7 @@ let
 
   cargoFlower = rust.buildRustPackage {
     pname = "cargo-flower";
-    version = "0.0.20261105";
+    version = "0.0.20261227";
     src = flower.outPath;
     cargoLock.lockFile = "${flower.outPath}/Cargo.lock";
     cargoBuildFlags = [ "--package" "cargo-flower" ];

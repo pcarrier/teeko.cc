@@ -43,17 +43,17 @@
         "xmit": "xmit"
       },
       "locked": {
-        "lastModified": 1797776176,
-        "narHash": "sha256-rMzP3cY5WUfSu7IK3vEteHmHEjrEFLDhslHaidY65zU=",
+        "lastModified": 1798252748,
+        "narHash": "sha256-D7EGULLR5hSe4iuBSwG0gi0LgG5QEILsJaBI7LhAqV8=",
         "owner": "ipsomachina",
         "repo": "flower",
-        "rev": "37f277024773516c77ba53eed184735073e016fa",
+        "rev": "6e1d58605efd8aeea7d29e66e77aed4ed9f25563",
         "type": "github"
       },
       "original": {
         "owner": "ipsomachina",
         "repo": "flower",
-        "rev": "37f277024773516c77ba53eed184735073e016fa",
+        "rev": "6e1d58605efd8aeea7d29e66e77aed4ed9f25563",
         "type": "github"
       }
     },
