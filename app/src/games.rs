@@ -9,7 +9,7 @@ use flower_sdk::{
     FlowerType, MutationCtx, QueryCtx, ReadCtx, Result, collection, fail, mutation, query,
 };
 
-use crate::accounts::{Accounts, account};
+use crate::accounts::{account, account_if_present};
 use crate::auth::{caller, viewer};
 use crate::random_hex;
 use crate::rules::Board;
@@ -181,7 +181,8 @@ pub fn quick(ctx: &mut MutationCtx<'_, '_>) -> Result<Quick> {
         });
     }
     if let Some(mut game) = waiting.into_iter().next() {
-        let notify = format!("`{}` and `{}` matched!", player.name, game.players[0].name);
+        let host = account(ctx, &game.players[0].id)?;
+        let notify = format!("`{}` and `{}` matched!", player.name, host.name);
         game.players.push(player);
         game.status = Status::Playing;
         save(ctx, &game)?;
@@ -285,7 +286,7 @@ fn current_players(ctx: &mut impl ReadCtx, players: &[Player]) -> Result<Vec<Pla
     players
         .iter()
         .map(|seat| {
-            let name = Accounts::get(ctx, &seat.id)?
+            let name = account_if_present(ctx, &seat.id)?
                 .map_or_else(|| seat.name.clone(), |account| account.name);
             Ok(Player {
                 id: seat.id.clone(),

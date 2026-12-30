@@ -35,6 +35,7 @@ export const AccountPanel: FunctionComponent<{
 
   const act = (task: () => Promise<unknown>) => async () => {
     if (busy) return;
+    onError(null);
     setBusy(true);
     try {
       await task();
@@ -116,9 +117,14 @@ export const AccountPanel: FunctionComponent<{
       </form>
       <div class="account-actions">
         {account.registered ? (
-          <button class="quiet" disabled={busy} onClick={signOut}>
-            <Text id="account.signOut" />
-          </button>
+          <>
+            <p>
+              <Text id="account.reservedText" />
+            </p>
+            <button class="quiet" disabled={busy} onClick={signOut}>
+              <Text id="account.signOut" />
+            </button>
+          </>
         ) : (
           <>
             <p>

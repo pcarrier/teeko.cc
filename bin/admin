@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Run only against a local Flower voter or the game's own K3s namespace.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+game=teeko
+cluster=false
+if [[ ${1:-} == --cluster ]]; then
+    cluster=true
+    shift
+fi
+if [[ $# != 2 || $1 != drop-passkey || -z $2 ]]; then
+    echo "Usage: $0 [--cluster] drop-passkey NICKNAME" >&2
+    exit 2
+fi
+db=$game
+if ! "$cluster"; then
+    db=${FLOWER_DATABASE:-$game}
+fi
+body=$(jq -cn --arg db "$db" --arg name "$2" '{
+    db: $db, module: "app", name: "drop_passkey",
+    principal: {subject: "admin"}, args: {name: $name}
+}')
+
+if "$cluster"; then
+    # Keep the operator token inside the Flower container. Only JSON goes
+    # over stdin, so nicknames are never evaluated by a remote shell.
+    printf -v cmd '%q ' sudo -n /run/current-system/sw/bin/k3s kubectl -n "$game" \
+        exec -i flower-0 -c flower -- sh -ec '
+            exec wget -q -T 15 -O - --header="Authorization: Bearer ${FLOWER_ADMIN_TOKEN:?}" \
+                --header="Content-Type: application/json" --post-data="$(cat)" \
+                http://127.0.0.1:8188/v1/mutate'
+    response=$(ssh -o BatchMode=yes -o ConnectTimeout=10 deploy@i0.xmit.dev "$cmd" <<<"$body")
+else
+    url=${FLOWER_ENDPOINT:-http://127.0.0.1:${FLOWER_HTTP_PORT:-8188}}
+    [[ $url =~ ^http://(127\.0\.0\.1|localhost):[0-9]+/?$ ]] || {
+        echo 'Use a local Flower endpoint or --cluster.' >&2
+        exit 2
+    }
+    token=${FLOWER_ADMIN_TOKEN:-$(cat .local/flower/token)}
+    response=$(printf 'Authorization: Bearer %s\n' "${token:?}" |
+        curl -sS --max-time 15 --noproxy '*' -H @- --json "$body" "${url%/}/v1/mutate")
+fi
+jq -er 'if .ok == true then "Passkey revoked and nickname released."
+        else error(.message // "Flower refused the request.") end' <<<"$response"

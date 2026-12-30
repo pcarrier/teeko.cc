@@ -86,7 +86,8 @@
   "account": {
     "nickname": "Pseudo",
     "save": "Enregistrer le pseudo",
-    "passkeyText": "Gardez vos parties et connectez-vous sur un autre appareil avec une clé d’accès.",
+    "passkeyText": "Créez une clé d’accès pour réserver votre pseudo sur teeko.cc et retrouver vos parties sur un autre appareil.",
+    "reservedText": "Votre pseudo est réservé sur teeko.cc. Si vous en changez, l’ancien redevient disponible.",
     "createPasskey": "Créer une clé d’accès",
     "signIn": "Se connecter",
     "signOut": "Se déconnecter"
@@ -134,6 +135,7 @@
     "CEREMONY_EXPIRED": "La demande de clé d’accès a expiré. Recommencez.",
     "ALREADY_REGISTERED": "Ce compte a déjà une clé d’accès.",
     "INVALID_NAME": "Choisissez un pseudo de 1 à {{max}} caractères.",
+    "NAME_TAKEN": "Ce pseudo est réservé. Choisissez-en un autre ou connectez-vous.",
     "NOT_FOUND": "Partie introuvable.",
     "STARTED": "Cette partie a déjà commencé.",
     "NOT_YOUR_TURN": "Ce n’est pas votre tour.",

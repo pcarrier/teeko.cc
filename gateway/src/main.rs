@@ -167,7 +167,7 @@ async fn call(
     headers: HeaderMap,
     body: Bytes,
 ) -> Response {
-    if !matches!(kind.as_str(), "query" | "mutate" | "watch") {
+    if method == "drop_passkey" || !matches!(kind.as_str(), "query" | "mutate" | "watch") {
         return StatusCode::NOT_FOUND.into_response();
     }
     let Ok(args) = serde_json::from_slice::<Value>(&body) else {

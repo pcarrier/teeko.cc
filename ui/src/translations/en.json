@@ -86,7 +86,8 @@
   "account": {
     "nickname": "Nickname",
     "save": "Save nickname",
-    "passkeyText": "Keep your games and sign in on another device with a passkey.",
+    "passkeyText": "Create a passkey to reserve your nickname on teeko.cc and take your games to another device.",
+    "reservedText": "Your nickname is reserved on teeko.cc. Changing it releases the previous name.",
     "createPasskey": "Create passkey",
     "signIn": "Sign in",
     "signOut": "Sign out"
@@ -134,6 +135,7 @@
     "CEREMONY_EXPIRED": "Passkey request expired. Start again.",
     "ALREADY_REGISTERED": "This account already has a passkey.",
     "INVALID_NAME": "Choose a nickname of 1–{{max}} characters.",
+    "NAME_TAKEN": "This nickname is reserved. Choose another or sign in.",
     "NOT_FOUND": "Game not found.",
     "STARTED": "This game has already started.",
     "NOT_YOUR_TURN": "It is not your turn.",

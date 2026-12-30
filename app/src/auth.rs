@@ -4,9 +4,7 @@
 use alloc::collections::BTreeMap;
 use alloc::string::String;
 
-use flower_sdk::auth::{
-    Access, Authenticated, Authentication, Authenticator, Authorization, Principal,
-};
+use flower_sdk::auth::{Access, AuthRequest, Authentication, Authorization, Principal};
 use flower_sdk::crypto::hex_encode;
 use flower_sdk::{
     FlowerType, MethodCtx, MutationCtx, QueryCtx, ReadCtx, Result, Value, collection, fail,
@@ -22,48 +20,55 @@ pub struct Session {
 }
 
 /// Sessions by token hash.
-#[collection(name = "sessions", key = String, value = Session)]
+#[collection(
+    name = "sessions",
+    key = String,
+    value = Session,
+    index(name = "by_account", fields(account), types(String)),
+)]
 pub struct Sessions;
 
 const PASSKEY_SESSION_MS: f64 = 30.0 * 24.0 * 60.0 * 60.0 * 1000.0;
 
-struct Tokens;
-static TOKENS: Tokens = Tokens;
-
-impl Authenticator for Tokens {
-    fn authenticate(
-        &self,
-        ctx: &mut QueryCtx<'_, '_>,
-        credentials: &Value,
-    ) -> Result<Authenticated> {
-        let token = match credentials {
-            Value::Null => return Ok(Authenticated::default()),
-            Value::Object(fields) => fields.get("bearer").and_then(Value::as_str),
-            _ => None,
-        };
-        let token = token.ok_or_else(|| fail("UNAUTHENTICATED", "Unrecognized credentials."))?;
-        let key = hex_encode(&ctx.crypto().sha256(token.as_bytes())?);
-        let session = Sessions::get(ctx, &key)?
-            .ok_or_else(|| fail("UNAUTHENTICATED", "Your session has ended."))?;
-        if let Some(expires) = session.expires
-            && ctx.clock()? >= expires
-        {
-            return Err(fail("UNAUTHENTICATED", "Your session has expired."));
-        }
-        let claims = Value::Object(BTreeMap::from([(
-            String::from("session"),
-            Value::String(key),
-        )]));
-        Ok(Authenticated {
-            principal: Some(Principal::new(session.account, None, Some(claims))?),
-            until: session.expires,
-        })
+fn authenticate(
+    ctx: &mut QueryCtx<'_, '_>,
+    credentials: &Value,
+    request: &AuthRequest,
+) -> Result<Option<Principal>> {
+    // Flower only accepts an asserted principal from its trusted admin bearer.
+    // This method never accepts player sessions, including registered ones.
+    if request.method == "drop_passkey" {
+        return Ok(request.principal.clone());
     }
+    let token = match credentials {
+        Value::Null => return Ok(None),
+        Value::Object(fields) => fields.get("bearer").and_then(Value::as_str),
+        _ => None,
+    };
+    let token = token.ok_or_else(|| fail("UNAUTHENTICATED", "Unrecognized credentials."))?;
+    let key = hex_encode(&ctx.crypto().sha256(token.as_bytes())?);
+    let session = Sessions::get(ctx, &key)?
+        .ok_or_else(|| fail("UNAUTHENTICATED", "Your session has ended."))?;
+    if let Some(expires) = session.expires
+        && ctx.clock()? >= expires
+    {
+        return Err(fail("UNAUTHENTICATED", "Your session has expired."));
+    }
+    ctx.changes_at(session.expires)?;
+    let claims = Value::Object(BTreeMap::from([(
+        String::from("session"),
+        Value::String(key),
+    )]));
+    Ok(Some(Principal::new(session.account, None, Some(claims))?))
+}
+
+pub fn admin(_: &mut QueryCtx<'_, '_>, principal: Option<&Principal>, _: &Value) -> Result<bool> {
+    Ok(principal.is_some_and(|p| p.subject == "admin"))
 }
 
 /// Methods are for signed-in callers unless they declare `access = public`.
 pub static AUTHORIZATION: Authorization = Authorization {
-    authenticate: Authentication::Typed(&TOKENS),
+    authenticate: Authentication::Callback(authenticate),
     default: Access::Authenticated,
     sessions: Access::Authenticated,
     methods: &[],

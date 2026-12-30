@@ -86,7 +86,8 @@
   "account": {
     "nickname": "Soprannome",
     "save": "Salva soprannome",
-    "passkeyText": "Conserva le tue partite e accedi da un altro dispositivo con una passkey.",
+    "passkeyText": "Crea una passkey per riservare il tuo soprannome su teeko.cc e ritrovare le tue partite su un altro dispositivo.",
+    "reservedText": "Il tuo soprannome è riservato su teeko.cc. Se lo cambi, quello precedente torna disponibile.",
     "createPasskey": "Crea passkey",
     "signIn": "Accedi",
     "signOut": "Esci"
@@ -134,6 +135,7 @@
     "CEREMONY_EXPIRED": "La richiesta della passkey è scaduta. Ricomincia.",
     "ALREADY_REGISTERED": "Questo account ha già una passkey.",
     "INVALID_NAME": "Scegli un soprannome da 1 a {{max}} caratteri.",
+    "NAME_TAKEN": "Questo soprannome è riservato. Scegline un altro o accedi.",
     "NOT_FOUND": "Partita non trovata.",
     "STARTED": "Questa partita è già iniziata.",
     "NOT_YOUR_TURN": "Non è il tuo turno.",

@@ -61,6 +61,29 @@ describe("Teeko navigation", () => {
     });
   }
 
+  it("explains a reserved nickname and lets a guest retry", () => {
+    stubGame("Waiting");
+    cy.intercept("POST", "/api/mutate/rename", {
+      statusCode: 422,
+      body: { ok: false, code: "NAME_TAKEN", message: "Name taken" },
+    });
+    cy.visit("/online");
+    cy.get("button.account-button").click();
+    cy.contains("Create a passkey to reserve your nickname");
+    cy.get(".account input").clear().type("Mira");
+    cy.contains("button", "Save nickname").click();
+    cy.get('[role="alert"]').should("contain", "This nickname is reserved");
+    cy.intercept("POST", "/api/mutate/rename", {
+      body: { ok: true, value: { id: "ab", name: "Nova", registered: false } },
+    }).as("rename");
+    cy.get(".account input").clear().type("Nova");
+    cy.contains("button", "Save nickname").click();
+    cy.wait("@rename")
+      .its("request.body")
+      .should("deep.equal", { name: "Nova" });
+    cy.get('[role="alert"]').should("not.exist");
+  });
+
   it("offers a game to a friend and cancels it", () => {
     stubGame("Waiting");
     cy.intercept("POST", "/api/mutate/offer", {

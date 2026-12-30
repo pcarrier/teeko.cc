@@ -86,7 +86,8 @@
   "account": {
     "nickname": "昵称",
     "save": "保存昵称",
-    "passkeyText": "创建通行密钥，即可保留对局并在其他设备上登录。",
+    "passkeyText": "创建通行密钥，即可在 teeko.cc 上保留昵称，并在其他设备上继续对局。",
+    "reservedText": "teeko.cc 已为你保留此昵称。更改昵称后，其他人就可以使用原昵称。",
     "createPasskey": "创建通行密钥",
     "signIn": "登录",
     "signOut": "退出登录"
@@ -134,6 +135,7 @@
     "CEREMONY_EXPIRED": "通行密钥请求已过期，请重新开始。",
     "ALREADY_REGISTERED": "此账户已有通行密钥。",
     "INVALID_NAME": "请选择 1 至 {{max}} 个字符的昵称。",
+    "NAME_TAKEN": "此昵称已被保留。请选择其他昵称或登录。",
     "NOT_FOUND": "找不到该对局。",
     "STARTED": "这局已经开始了。",
     "NOT_YOUR_TURN": "还没轮到你。",

@@ -86,7 +86,8 @@
   "account": {
     "nickname": "Apodo",
     "save": "Guardar apodo",
-    "passkeyText": "Conserva tus partidas e inicia sesión en otro dispositivo con una llave de acceso.",
+    "passkeyText": "Crea una llave de acceso para reservar tu apodo en teeko.cc y continuar tus partidas en otro dispositivo.",
+    "reservedText": "Tu apodo está reservado en teeko.cc. Si lo cambias, el anterior vuelve a estar disponible.",
     "createPasskey": "Crear llave de acceso",
     "signIn": "Iniciar sesión",
     "signOut": "Cerrar sesión"
@@ -134,6 +135,7 @@
     "CEREMONY_EXPIRED": "La solicitud de llave de acceso caducó. Vuelve a empezar.",
     "ALREADY_REGISTERED": "Esta cuenta ya tiene una llave de acceso.",
     "INVALID_NAME": "Elige un apodo de 1 a {{max}} caracteres.",
+    "NAME_TAKEN": "Este apodo está reservado. Elige otro o inicia sesión.",
     "NOT_FOUND": "Partida no encontrada.",
     "STARTED": "Esta partida ya ha empezado.",
     "NOT_YOUR_TURN": "No es tu turno.",

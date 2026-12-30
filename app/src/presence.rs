@@ -7,7 +7,7 @@ use alloc::vec::Vec;
 
 use flower_sdk::{FlowerType, MutationCtx, QueryCtx, ReadCtx, Result, collection, mutation, query};
 
-use crate::accounts::Accounts;
+use crate::accounts::account_if_present;
 use crate::auth::caller;
 use crate::wire::Peer;
 
@@ -79,8 +79,8 @@ pub fn presence(ctx: &mut QueryCtx<'_, '_>, id: String) -> Result<Vec<Peer>> {
     ctx.changes_at(lapses)?;
     rows.into_iter()
         .map(|row| {
-            let name =
-                Accounts::get(ctx, &row.account)?.map_or_else(String::new, |account| account.name);
+            let name = account_if_present(ctx, &row.account)?
+                .map_or_else(String::new, |account| account.name);
             Ok(Peer {
                 id: row.account,
                 name,

@@ -17,7 +17,15 @@ Process Compose builds the Flower CLI, starts Flower, builds and deploys the gam
 
 If another local Flower instance is running, set `FLOWER_HTTP_PORT`, `FLOWER_RAFT_PORT`, `FLOWER_DATA_DIR` and `PORT` to separate values. Set `FLOWER_CLI` to an existing `cargo-flower` built from the same Flower revision to skip building it.
 
-`cargo test -p teeko-app` checks the rules.
+`cargo test -p teeko-app` checks the rules and nickname migration.
+
+## Nicknames and passkeys
+
+Creating a passkey reserves the current nickname on teeko.cc. Names are trimmed and compared in lowercase. Changing only the capitalization keeps the reservation. Choosing a different name releases the old one immediately. Guests can share unreserved names and appear under a generated name while another player holds their nickname.
+
+Existing passkeys keep their names. If several already use the same name, the lowest account ID keeps it and the others receive available generated names. All retain their games and can sign in to choose another name.
+
+Operators can revoke a passkey by nickname from `nix develop`. Use `bin/admin drop-passkey 'Mira'` locally or `bin/admin --cluster drop-passkey 'Mira'` for the live cluster. This permanently revokes the account's credentials, signs out every device, and releases the nickname. Its games stay with the original account ID under a generated guest name. A new owner of the nickname does not inherit them. The public gateway blocks this operation.
 
 ## Browser tests
 

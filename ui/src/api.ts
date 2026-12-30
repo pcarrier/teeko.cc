@@ -78,6 +78,8 @@ export function ensureSession(): Promise<void> {
   if (getToken()) return Promise.resolve();
   pending ??= (async () => {
     const signedIn = await call<SignedIn>("mutate", "guest", {}, null);
+    // An earlier guest request may finish after a successful passkey sign-in.
+    if (getToken()) return;
     setToken(signedIn.token);
     const nickname = legacyNickname();
     if (nickname) {
@@ -149,10 +151,12 @@ export async function mutate<T = null>(
   init?: RequestInit,
 ): Promise<T> {
   await ensureSession();
+  const token = getToken();
   try {
-    return await call<T>("mutate", method, args, getToken(), init);
+    return await call<T>("mutate", method, args, token, init);
   } catch (e) {
-    if (!(e instanceof ApiError && e.signedOut)) throw e;
+    if (!(e instanceof ApiError && e.signedOut) || token !== getToken())
+      throw e;
     setToken(null);
     await ensureSession();
     return call<T>("mutate", method, args, getToken(), init);
@@ -188,14 +192,15 @@ export function watch<T>(
   const { signal } = controller;
 
   const stream = async (): Promise<ApiError | undefined> => {
-    const response = await send("watch", method, args, getToken(), { signal });
+    const token = getToken();
+    const response = await send("watch", method, args, token, { signal });
     if (!response.ok) {
       if (response.status >= 502 && response.status <= 504) return;
       try {
         decode(await response.text());
       } catch (e) {
-        if (e instanceof ApiError && e.signedOut && getToken()) {
-          setToken(null);
+        if (e instanceof ApiError && e.signedOut && token) {
+          if (token === getToken()) setToken(null);
           return;
         }
         if (e instanceof ApiError && e.code !== "UNAVAILABLE") return e;
@@ -227,7 +232,9 @@ export function watch<T>(
         } else if (kind === "error") {
           const failure = JSON.parse(data) as { code: string; message: string };
           if (failure.code === "shutdown") return;
-          return new ApiError(failure.code, failure.message);
+          const error = new ApiError(failure.code, failure.message);
+          if (token && error.signedOut && token === getToken()) setToken(null);
+          return error;
         }
       }
     }

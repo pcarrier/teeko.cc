@@ -86,7 +86,8 @@
   "account": {
     "nickname": "Apelido",
     "save": "Salvar apelido",
-    "passkeyText": "Mantenha suas partidas e entre em outro aparelho com uma chave de acesso.",
+    "passkeyText": "Crie uma chave de acesso para reservar seu apelido no teeko.cc e continuar suas partidas em outro aparelho.",
+    "reservedText": "Seu apelido está reservado no teeko.cc. Se você o alterar, o anterior ficará disponível.",
     "createPasskey": "Criar chave de acesso",
     "signIn": "Entrar",
     "signOut": "Sair"
@@ -134,6 +135,7 @@
     "CEREMONY_EXPIRED": "O pedido de chave de acesso expirou. Comece de novo.",
     "ALREADY_REGISTERED": "Esta conta já tem uma chave de acesso.",
     "INVALID_NAME": "Escolha um apelido de 1 a {{max}} caracteres.",
+    "NAME_TAKEN": "Este apelido está reservado. Escolha outro ou entre.",
     "NOT_FOUND": "Partida não encontrada.",
     "STARTED": "Esta partida já começou.",
     "NOT_YOUR_TURN": "Não é sua vez.",

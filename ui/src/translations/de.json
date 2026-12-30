@@ -86,7 +86,8 @@
   "account": {
     "nickname": "Spitzname",
     "save": "Spitznamen speichern",
-    "passkeyText": "Behalte deine Partien und melde dich mit einem Passkey auf einem anderen Gerät an.",
+    "passkeyText": "Erstelle einen Passkey, um deinen Spitznamen auf teeko.cc zu reservieren und auf anderen Geräten weiterzuspielen.",
+    "reservedText": "Dein Spitzname ist auf teeko.cc reserviert. Wenn du ihn änderst, wird der alte Name wieder frei.",
     "createPasskey": "Passkey erstellen",
     "signIn": "Anmelden",
     "signOut": "Abmelden"
@@ -134,6 +135,7 @@
     "CEREMONY_EXPIRED": "Die Passkey-Anfrage ist abgelaufen. Bitte neu beginnen.",
     "ALREADY_REGISTERED": "Dieses Konto hat bereits einen Passkey.",
     "INVALID_NAME": "Wähle einen Spitznamen mit 1–{{max}} Zeichen.",
+    "NAME_TAKEN": "Dieser Spitzname ist reserviert. Wähle einen anderen oder melde dich an.",
     "NOT_FOUND": "Partie nicht gefunden.",
     "STARTED": "Diese Partie hat bereits begonnen.",
     "NOT_YOUR_TURN": "Du bist nicht am Zug.",
